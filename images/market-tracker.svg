@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">Smart glasses market snapshot</title>
+<desc id="desc">Illustrated market snapshot showing Meta, RayNeo, Alibaba, XREAL and Xiaomi as leading smart glasses vendors in IDC's second-quarter 2026 shipment data.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#092f50"/><stop offset="1" stop-color="#087ca7"/></linearGradient>
+  <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8f4ff" stop-opacity=".9"/><stop offset="1" stop-color="#65b8d8" stop-opacity=".18"/></linearGradient>
+</defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<circle cx="1035" cy="100" r="235" fill="#ffffff" opacity=".045"/><circle cx="95" cy="610" r="280" fill="#ffffff" opacity=".04"/>
+<g transform="translate(800 88)" stroke="#e6f8ff" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M0 105 Q5 60 48 55 L182 55 Q222 58 225 102 L215 163 Q207 204 164 204 L74 204 Q33 204 25 163 Z" fill="url(#lens)" />
+ <path d="M250 102 Q254 58 296 55 L430 55 Q472 60 475 105 L450 163 Q440 204 400 204 L310 204 Q268 204 260 163 Z" fill="url(#lens)" />
+ <path d="M225 105 Q238 85 250 105 M0 108 L-42 91 M475 108 L520 88"/>
+</g>
+<text x="76" y="100" fill="#9ce8fa" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="5">AR GLASSES INDUSTRY</text>
+<text x="76" y="178" fill="#ffffff" font-family="Arial,sans-serif" font-size="58" font-weight="700">SMART GLASSES</text>
+<text x="76" y="235" fill="#ffffff" font-family="Arial,sans-serif" font-size="58" font-weight="700">MARKET SNAPSHOT</text>
+<text x="78" y="290" fill="#d5edf7" font-family="Arial,sans-serif" font-size="25">Who is shipping, and how the market is changing</text>
+<rect x="76" y="352" width="1048" height="2" fill="#ffffff" opacity=".25"/>
+<g font-family="Arial,sans-serif" fill="#ffffff">
+ <text x="78" y="407" font-size="21" font-weight="700" letter-spacing="2" fill="#9ce8fa">IDC · Q2 2026 SHIPMENT SHARE</text>
+ <text x="78" y="462" font-size="31" font-weight="700">Meta</text><rect x="300" y="438" width="620" height="27" rx="13" fill="#ffffff" opacity=".17"/><rect x="300" y="438" width="426" height="27" rx="13" fill="#9ce8fa"/><text x="950" y="462" font-size="28" font-weight="700">68.7%</text>
+ <text x="78" y="515" font-size="27">RayNeo</text><rect x="300" y="493" width="620" height="23" rx="11" fill="#ffffff" opacity=".17"/><rect x="300" y="493" width="22" height="23" rx="11" fill="#9ce8fa"/><text x="950" y="515" font-size="25">3.6%</text>
+ <text x="78" y="565" font-size="27">Alibaba</text><rect x="300" y="543" width="620" height="23" rx="11" fill="#ffffff" opacity=".17"/><rect x="300" y="543" width="16" height="23" rx="11" fill="#9ce8fa"/><text x="950" y="565" font-size="25">2.6%</text>
+ <text x="78" y="615" font-size="27">XREAL · Xiaomi</text><text x="950" y="615" font-size="22" fill="#d5edf7">2.5% · 2.3%</text>
+</g>
+<text x="1124" y="650" text-anchor="end" fill="#c5e5f1" font-family="Arial,sans-serif" font-size="16">Source: IDC Worldwide Quarterly Trackers, Q2 2026</text>
+</svg>
