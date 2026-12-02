@@ -804,6 +804,77 @@
 
 
 
+
+<style id="homepage-desktop-navigation-progress-bar">
+  /* Replace the desktop homepage's individual dots with a single progress bar.
+     The original button hit areas remain clickable; mobile/tablet styles are untouched. */
+  @media screen and (min-width: 901px) {
+    html body.comparison-page .product-viewport .dots {
+      left: 50% !important;
+      right: auto !important;
+      width: min(560px, 48vw) !important;
+      height: 26px !important;
+      bottom: 1rem !important;
+      transform: translateX(-50%) !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: stretch !important;
+      gap: 0 !important;
+      pointer-events: none !important;
+      isolation: isolate;
+    }
+    html body.comparison-page .product-viewport .dots::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 5px;
+      transform: translateY(-50%);
+      border-radius: 999px;
+      background: #d5e2ec;
+      box-shadow: inset 0 1px 2px rgba(20,55,80,.12);
+      z-index: 0;
+    }
+    html body.comparison-page .product-viewport .dots::after {
+      content: "";
+      position: absolute;
+      left: calc(100% * var(--active-index, 0) / var(--slide-count, 1));
+      top: 50%;
+      width: calc(100% / var(--slide-count, 1));
+      height: 7px;
+      transform: translateY(-50%);
+      border-radius: 999px;
+      background: #087db5;
+      box-shadow: 0 1px 4px rgba(0,0,0,.2);
+      transition: left .22s ease, width .22s ease;
+      z-index: 1;
+      pointer-events: none;
+    }
+    html body.comparison-page .product-viewport .dots button {
+      position: relative !important;
+      z-index: 2 !important;
+      flex: 1 1 0 !important;
+      min-width: 0 !important;
+      width: auto !important;
+      height: 26px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      pointer-events: auto !important;
+      cursor: pointer;
+    }
+    html body.comparison-page .product-viewport .dots button[aria-current="true"] {
+      width: auto !important;
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+  }
+</style>
+
 </head>
 <body class="comparison-page">
   <!-- Shared header is rendered in the initial HTML on the homepage to prevent a late-appearing navigation bar. Keep in sync with header.html. -->
@@ -1919,6 +1990,8 @@
           if (active < 0) active = 0;
           dotsWrap.querySelectorAll('button').forEach((dot, i) =>
             dot.setAttribute('aria-current', filteredOriginals[i] === originals[active] ? 'true' : 'false'));
+          dotsWrap.style.setProperty('--slide-count', String(Math.max(filteredOriginals.length, 1)));
+          dotsWrap.style.setProperty('--active-index', String(Math.max(0, filteredOriginals.indexOf(originals[active]))));
           prev.disabled = false;
           next.disabled = false;
         }
@@ -1937,6 +2010,8 @@
           const activeIndex = Number.isInteger(index) ? index : originals.indexOf(closest);
           dotsWrap.querySelectorAll('button').forEach((dot, i) =>
             dot.setAttribute('aria-current', filteredOriginals[i] === originals[activeIndex] ? 'true' : 'false'));
+          dotsWrap.style.setProperty('--slide-count', String(Math.max(filteredOriginals.length, 1)));
+          dotsWrap.style.setProperty('--active-index', String(Math.max(0, filteredOriginals.indexOf(originals[activeIndex]))));
         }
         function settle() {
           const card = closestCard();
