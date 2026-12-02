@@ -1827,6 +1827,21 @@
 
         const originals = Array.from(rail.querySelectorAll('.story'));
         let filteredOriginals = originals.slice();
+
+        // Desktop manufacturer filter lives in the empty left-hand gallery gutter.
+        const manufacturerNames = Array.from(new Set(originals.map(card => (card.dataset.brand || '').trim()).filter(Boolean)))
+          .sort((a, b) => a.localeCompare(b));
+        const manufacturerFilter = document.createElement('div');
+        manufacturerFilter.className = 'manufacturer-filter';
+        manufacturerFilter.innerHTML = '<label for="gallery-manufacturer-filter">Manufacturer</label><select id="gallery-manufacturer-filter"><option value="">All manufacturers</option></select>';
+        const manufacturerSelect = manufacturerFilter.querySelector('select');
+        manufacturerNames.forEach(name => {
+          const option = document.createElement('option');
+          option.value = name;
+          option.textContent = name;
+          manufacturerSelect.appendChild(option);
+        });
+        viewport.appendChild(manufacturerFilter);
         let count = filteredOriginals.length;
         if (!count) return;
 
@@ -1878,24 +1893,25 @@
           });
         }
         let comparisonFilterKey = '';
-        function applyComparisonFilter(ids) {
+        let selectedManufacturer = '';
+        function refreshVisibleProducts() {
           const desktop = !window.matchMedia('(max-width: 760px)').matches;
-          const wanted = desktop && Array.isArray(ids) && ids.length >= 2 ? new Set(ids) : null;
-          const nextKey = wanted ? Array.from(wanted).sort().join('|') : '';
-          if (nextKey === comparisonFilterKey) return;
-          comparisonFilterKey = nextKey;
+          const wanted = desktop && comparisonFilterKey ? new Set(comparisonFilterKey.split('|')) : null;
           const gallery = rail.closest('.product-viewport');
           if (gallery) gallery.classList.toggle('comparison-filter-active', !!wanted);
           rail.querySelectorAll('.story').forEach(card => {
             const isLoopClone = card.dataset.loopClone === 'true';
-            const isSelected = wanted && wanted.has(card.dataset.productId);
-            // In comparison mode show only the selected original cards once each.
-            // Hide carousel loop clones too, so products are not repeated.
-            card.style.display = wanted
-              ? (!isLoopClone && isSelected ? '' : 'none')
-              : '';
+            const isSelected = !wanted || wanted.has(card.dataset.productId);
+            const isManufacturerMatch = !selectedManufacturer ||
+              (card.dataset.brand || '').trim().toLocaleLowerCase() === selectedManufacturer.toLocaleLowerCase();
+            card.style.display = (!isLoopClone || !wanted) && isSelected && isManufacturerMatch ? '' : 'none';
           });
-          filteredOriginals = wanted ? originals.filter(card => wanted.has(card.dataset.productId)) : originals.slice();
+          filteredOriginals = originals.filter(card => {
+            const isSelected = !wanted || wanted.has(card.dataset.productId);
+            const isManufacturerMatch = !selectedManufacturer ||
+              (card.dataset.brand || '').trim().toLocaleLowerCase() === selectedManufacturer.toLocaleLowerCase();
+            return isSelected && isManufacturerMatch;
+          });
           count = filteredOriginals.length;
           allCards = Array.from(rail.querySelectorAll('.story')).filter(card => card.style.display !== 'none');
           refreshCardCenters();
@@ -1904,13 +1920,25 @@
             active = originals.indexOf(filteredOriginals[0]);
             requestAnimationFrame(() => {
               refreshCardCenters();
-              // Start at the left edge: selected cards stay grouped on the left,
-              // leaving clear space for the comparison actions on the right.
               rail.scrollLeft = 0;
               updateUI();
             });
+          } else {
+            dotsWrap.innerHTML = '';
+            prev.disabled = true;
+            next.disabled = true;
           }
         }
+        function applyComparisonFilter(ids) {
+          const desktop = !window.matchMedia('(max-width: 760px)').matches;
+          const wanted = desktop && Array.isArray(ids) && ids.length >= 2 ? new Set(ids) : null;
+          comparisonFilterKey = wanted ? Array.from(wanted).sort().join('|') : '';
+          refreshVisibleProducts();
+        }
+        manufacturerSelect.addEventListener('change', () => {
+          selectedManufacturer = manufacturerSelect.value;
+          refreshVisibleProducts();
+        });
         window.__setGalleryComparisonFilter = applyComparisonFilter;
         refreshCardCenters();
         function cachedCenter(card) {
@@ -3487,6 +3515,55 @@
   }
   html body .product-viewport > .arrow svg {
     color: #111 !important;
+  }
+</style>
+
+
+<style id="homepage-manufacturer-filter-v1">
+  @media screen and (min-width: 901px) {
+    html body .product-viewport .manufacturer-filter {
+      position: absolute;
+      z-index: 85;
+      left: calc(-10vw + 8px);
+      top: 50%;
+      transform: translateY(-50%);
+      width: clamp(105px, 9vw, 150px);
+      display: flex;
+      flex-direction: column;
+      gap: .45rem;
+      color: #25313d;
+      font-family: inherit;
+    }
+    html body .product-viewport .manufacturer-filter label {
+      font-size: .76rem;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+    html body .product-viewport .manufacturer-filter select {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      padding: .65rem 1.7rem .65rem .65rem;
+      border: 1px solid #c7d0d9;
+      border-radius: 8px;
+      background: #fff;
+      color: #202830;
+      font: inherit;
+      font-size: .78rem;
+      box-shadow: 0 3px 12px rgba(25,45,65,.08);
+      cursor: pointer;
+    }
+    html body .product-viewport .manufacturer-filter select:focus-visible {
+      outline: 2px solid #397eb8;
+      outline-offset: 2px;
+    }
+    html body .product-viewport.comparison-filter-active .manufacturer-filter {
+      display: none;
+    }
+  }
+  @media screen and (max-width: 900px) {
+    html body .product-viewport .manufacturer-filter { display: none !important; }
   }
 </style>
 
