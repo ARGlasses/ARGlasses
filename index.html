@@ -1853,11 +1853,21 @@
             else selectedManufacturers.delete(name);
             manufacturerValue.textContent = selectedManufacturers.size
               ? selectedManufacturers.size + (selectedManufacturers.size === 1 ? ' company' : ' companies')
-              : 'Select';
+              : 'Company';
             refreshVisibleProducts();
           });
           manufacturerOptions.appendChild(option);
         });
+        const manufacturerOk = document.createElement('button');
+        manufacturerOk.type = 'button';
+        manufacturerOk.className = 'manufacturer-ok';
+        manufacturerOk.textContent = 'OK';
+        manufacturerOk.addEventListener('click', () => {
+          manufacturerOptions.hidden = true;
+          manufacturerTrigger.setAttribute('aria-expanded', 'false');
+          manufacturerTrigger.focus();
+        });
+        manufacturerOptions.appendChild(manufacturerOk);
         manufacturerTrigger.addEventListener('click', () => {
           const isOpening = manufacturerOptions.hidden;
           manufacturerOptions.hidden = !isOpening;
@@ -3682,6 +3692,29 @@
       height: 15px;
       margin: 0;
       accent-color: #0878bd;
+    }
+    html body .product-viewport .manufacturer-filter .manufacturer-ok {
+      grid-column: 1 / -1;
+      justify-self: end;
+      min-width: 76px;
+      margin-top: 8px;
+      padding: .48rem 1.1rem;
+      border: 1px solid #075b91;
+      border-radius: 9px;
+      background: #075b91;
+      color: #fff;
+      font: inherit;
+      font-size: .7rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    html body .product-viewport .manufacturer-filter .manufacturer-ok:hover {
+      background: #064773;
+      border-color: #064773;
+    }
+    html body .product-viewport .manufacturer-filter .manufacturer-ok:focus-visible {
+      outline: 2px solid #397eb8;
+      outline-offset: 2px;
     }
     @media screen and (min-width: 901px) and (max-width: 1150px) {
       html body .product-viewport .manufacturer-filter .manufacturer-options {
