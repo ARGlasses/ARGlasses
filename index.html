@@ -378,35 +378,22 @@
       .product-viewport .story-content { height: 46%; padding: 1rem 1.1rem 3rem; }
     }
 
-/* Desktop catalogue: a five-card-wide scrolling window, with permanent black
-   side gutters outside the window. The window and cards shrink together on laptops. */
-@media (min-width: 901px) {
-  .product-viewport {
-    overflow: hidden !important;
-    background: #000 !important;
-  }
+/* Desktop catalogue rail: force five compact cards into the actual rail width. */
+@media (min-width: 1100px) {
+  .product-viewport { overflow: hidden; }
   .product-viewport .rail {
-    --desktop-card-gap: clamp(.3rem, .55vw, .6rem);
-    --desktop-card-width: clamp(145px, 16.5vw, 390px);
     display: flex !important;
     box-sizing: border-box;
-    width: min(calc(100vw - 2rem), calc(5 * var(--desktop-card-width) + 4 * var(--desktop-card-gap))) !important;
-    max-width: calc(100vw - 2rem) !important;
-    margin-inline: auto !important;
-    gap: var(--desktop-card-gap) !important;
-    padding-inline: 0 !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+    width: 100%;
+    gap: clamp(.35rem, .55vw, .6rem) !important;
+    padding-inline: .75rem !important;
     perspective: none !important;
     transform-style: flat !important;
   }
-  .product-viewport .rail::-webkit-scrollbar { display: none; }
   .product-viewport .rail > .story {
-    flex: 0 0 calc((100% - 4 * var(--desktop-card-gap)) / 5) !important;
-    width: calc((100% - 4 * var(--desktop-card-gap)) / 5) !important;
-    max-width: calc((100% - 4 * var(--desktop-card-gap)) / 5) !important;
+    flex: 0 0 17% !important;
+    width: 17% !important;
+    max-width: 17% !important;
     min-width: 0 !important;
     height: min(72svh, 680px) !important;
     transform: none !important;
