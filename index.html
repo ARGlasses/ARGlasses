@@ -1904,7 +1904,7 @@
             const isSelected = !wanted || wanted.has(card.dataset.productId);
             const isManufacturerMatch = !selectedManufacturer ||
               (card.dataset.brand || '').trim().toLocaleLowerCase() === selectedManufacturer.toLocaleLowerCase();
-            card.style.display = (!isLoopClone || !wanted) && isSelected && isManufacturerMatch ? '' : 'none';
+            card.style.display = (!isLoopClone || (!wanted && !selectedManufacturer)) && isSelected && isManufacturerMatch ? '' : 'none';
           });
           filteredOriginals = originals.filter(card => {
             const isSelected = !wanted || wanted.has(card.dataset.productId);
