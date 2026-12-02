@@ -1833,13 +1833,47 @@
           .sort((a, b) => a.localeCompare(b));
         const manufacturerFilter = document.createElement('div');
         manufacturerFilter.className = 'manufacturer-filter';
-        manufacturerFilter.innerHTML = '<label for="gallery-manufacturer-filter">Manufacturer</label><select id="gallery-manufacturer-filter"><option value="">All manufacturers</option></select>';
-        const manufacturerSelect = manufacturerFilter.querySelector('select');
-        manufacturerNames.forEach(name => {
-          const option = document.createElement('option');
-          option.value = name;
+        manufacturerFilter.innerHTML = '<label id="gallery-manufacturer-label">Manufacturer</label><button type="button" class="manufacturer-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="gallery-manufacturer-label gallery-manufacturer-value"><span id="gallery-manufacturer-value">All manufacturers</span><span class="manufacturer-chevron" aria-hidden="true">⌄</span></button><div class="manufacturer-options" role="listbox" aria-label="Choose manufacturer" hidden></div>';
+        const manufacturerTrigger = manufacturerFilter.querySelector('.manufacturer-trigger');
+        const manufacturerValue = manufacturerFilter.querySelector('#gallery-manufacturer-value');
+        const manufacturerOptions = manufacturerFilter.querySelector('.manufacturer-options');
+        const manufacturerChoices = ['All manufacturers', ...manufacturerNames];
+        manufacturerChoices.forEach((name, index) => {
+          const option = document.createElement('button');
+          option.type = 'button';
+          option.className = 'manufacturer-option';
+          option.role = 'option';
+          option.setAttribute('aria-selected', index === 0 ? 'true' : 'false');
           option.textContent = name;
-          manufacturerSelect.appendChild(option);
+          option.addEventListener('click', () => {
+            selectedManufacturer = index === 0 ? '' : name;
+            manufacturerValue.textContent = name;
+            manufacturerOptions.querySelectorAll('.manufacturer-option').forEach(item => {
+              item.setAttribute('aria-selected', item === option ? 'true' : 'false');
+            });
+            manufacturerOptions.hidden = true;
+            manufacturerTrigger.setAttribute('aria-expanded', 'false');
+            refreshVisibleProducts();
+          });
+          manufacturerOptions.appendChild(option);
+        });
+        manufacturerTrigger.addEventListener('click', () => {
+          const isOpening = manufacturerOptions.hidden;
+          manufacturerOptions.hidden = !isOpening;
+          manufacturerTrigger.setAttribute('aria-expanded', String(isOpening));
+        });
+        document.addEventListener('click', event => {
+          if (!manufacturerFilter.contains(event.target)) {
+            manufacturerOptions.hidden = true;
+            manufacturerTrigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+        manufacturerFilter.addEventListener('keydown', event => {
+          if (event.key === 'Escape') {
+            manufacturerOptions.hidden = true;
+            manufacturerTrigger.setAttribute('aria-expanded', 'false');
+            manufacturerTrigger.focus();
+          }
         });
         viewport.appendChild(manufacturerFilter);
         let count = filteredOriginals.length;
@@ -1960,10 +1994,7 @@
           comparisonFilterKey = wanted ? Array.from(wanted).sort().join('|') : '';
           refreshVisibleProducts();
         }
-        manufacturerSelect.addEventListener('change', () => {
-          selectedManufacturer = manufacturerSelect.value;
-          refreshVisibleProducts();
-        });
+
         window.__setGalleryComparisonFilter = applyComparisonFilter;
         refreshCardCenters();
         function cachedCenter(card) {
@@ -3552,7 +3583,7 @@
       left: calc(-10vw + 24px);
       top: 12%;
       transform: none;
-      width: clamp(160px, 12vw, 190px);
+      width: clamp(120px, 8vw, 145px);
       display: flex;
       flex-direction: column;
       gap: .45rem;
@@ -3565,28 +3596,71 @@
       font-weight: 700;
       letter-spacing: .02em;
     }
-    html body .product-viewport .manufacturer-filter select {
+    html body .product-viewport .manufacturer-filter .manufacturer-trigger {
       width: 100%;
       min-width: 0;
+      min-height: 42px;
       box-sizing: border-box;
-      padding: .8rem 2rem .8rem .85rem;
-      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .45rem;
+      padding: .55rem .65rem;
       border: 1px solid #b9c6d2;
-      border-radius: 14px;
+      border-radius: 11px;
       background: #fff;
       color: #202830;
       font: inherit;
-      font-size: .78rem;
+      font-size: .72rem;
+      text-align: left;
       box-shadow: 0 3px 12px rgba(25,45,65,.08);
       cursor: pointer;
     }
-    html body .product-viewport .manufacturer-filter select option {
-      padding: .65rem .8rem;
-      border-radius: 8px;
-    }
-    html body .product-viewport .manufacturer-filter select:focus-visible {
+    html body .product-viewport .manufacturer-filter .manufacturer-trigger:focus-visible,
+    html body .product-viewport .manufacturer-filter .manufacturer-option:focus-visible {
       outline: 2px solid #397eb8;
       outline-offset: 2px;
+    }
+    html body .product-viewport .manufacturer-filter .manufacturer-chevron {
+      flex: 0 0 auto;
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+    html body .product-viewport .manufacturer-filter .manufacturer-options {
+      position: absolute;
+      z-index: 100;
+      top: calc(100% + 9px);
+      left: 14px;
+      width: clamp(230px, 17vw, 290px);
+      max-height: min(390px, 65vh);
+      overflow-y: auto;
+      box-sizing: border-box;
+      padding: 9px;
+      border: 1px solid #c5ced8;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 12px 34px rgba(25,45,65,.2);
+    }
+    html body .product-viewport .manufacturer-filter .manufacturer-options[hidden] {
+      display: none !important;
+    }
+    html body .product-viewport .manufacturer-filter .manufacturer-option {
+      display: block;
+      width: 100%;
+      min-height: 42px;
+      padding: .65rem .85rem;
+      border: 0;
+      border-radius: 11px;
+      background: transparent;
+      color: #202830;
+      font: inherit;
+      font-size: .84rem;
+      text-align: left;
+      cursor: pointer;
+    }
+    html body .product-viewport .manufacturer-filter .manufacturer-option:hover,
+    html body .product-viewport .manufacturer-filter .manufacturer-option[aria-selected="true"] {
+      background: #edf3f8;
     }
     html body .product-viewport.comparison-filter-active .manufacturer-filter {
       display: none;
