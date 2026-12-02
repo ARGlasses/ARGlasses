@@ -1833,7 +1833,7 @@
           .sort((a, b) => a.localeCompare(b));
         const manufacturerFilter = document.createElement('div');
         manufacturerFilter.className = 'manufacturer-filter';
-        manufacturerFilter.innerHTML = '<label id="gallery-manufacturer-label">Companies</label><button type="button" class="manufacturer-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="gallery-manufacturer-label gallery-manufacturer-value"><span id="gallery-manufacturer-value">Select</span><span class="manufacturer-chevron" aria-hidden="true">⌄</span></button><div class="manufacturer-options" role="group" aria-label="Filter by companies" hidden></div>';
+        manufacturerFilter.innerHTML = '<label id="gallery-manufacturer-label">Filters</label><button type="button" class="manufacturer-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="gallery-manufacturer-label gallery-manufacturer-value"><span id="gallery-manufacturer-value">Company</span><span class="manufacturer-chevron" aria-hidden="true">⌄</span></button><div class="manufacturer-options" role="group" aria-label="Filter by companies" hidden></div>';
         const manufacturerTrigger = manufacturerFilter.querySelector('.manufacturer-trigger');
         const manufacturerValue = manufacturerFilter.querySelector('#gallery-manufacturer-value');
         const manufacturerOptions = manufacturerFilter.querySelector('.manufacturer-options');
