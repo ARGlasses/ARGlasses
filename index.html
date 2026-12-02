@@ -391,9 +391,9 @@
     transform-style: flat !important;
   }
   .product-viewport .rail > .story {
-    flex: 0 0 17% !important;
-    width: 17% !important;
-    max-width: 17% !important;
+    flex: 0 0 15.5% !important;
+    width: 15.5% !important;
+    max-width: 15.5% !important;
     min-width: 0 !important;
     height: min(72svh, 680px) !important;
     transform: none !important;
@@ -1993,14 +1993,11 @@
               card.dataset.galleryNeighbour = String(isNeighbour);
             }
           });
-          // On desktop, keep only the five cards nearest the centred active card
-          // visible. Do not resize or otherwise alter the original card dimensions.
-          const desktopFiveCardView = window.matchMedia('(min-width: 901px)').matches;
-          const closestCardIndex = allCards.indexOf(closest);
-          allCards.forEach((card, cardIndex) => {
-            const showCard = !desktopFiveCardView || Math.abs(cardIndex - closestCardIndex) <= 2;
-            card.style.visibility = showCard ? '' : 'hidden';
-            card.style.pointerEvents = showCard ? '' : 'none';
+          // Keep every product in the rail rendered. Hiding cards outside a moving
+          // five-card window makes the next product pop into view during scrolling.
+          allCards.forEach(card => {
+            card.style.visibility = '';
+            card.style.pointerEvents = '';
           });
           const index = Number(closest.dataset.originalIndex);
           active = Number.isInteger(index) ? index : originals.indexOf(closest);
