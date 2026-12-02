@@ -1919,17 +1919,34 @@
           if (filteredOriginals.length) {
             active = originals.indexOf(filteredOriginals[0]);
             requestAnimationFrame(() => {
-              refreshCardCenters();
-              // Centre the filtered manufacturer set in the visible gallery.
-              // If the set is wider than the viewport, centre its midpoint so
-              // the initial view is balanced rather than starting hard-left.
+              // A narrow filtered group needs real leading/trailing space;
+              // otherwise scrollLeft is clamped at zero and the group stays left.
               const firstCard = filteredOriginals[0];
               const lastCard = filteredOriginals[filteredOriginals.length - 1];
-              const groupMidpoint = (firstCard.offsetLeft + lastCard.offsetLeft + lastCard.offsetWidth) / 2;
-              const centredLeft = groupMidpoint - rail.clientWidth / 2;
-              const maxLeft = Math.max(0, rail.scrollWidth - rail.clientWidth);
-              rail.scrollLeft = Math.max(0, Math.min(maxLeft, centredLeft));
-              updateUI();
+              const firstRect = firstCard.getBoundingClientRect();
+              const lastRect = lastCard.getBoundingClientRect();
+              const groupWidth = lastRect.right - firstRect.left;
+
+              if (selectedManufacturer && groupWidth < rail.clientWidth) {
+                const sideSpace = Math.max(0, (rail.clientWidth - groupWidth) / 2);
+                rail.style.setProperty('padding-inline', sideSpace + 'px', 'important');
+              } else {
+                rail.style.removeProperty('padding-inline');
+              }
+
+              // Wait for the new padding to reflow the flex row, then centre
+              // the actual visible group using viewport-relative coordinates.
+              requestAnimationFrame(() => {
+                refreshCardCenters();
+                const first = firstCard.getBoundingClientRect();
+                const last = lastCard.getBoundingClientRect();
+                const groupMidpoint = (first.left + last.right) / 2;
+                const railRect = rail.getBoundingClientRect();
+                const desiredLeft = rail.scrollLeft + groupMidpoint - (railRect.left + rail.clientWidth / 2);
+                const maxLeft = Math.max(0, rail.scrollWidth - rail.clientWidth);
+                rail.scrollLeft = Math.max(0, Math.min(maxLeft, desiredLeft));
+                updateUI();
+              });
             });
           } else {
             dotsWrap.innerHTML = '';
