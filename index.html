@@ -1940,7 +1940,9 @@
             const cardBrand = (card.dataset.brand || '').trim().toLocaleLowerCase();
             const isManufacturerMatch = !selectedManufacturers.size ||
               Array.from(selectedManufacturers).some(name => name.toLocaleLowerCase() === cardBrand);
-            card.style.display = (!isLoopClone || (!wanted && !selectedManufacturer)) && isSelected && isManufacturerMatch ? '' : 'none';
+            // Show loop clones only when no company or comparison filter is active.
+          // With company filtering, render each matching original product exactly once.
+          card.style.display = (!isLoopClone || (!wanted && selectedManufacturers.size === 0)) && isSelected && isManufacturerMatch ? '' : 'none';
           });
           filteredOriginals = originals.filter(card => {
             const isSelected = !wanted || wanted.has(card.dataset.productId);
