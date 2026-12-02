@@ -1833,26 +1833,27 @@
           .sort((a, b) => a.localeCompare(b));
         const manufacturerFilter = document.createElement('div');
         manufacturerFilter.className = 'manufacturer-filter';
-        manufacturerFilter.innerHTML = '<label id="gallery-manufacturer-label">Companies</label><button type="button" class="manufacturer-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="gallery-manufacturer-label gallery-manufacturer-value"><span id="gallery-manufacturer-value">Select</span><span class="manufacturer-chevron" aria-hidden="true">⌄</span></button><div class="manufacturer-options" role="listbox" aria-label="Choose company" hidden></div>';
+        manufacturerFilter.innerHTML = '<label id="gallery-manufacturer-label">Companies</label><button type="button" class="manufacturer-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="gallery-manufacturer-label gallery-manufacturer-value"><span id="gallery-manufacturer-value">Select</span><span class="manufacturer-chevron" aria-hidden="true">⌄</span></button><div class="manufacturer-options" role="group" aria-label="Filter by companies" hidden></div>';
         const manufacturerTrigger = manufacturerFilter.querySelector('.manufacturer-trigger');
         const manufacturerValue = manufacturerFilter.querySelector('#gallery-manufacturer-value');
         const manufacturerOptions = manufacturerFilter.querySelector('.manufacturer-options');
-        const manufacturerChoices = ['All manufacturers', ...manufacturerNames];
-        manufacturerChoices.forEach((name, index) => {
-          const option = document.createElement('button');
-          option.type = 'button';
+        const selectedManufacturers = new Set();
+        manufacturerNames.forEach(name => {
+          const option = document.createElement('label');
           option.className = 'manufacturer-option';
-          option.role = 'option';
-          option.setAttribute('aria-selected', index === 0 ? 'true' : 'false');
-          option.textContent = name;
-          option.addEventListener('click', () => {
-            selectedManufacturer = index === 0 ? '' : name;
-            manufacturerValue.textContent = name;
-            manufacturerOptions.querySelectorAll('.manufacturer-option').forEach(item => {
-              item.setAttribute('aria-selected', item === option ? 'true' : 'false');
-            });
-            manufacturerOptions.hidden = true;
-            manufacturerTrigger.setAttribute('aria-expanded', 'false');
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.value = name;
+          checkbox.checked = false;
+          const text = document.createElement('span');
+          text.textContent = name;
+          option.append(checkbox, text);
+          checkbox.addEventListener('change', () => {
+            if (checkbox.checked) selectedManufacturers.add(name);
+            else selectedManufacturers.delete(name);
+            manufacturerValue.textContent = selectedManufacturers.size
+              ? selectedManufacturers.size + (selectedManufacturers.size === 1 ? ' company' : ' companies')
+              : 'Select';
             refreshVisibleProducts();
           });
           manufacturerOptions.appendChild(option);
@@ -1936,14 +1937,16 @@
           rail.querySelectorAll('.story').forEach(card => {
             const isLoopClone = card.dataset.loopClone === 'true';
             const isSelected = !wanted || wanted.has(card.dataset.productId);
-            const isManufacturerMatch = !selectedManufacturer ||
-              (card.dataset.brand || '').trim().toLocaleLowerCase() === selectedManufacturer.toLocaleLowerCase();
+            const cardBrand = (card.dataset.brand || '').trim().toLocaleLowerCase();
+            const isManufacturerMatch = !selectedManufacturers.size ||
+              Array.from(selectedManufacturers).some(name => name.toLocaleLowerCase() === cardBrand);
             card.style.display = (!isLoopClone || (!wanted && !selectedManufacturer)) && isSelected && isManufacturerMatch ? '' : 'none';
           });
           filteredOriginals = originals.filter(card => {
             const isSelected = !wanted || wanted.has(card.dataset.productId);
-            const isManufacturerMatch = !selectedManufacturer ||
-              (card.dataset.brand || '').trim().toLocaleLowerCase() === selectedManufacturer.toLocaleLowerCase();
+            const cardBrand = (card.dataset.brand || '').trim().toLocaleLowerCase();
+            const isManufacturerMatch = !selectedManufacturers.size ||
+              Array.from(selectedManufacturers).some(name => name.toLocaleLowerCase() === cardBrand);
             return isSelected && isManufacturerMatch;
           });
           count = filteredOriginals.length;
@@ -1961,7 +1964,7 @@
               const lastRect = lastCard.getBoundingClientRect();
               const groupWidth = lastRect.right - firstRect.left;
 
-              if (selectedManufacturer && groupWidth < rail.clientWidth) {
+              if (selectedManufacturers.size && groupWidth < rail.clientWidth) {
                 const sideSpace = Math.max(0, (rail.clientWidth - groupWidth) / 2);
                 rail.style.setProperty('padding-inline', sideSpace + 'px', 'important');
               } else {
@@ -3630,38 +3633,59 @@
       position: absolute;
       z-index: 100;
       top: calc(100% + 9px);
-      left: 46px;
-      width: clamp(320px, 24vw, 400px);
-      max-height: min(390px, 65vh);
+      left: calc(10vw + 24px);
+      width: clamp(560px, 52vw, 820px);
+      max-width: calc(80vw - 32px);
+      max-height: min(470px, 70vh);
       overflow-y: auto;
       box-sizing: border-box;
-      padding: 9px;
+      padding: 16px;
       border: 1px solid #c5ced8;
       border-radius: 18px;
       background: #fff;
       box-shadow: 0 12px 34px rgba(25,45,65,.2);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px 12px;
     }
     html body .product-viewport .manufacturer-filter .manufacturer-options[hidden] {
       display: none !important;
     }
     html body .product-viewport .manufacturer-filter .manufacturer-option {
-      display: block;
+      display: flex;
+      align-items: center;
+      gap: 8px;
       width: 100%;
-      min-height: 42px;
-      padding: .65rem .85rem;
+      min-width: 0;
+      min-height: 36px;
+      padding: .38rem .5rem;
       border: 0;
-      border-radius: 11px;
+      border-radius: 9px;
       background: transparent;
       color: #202830;
       font: inherit;
       font-size: .59rem;
+      line-height: 1.25;
       text-align: left;
-      white-space: nowrap;
+      white-space: normal;
+      overflow-wrap: anywhere;
       cursor: pointer;
     }
-    html body .product-viewport .manufacturer-filter .manufacturer-option:hover,
-    html body .product-viewport .manufacturer-filter .manufacturer-option[aria-selected="true"] {
+    html body .product-viewport .manufacturer-filter .manufacturer-option:hover {
       background: #edf3f8;
+    }
+    html body .product-viewport .manufacturer-filter .manufacturer-option input {
+      flex: 0 0 auto;
+      width: 15px;
+      height: 15px;
+      margin: 0;
+      accent-color: #0878bd;
+    }
+    @media screen and (min-width: 901px) and (max-width: 1150px) {
+      html body .product-viewport .manufacturer-filter .manufacturer-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: clamp(500px, 62vw, 700px);
+      }
     }
     html body .product-viewport.comparison-filter-active .manufacturer-filter {
       display: none;
