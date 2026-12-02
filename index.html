@@ -3698,23 +3698,27 @@
       justify-self: end;
       min-width: 76px;
       margin-top: 8px;
-      padding: .48rem 1.1rem;
-      border: 1px solid #075b91;
-      border-radius: 9px;
-      background: #075b91;
-      color: #fff;
+      padding: .42rem 1rem;
+      border: 1px solid #aeb8c1;
+      border-radius: 12px;
+      background: #fff;
+      background-image: none;
+      color: #075b91;
       font: inherit;
       font-size: .7rem;
       font-weight: 600;
       cursor: pointer;
+      box-shadow: none;
+      transition: border-color 120ms ease, color 120ms ease;
     }
-    html body .product-viewport .manufacturer-filter .manufacturer-ok:hover {
-      background: #064773;
-      border-color: #064773;
-    }
+    html body .product-viewport .manufacturer-filter .manufacturer-ok:hover,
     html body .product-viewport .manufacturer-filter .manufacturer-ok:focus-visible {
-      outline: 2px solid #397eb8;
-      outline-offset: 2px;
+      background: #fff;
+      background-image: none;
+      border: 3px solid #0878bd;
+      color: #064773;
+      outline: none;
+      box-shadow: none;
     }
     @media screen and (min-width: 901px) and (max-width: 1150px) {
       html body .product-viewport .manufacturer-filter .manufacturer-options {
