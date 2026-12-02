@@ -1920,7 +1920,15 @@
             active = originals.indexOf(filteredOriginals[0]);
             requestAnimationFrame(() => {
               refreshCardCenters();
-              rail.scrollLeft = 0;
+              // Centre the filtered manufacturer set in the visible gallery.
+              // If the set is wider than the viewport, centre its midpoint so
+              // the initial view is balanced rather than starting hard-left.
+              const firstCard = filteredOriginals[0];
+              const lastCard = filteredOriginals[filteredOriginals.length - 1];
+              const groupMidpoint = (firstCard.offsetLeft + lastCard.offsetLeft + lastCard.offsetWidth) / 2;
+              const centredLeft = groupMidpoint - rail.clientWidth / 2;
+              const maxLeft = Math.max(0, rail.scrollWidth - rail.clientWidth);
+              rail.scrollLeft = Math.max(0, Math.min(maxLeft, centredLeft));
               updateUI();
             });
           } else {
