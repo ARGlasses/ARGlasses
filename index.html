@@ -1977,10 +1977,10 @@
               }
             } else {
               if (card.dataset.mobileFlat === 'true') delete card.dataset.mobileFlat;
-              const spread = Math.min(1, dist / Math.max(rail.clientWidth * .68, 1));
-              const angle = Math.max(-32, Math.min(32, delta / Math.max(rail.clientWidth, 1) * 64));
-              card.style.transform = 'translateZ(' + (-spread * 65).toFixed(1) +
-                'px) rotateY(' + angle.toFixed(2) + 'deg) scale(' + (1 - spread * .08).toFixed(3) + ')';
+              // Keep the original card geometry perfectly stable on desktop.
+              // The old per-frame 3D rotation/scale made cards appear to drift,
+              // shrink and slide through the newly exposed side gaps during arrows.
+              card.style.transform = 'translateZ(0) rotateY(0deg) scale(1)';
             }
             const isActive = dist < card.offsetWidth * .28;
             const isNeighbour = dist < card.offsetWidth * 1.15;
