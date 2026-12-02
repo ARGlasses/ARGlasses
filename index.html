@@ -802,6 +802,33 @@
     }
   </style>
 
+
+<style id="homepage-desktop-five-card-window-v1">
+  /* Homepage desktop only: show a centred window of exactly five complete cards.
+     The existing carousel script still advances through the full catalogue. */
+  @media screen and (min-width: 901px) {
+    html body .product-viewport .rail {
+      box-sizing: border-box !important;
+      width: 100% !important;
+      max-width: 1470px !important;
+      margin-inline: auto !important;
+      padding-inline: 0 !important;
+      gap: 10px !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      scroll-padding-inline: 0 !important;
+    }
+    html body .product-viewport .rail > .story {
+      box-sizing: border-box !important;
+      flex: 0 0 calc((100% - 40px) / 5) !important;
+      width: calc((100% - 40px) / 5) !important;
+      max-width: calc((100% - 40px) / 5) !important;
+      min-width: 0 !important;
+      transform: none !important;
+    }
+  }
+</style>
+
 </head>
 <body class="comparison-page">
   <!-- Shared header is rendered in the initial HTML on the homepage to prevent a late-appearing navigation bar. Keep in sync with header.html. -->
