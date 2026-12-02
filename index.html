@@ -803,31 +803,6 @@
   </style>
 
 
-<style id="homepage-desktop-five-card-window-v1">
-  /* Homepage desktop only: show a centred window of exactly five complete cards.
-     The existing carousel script still advances through the full catalogue. */
-  @media screen and (min-width: 901px) {
-    html body .product-viewport .rail {
-      box-sizing: border-box !important;
-      width: 100% !important;
-      max-width: none !important;
-      margin-inline: 0 !important;
-      padding-inline: 0 !important;
-      gap: 10px !important;
-      overflow-x: auto !important;
-      overflow-y: hidden !important;
-      scroll-padding-inline: 0 !important;
-    }
-    html body .product-viewport .rail > .story {
-      box-sizing: border-box !important;
-      flex: 0 0 calc((100% - 40px) / 5) !important;
-      width: calc((100% - 40px) / 5) !important;
-      max-width: calc((100% - 40px) / 5) !important;
-      min-width: 0 !important;
-      transform: none !important;
-    }
-  }
-</style>
 
 </head>
 <body class="comparison-page">
@@ -1929,6 +1904,15 @@
               card.classList.toggle('is-gallery-neighbour', isNeighbour);
               card.dataset.galleryNeighbour = String(isNeighbour);
             }
+          });
+          // On desktop, keep only the five cards nearest the centred active card
+          // visible. Do not resize or otherwise alter the original card dimensions.
+          const desktopFiveCardView = window.matchMedia('(min-width: 901px)').matches;
+          const closestCardIndex = allCards.indexOf(closest);
+          allCards.forEach((card, cardIndex) => {
+            const showCard = !desktopFiveCardView || Math.abs(cardIndex - closestCardIndex) <= 2;
+            card.style.visibility = showCard ? '' : 'hidden';
+            card.style.pointerEvents = showCard ? '' : 'none';
           });
           const index = Number(closest.dataset.originalIndex);
           active = Number.isInteger(index) ? index : originals.indexOf(closest);
