@@ -526,7 +526,7 @@ body.comparison-page .compare-hero .compare-trust span:before{color:#1681b7}
   #comparison-preview .comparison-preview-actions {
     position: absolute;
     top: 50%;
-    right: clamp(6rem, 10vw, 10rem);
+    right: 1rem;
     transform: translateY(-50%);
     width: min(220px, 19vw);
     min-width: 185px;
@@ -562,7 +562,7 @@ body.comparison-page .compare-hero .compare-trust span:before{color:#1681b7}
 /* Small laptop: move the positioned NEXT STEP panel right without changing its vertical centering. */
 @media (min-width: 901px) and (max-width: 1199px) {
   #comparison-preview .comparison-preview-actions {
-    right: calc(clamp(6rem, 10vw, 10rem) - 24px) !important;
+    right: 1rem !important;
     transform: translateY(-50%) !important;
   }
 }
