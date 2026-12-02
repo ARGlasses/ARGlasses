@@ -3436,4 +3436,26 @@
 
 
 
+
+<style id="homepage-carousel-side-gutters-v1">
+  /* Add breathing room around the desktop homepage carousel without resizing its cards. */
+  @media screen and (min-width: 901px) {
+    html body .product-viewport {
+      width: 92% !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      box-sizing: border-box !important;
+    }
+  }
+  /* The compact desktop cards were sized as a percentage of the full-width rail.
+     Keep their original physical width when the outer carousel is narrowed. */
+  @media screen and (min-width: 1100px) {
+    html body .product-viewport .rail > .story {
+      flex: 0 0 calc(15.5vw - 3.72px) !important;
+      width: calc(15.5vw - 3.72px) !important;
+      max-width: calc(15.5vw - 3.72px) !important;
+    }
+  }
+</style>
+
 </body></html>
