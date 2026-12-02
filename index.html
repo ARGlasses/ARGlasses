@@ -1833,11 +1833,23 @@
           .sort((a, b) => a.localeCompare(b));
         const manufacturerFilter = document.createElement('div');
         manufacturerFilter.className = 'manufacturer-filter';
-        manufacturerFilter.innerHTML = '<label id="gallery-manufacturer-label">Filters</label><button type="button" class="manufacturer-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="gallery-manufacturer-label gallery-manufacturer-value"><span id="gallery-manufacturer-value">Company</span><span class="manufacturer-chevron" aria-hidden="true">⌄</span></button><div class="manufacturer-options" role="group" aria-label="Filter by companies" hidden></div>';
+        manufacturerFilter.innerHTML = '<label id="gallery-manufacturer-label">Filters</label><button type="button" class="manufacturer-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="gallery-manufacturer-label gallery-manufacturer-value"><span id="gallery-manufacturer-value">Company</span><span class="manufacturer-chevron" aria-hidden="true">⌄</span></button><button type="button" class="manufacturer-clear">Clear</button><div class="manufacturer-options" role="group" aria-label="Filter by companies" hidden></div>';
         const manufacturerTrigger = manufacturerFilter.querySelector('.manufacturer-trigger');
+        const manufacturerClear = manufacturerFilter.querySelector('.manufacturer-clear');
         const manufacturerValue = manufacturerFilter.querySelector('#gallery-manufacturer-value');
         const manufacturerOptions = manufacturerFilter.querySelector('.manufacturer-options');
         const selectedManufacturers = new Set();
+        manufacturerClear.addEventListener('click', () => {
+          selectedManufacturers.clear();
+          manufacturerOptions.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.checked = false;
+          });
+          manufacturerValue.textContent = 'Company';
+          manufacturerOptions.hidden = true;
+          manufacturerTrigger.setAttribute('aria-expanded', 'false');
+          refreshVisibleProducts();
+          manufacturerTrigger.focus();
+        });
         manufacturerNames.forEach(name => {
           const option = document.createElement('label');
           option.className = 'manufacturer-option';
@@ -3640,6 +3652,34 @@
       flex: 0 0 auto;
       font-size: 1.05rem;
       line-height: 1;
+    }
+    html body .product-viewport .manufacturer-filter .manufacturer-clear {
+      width: 100%;
+      min-width: 0;
+      min-height: 42px;
+      box-sizing: border-box;
+      padding: .55rem .7rem;
+      border: 1px solid #aeb8c1;
+      border-radius: 12px;
+      background: #fff;
+      background-image: none;
+      color: #075b91;
+      font: inherit;
+      font-size: .72rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: none;
+      transition: border-color 120ms ease, color 120ms ease;
+    }
+    html body .product-viewport .manufacturer-filter .manufacturer-clear:hover,
+    html body .product-viewport .manufacturer-filter .manufacturer-clear:focus-visible {
+      background: #fff;
+      background-image: none;
+      border: 3px solid #0878bd;
+      color: #064773;
+      outline: none;
+      box-shadow: none;
     }
     html body .product-viewport .manufacturer-filter .manufacturer-options {
       position: absolute;
