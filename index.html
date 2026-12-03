@@ -3876,7 +3876,8 @@
   @media screen and (min-width: 901px) and (max-width: 1599px) and (hover: hover) and (pointer: fine) {
     html body .product-viewport {
       container-type: inline-size;
-      height: 100svh !important;
+      /* The fixed header already reserves 56px above the page content. */
+      height: calc(100svh - 56px) !important;
       min-height: 0 !important;
       max-height: none !important;
       width: 80% !important;
