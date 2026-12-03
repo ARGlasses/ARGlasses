@@ -3187,16 +3187,7 @@
   }
 </style>
 
-<style id="laptop-product-gallery-scale">
-  /* Desktop only: scale each complete product card as one unit.
-     This preserves image, copy, buttons and internal proportions together.
-     The 901px lower bound deliberately excludes tablet, mobile and Fold layouts. */
-  @media screen and (min-width: 901px) and (max-width: 1599px) {
-    html body .product-viewport .rail > .story {
-      zoom: clamp(.78, calc(100vw / 1600), 1) !important;
-    }
-  }
-</style>
+
 
 <style id="laptop-stop-bullets-at-audio">
   /* Laptop only: show the product bullets through Audio, and hide later specs. */
@@ -3448,15 +3439,7 @@
 
 </style>
 
-<style id="small-laptop-carousel-vertical-adjustment">
-  /* Smaller laptop screens: lower the carousel by half a line relative to
-     the standard desktop position, without affecting tablets or phones. */
-  @media screen and (min-width: 901px) and (max-width: 1599px) {
-    html body .product-viewport .rail > .story {
-      top: -16px !important;
-    }
-  }
-</style>
+
 
 <style id="comparison-scroll-header-clearance-v1">
   /* Intentional in-page navigation must stop below the shared site header. */
@@ -3891,5 +3874,217 @@
   }
 </style>
 
+
+
+<style id="desktop-small-window-uniform-card-scaling-v2">
+  /*
+   * Desktop-only proportional catalogue layout.
+   * Cards use their 1600px reference dimensions and are zoomed as one unit.
+   * Fine-pointer/hover gating protects touch tablets, mobile and Fold layouts.
+   */
+  @media screen and (min-width: 901px) and (max-width: 1599px) and (hover: hover) and (pointer: fine) {
+    html body .product-viewport {
+      --desktop-card-scale: clamp(.55, calc(100vw * .0006341 - .01523), 1);
+      width: 80% !important;
+      height: calc(100svh - 72px) !important;
+      min-height: 0 !important;
+      max-height: calc(100svh - 72px) !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      box-sizing: border-box !important;
+    }
+
+    html body .product-viewport .rail {
+      display: flex !important;
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      box-sizing: border-box !important;
+      align-items: center !important;
+      gap: calc(.55vw) !important;
+      padding-inline: calc(.75rem * var(--desktop-card-scale)) !important;
+      scroll-padding-inline: calc(.75rem * var(--desktop-card-scale)) !important;
+      perspective: none !important;
+      transform-style: flat !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      scroll-snap-type: x mandatory !important;
+    }
+
+    html body .product-viewport .rail > .story {
+      box-sizing: border-box !important;
+      position: relative !important;
+      display: block !important;
+      flex: 0 0 244.28px !important;
+      width: 244.28px !important;
+      min-width: 0 !important;
+      max-width: 244.28px !important;
+      height: min(88svh, 760px) !important;
+      max-height: calc(100svh - 88px) !important;
+      min-height: 0 !important;
+      align-self: center !important;
+      top: 0 !important;
+      translate: none !important;
+      transform: none !important;
+      zoom: var(--desktop-card-scale) !important;
+      scroll-snap-align: center !important;
+      overflow: hidden !important;
+      border-radius: 12px !important;
+      border: 1px solid #d5dde6 !important;
+    }
+
+    html body .product-viewport .rail > .story > picture {
+      position: absolute !important;
+      inset: 0 0 auto 0 !important;
+      display: block !important;
+      width: 100% !important;
+      height: 38% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+    }
+
+    html body .product-viewport .rail > .story > picture > img.bg,
+    html body .product-viewport .rail > .story > img.bg {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: none !important;
+      max-height: none !important;
+      margin: 0 !important;
+      padding: .65rem .55rem .25rem !important;
+      box-sizing: border-box !important;
+      object-fit: contain !important;
+      object-position: center center !important;
+      transform: none !important;
+    }
+
+    html body .product-viewport .rail > .story > .story-content {
+      position: absolute !important;
+      inset: auto 0 0 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      justify-content: flex-start !important;
+      box-sizing: border-box !important;
+      width: 100% !important;
+      height: 62% !important;
+      max-width: none !important;
+      gap: .3rem !important;
+      padding: calc(.55rem + 1.5em) .65rem 1.1rem !important;
+      margin: 0 !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      background: #fff !important;
+      text-align: left !important;
+      transform: none !important;
+    }
+
+    html body .product-viewport .rail > .story .story-kicker {
+      display: block !important;
+      width: 100% !important;
+      margin: 0 !important;
+      font-size: .64rem !important;
+      line-height: 1.2 !important;
+      text-align: left !important;
+    }
+
+    html body .product-viewport .rail > .story .product-category {
+      display: inline-block !important;
+      width: max-content !important;
+      max-width: 100% !important;
+      margin: .08rem 0 !important;
+      padding: .1rem .25rem !important;
+      font-size: .56rem !important;
+      line-height: 1.2 !important;
+    }
+
+    html body .product-viewport .rail > .story .story-title {
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: .08rem 0 !important;
+      font-size: .95rem !important;
+      line-height: 1.2 !important;
+      overflow-wrap: anywhere !important;
+      text-align: left !important;
+    }
+
+    html body .product-viewport .rail > .story .story-teaser {
+      display: block !important;
+      flex: 0 1 auto !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      margin: .08rem 0 !important;
+      overflow: visible !important;
+      font-size: .66rem !important;
+      line-height: 1.22 !important;
+      white-space: normal !important;
+      overflow-wrap: anywhere !important;
+    }
+
+    html body .product-viewport .rail > .story .story-teaser .price-line,
+    html body .product-viewport .rail > .story .story-teaser .spec-line {
+      display: block !important;
+      width: 100% !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: clip !important;
+      overflow-wrap: normal !important;
+    }
+
+    html body .product-viewport .rail > .story .product-price {
+      display: none !important;
+    }
+
+    html body .product-viewport .rail > .story .story-actions {
+      display: flex !important;
+      flex: 0 0 auto !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      justify-content: flex-end !important;
+      width: 100% !important;
+      gap: .3rem !important;
+      margin: auto 0 0 !important;
+      padding: .45rem 0 0 !important;
+      min-height: 0 !important;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    html body .product-viewport .rail > .story:hover .story-actions,
+    html body .product-viewport .rail > .story:focus-within .story-actions {
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+    }
+
+    html body .product-viewport .rail > .story .story-actions a.amazon-button,
+    html body .product-viewport .rail > .story .story-actions button {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-sizing: border-box !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      min-height: 2.2rem !important;
+      margin: 0 !important;
+      padding: .42rem .35rem !important;
+      font-size: .64rem !important;
+      line-height: 1.2 !important;
+      white-space: normal !important;
+      overflow-wrap: anywhere !important;
+      text-align: center !important;
+    }
+
+    html body .product-viewport .rail > .story .story-actions {
+      transition: opacity 160ms ease, visibility 160ms ease !important;
+    }
+  }
+</style>
 
 </body></html>
