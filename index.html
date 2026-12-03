@@ -3894,4 +3894,59 @@
     }
   }
 </style>
+
+<style id="desktop-catalogue-proportional-scaling-v1">
+  /* Scale the full desktop catalogue card system down together on narrower screens. */
+  @media screen and (min-width: 901px) and (max-width: 1599px) {
+    html body .product-viewport .rail > .story {
+      height: clamp(390px, 42.5vw, 680px) !important;
+      border-radius: clamp(7px, .75vw, 12px) !important;
+      border-width: clamp(1px, .125vw, 2px) !important;
+    }
+    html body .product-viewport .rail > .story > picture,
+    html body .product-viewport .rail > .story > img.bg {
+      height: 33% !important;
+    }
+    html body .product-viewport .rail > .story > picture > img.bg,
+    html body .product-viewport .rail > .story > img.bg {
+      padding: clamp(.35rem, .9vw, 1.4rem) clamp(.15rem, .35vw, .4rem) clamp(.1rem, .25vw, .4rem) !important;
+    }
+    html body .product-viewport .rail > .story .story-content {
+      height: 67% !important;
+      padding: clamp(.3rem, .8vw, .8rem) clamp(.25rem, .55vw, .55rem) clamp(.6rem, 1vw, 1.6rem) !important;
+      gap: clamp(.1rem, .18vw, .22rem) !important;
+    }
+    html body .product-viewport .rail > .story .story-kicker {
+      font-size: clamp(.48rem, .64vw, .64rem) !important;
+    }
+    html body .product-viewport .rail > .story .product-category {
+      font-size: clamp(.42rem, .56vw, .56rem) !important;
+      padding: clamp(.06rem, .1vw, .1rem) clamp(.12rem, .25vw, .25rem) !important;
+      border-radius: clamp(5px, .45vw, 8px) !important;
+    }
+    html body .product-viewport .rail > .story .story-title {
+      font-size: clamp(.68rem, .95vw, 1rem) !important;
+      line-height: 1.14 !important;
+    }
+    html body .product-viewport .rail > .story .story-teaser {
+      font-size: clamp(.5rem, .68vw, .73rem) !important;
+      line-height: 1.32 !important;
+    }
+    html body .product-viewport .rail > .story .product-price {
+      font-size: clamp(.52rem, .68vw, .68rem) !important;
+    }
+    html body .product-viewport .rail > .story .story-actions {
+      padding-top: clamp(.25rem, .45vw, .65rem) !important;
+      min-height: clamp(1.6rem, 2.5vw, 2.5rem) !important;
+      gap: clamp(.12rem, .22vw, .22rem) !important;
+    }
+    html body .product-viewport .rail > .story .story-actions .amazon-button {
+      min-height: clamp(1.6rem, 2.5vw, 2.5rem) !important;
+      padding: clamp(.2rem, .34vw, .34rem) clamp(.12rem, .25vw, .25rem) !important;
+      font-size: clamp(.48rem, .6vw, .6rem) !important;
+      line-height: 1.15 !important;
+      border-radius: clamp(5px, .45vw, 8px) !important;
+    }
+  }
+</style>
 </body></html>
