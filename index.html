@@ -4078,6 +4078,23 @@
       transition: opacity 160ms ease, visibility 160ms ease !important;
     }
   }
+
+
+    /* On smaller desktop/laptop screens, remove Company Info and place
+       Compare models in the lower button position it previously occupied. */
+    html body .product-viewport .rail > .story .story-actions {
+      height: 4.9rem !important;
+      flex: 0 0 4.9rem !important;
+      justify-content: flex-end !important;
+    }
+
+    html body .product-viewport .rail > .story .story-actions > a:nth-child(2) {
+      display: none !important;
+    }
+
+    html body .product-viewport .rail > .story .story-actions > a:first-child {
+      margin-top: auto !important;
+    }
 </style>
 
 
