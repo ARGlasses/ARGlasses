@@ -1964,8 +1964,12 @@
             const isManufacturerMatch = !selectedManufacturers.size ||
               Array.from(selectedManufacturers).some(name => name.toLocaleLowerCase() === cardBrand);
             // Show loop clones only when no company or comparison filter is active.
-          // With company filtering, render each matching original product exactly once.
-          card.style.display = (!isLoopClone || (!wanted && selectedManufacturers.size === 0)) && isSelected && isManufacturerMatch ? '' : 'none';
+            // The compact desktop card rules set display:block!important, so a
+            // normal inline display:none is not strong enough to hide unselected cards.
+            const shouldShow = (!isLoopClone || (!wanted && selectedManufacturers.size === 0)) &&
+              isSelected && isManufacturerMatch;
+            if (shouldShow) card.style.removeProperty('display');
+            else card.style.setProperty('display', 'none', 'important');
           });
           filteredOriginals = originals.filter(card => {
             const isSelected = !wanted || wanted.has(card.dataset.productId);
