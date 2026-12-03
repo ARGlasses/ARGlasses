@@ -379,7 +379,7 @@
     }
 
 /* Desktop catalogue rail: force five compact cards into the actual rail width. */
-@media (min-width: 1100px) {
+@media (min-width: 901px) {
   .product-viewport { overflow: hidden; }
   .product-viewport .rail {
     display: flex !important;
@@ -3869,196 +3869,139 @@
 
 
 
-<style id="desktop-small-window-uniform-card-scaling-v3">
-  /*
-   * Scale the complete desktop gallery in one proportion as either the
-   * available width or height decreases. The card uses CSS zoom (not transform),
-   * so its contents and its flex layout footprint shrink together.
-   * The fine-pointer/hover gate leaves touch tablets, phones and Fold layouts alone.
-   */
+
+
+
+<style id="desktop-laptop-proportional-gallery-v4">
   @media screen and (min-width: 901px) and (max-width: 1599px) and (hover: hover) and (pointer: fine) {
     html body .product-viewport {
-      --desktop-gallery-scale: clamp(.55, min(calc(100vw * .000625), calc(100svh * .001111)), 1);
-      width: 80% !important;
-      height: calc(828px * var(--desktop-gallery-scale)) !important;
+      container-type: inline-size;
+      height: 100svh !important;
       min-height: 0 !important;
-      max-height: calc(828px * var(--desktop-gallery-scale)) !important;
-      margin-left: auto !important;
-      margin-right: auto !important;
-      box-sizing: border-box !important;
+      max-height: none !important;
+      width: 80% !important;
+      margin-inline: auto !important;
       overflow: visible !important;
     }
-
     html body .product-viewport .rail {
-      display: flex !important;
-      width: 100% !important;
       height: 100% !important;
       min-height: 0 !important;
-      box-sizing: border-box !important;
       align-items: center !important;
-      gap: calc(.55vw * var(--desktop-gallery-scale)) !important;
-      padding-inline: calc(.75rem * var(--desktop-gallery-scale)) !important;
-      scroll-padding-inline: calc(.75rem * var(--desktop-gallery-scale)) !important;
-      perspective: none !important;
-      transform-style: flat !important;
+      gap: .7cqi !important;
+      padding-inline: 1cqi !important;
       overflow-x: auto !important;
       overflow-y: hidden !important;
-      scroll-snap-type: x mandatory !important;
+      perspective: none !important;
+      transform-style: flat !important;
     }
-
     html body .product-viewport .rail > .story {
+      container-type: inline-size;
       box-sizing: border-box !important;
-      position: relative !important;
-      display: block !important;
-      flex: 0 0 244.28px !important;
-      width: 244.28px !important;
+      flex: 0 0 15.5% !important;
+      width: 15.5% !important;
       min-width: 0 !important;
-      max-width: 244.28px !important;
-      height: 760px !important;
-      max-height: 760px !important;
+      max-width: 15.5% !important;
+      height: auto !important;
+      aspect-ratio: .35 !important;
+      max-height: none !important;
       min-height: 0 !important;
-      align-self: center !important;
+      position: relative !important;
       top: 0 !important;
       translate: none !important;
       transform: none !important;
-      zoom: var(--desktop-gallery-scale) !important;
-      scroll-snap-align: center !important;
       overflow: hidden !important;
-      border-radius: 12px !important;
+      border-radius: 1.2cqi !important;
       border: 1px solid #d5dde6 !important;
     }
-
-    html body .product-viewport .rail > .story > picture {
+    html body .product-viewport .rail > .story > picture,
+    html body .product-viewport .rail > .story > img.bg {
       position: absolute !important;
       inset: 0 0 auto 0 !important;
       display: block !important;
       width: 100% !important;
-      height: 38% !important;
+      height: 33% !important;
+      max-width: none !important;
+      max-height: none !important;
       margin: 0 !important;
-      padding: 0 !important;
-      overflow: hidden !important;
+      padding: 5.8cqi 1.7cqi 1.7cqi !important;
+      box-sizing: border-box !important;
+      object-fit: contain !important;
+      object-position: center !important;
+      transform: none !important;
     }
-
-    html body .product-viewport .rail > .story > picture > img.bg,
-    html body .product-viewport .rail > .story > img.bg {
+    html body .product-viewport .rail > .story > picture > img.bg {
       position: absolute !important;
       inset: 0 !important;
       width: 100% !important;
       height: 100% !important;
-      max-width: none !important;
-      max-height: none !important;
-      margin: 0 !important;
-      padding: .65rem .55rem .25rem !important;
-      box-sizing: border-box !important;
+      padding: 0 !important;
       object-fit: contain !important;
-      object-position: center center !important;
-      transform: none !important;
     }
-
     html body .product-viewport .rail > .story > .story-content {
       position: absolute !important;
       inset: auto 0 0 0 !important;
       display: flex !important;
       flex-direction: column !important;
+      justify-content: center !important;
       align-items: stretch !important;
-      justify-content: flex-start !important;
       box-sizing: border-box !important;
       width: 100% !important;
-      height: 62% !important;
+      height: 67% !important;
       max-width: none !important;
-      gap: .3rem !important;
-      padding: calc(.55rem + 1.5em) .65rem 1.1rem !important;
+      gap: .9cqi !important;
+      padding: calc(2.3cqi + 3.5em) 2.3cqi 6.7cqi !important;
       margin: 0 !important;
-      overflow-x: hidden !important;
-      overflow-y: auto !important;
+      overflow: hidden !important;
       background: #fff !important;
       text-align: left !important;
       transform: none !important;
     }
-
     html body .product-viewport .rail > .story .story-kicker {
-      display: block !important;
-      width: 100% !important;
+      font-size: 2.7cqi !important;
+      line-height: 1.2 !important;
       margin: 0 !important;
-      font-size: .64rem !important;
-      line-height: 1.2 !important;
-      text-align: left !important;
     }
-
     html body .product-viewport .rail > .story .product-category {
-      display: inline-block !important;
-      width: max-content !important;
-      max-width: 100% !important;
-      margin: .08rem 0 !important;
-      padding: .1rem .25rem !important;
-      font-size: .56rem !important;
+      font-size: 2.35cqi !important;
       line-height: 1.2 !important;
+      padding: .45cqi 1cqi !important;
+      margin: .4cqi 0 !important;
     }
-
     html body .product-viewport .rail > .story .story-title {
-      display: block !important;
       width: 100% !important;
       max-width: 100% !important;
-      margin: .08rem 0 !important;
-      font-size: .95rem !important;
-      line-height: 1.2 !important;
+      font-size: 4cqi !important;
+      line-height: 1.14 !important;
+      margin: .4cqi 0 !important;
       overflow-wrap: anywhere !important;
-      text-align: left !important;
     }
-
     html body .product-viewport .rail > .story .story-teaser {
-      display: block !important;
-      flex: 0 1 auto !important;
       width: 100% !important;
       min-width: 0 !important;
-      min-height: 0 !important;
-      max-height: none !important;
-      margin: .08rem 0 !important;
-      overflow: visible !important;
-      font-size: .66rem !important;
-      line-height: 1.22 !important;
-      white-space: normal !important;
+      min-height: calc(2 * 1.32em) !important;
+      max-height: calc(2 * 1.32em) !important;
+      font-size: 2.85cqi !important;
+      line-height: 1.32 !important;
+      margin: .2cqi 0 0 !important;
+      display: -webkit-box !important;
+      -webkit-box-orient: vertical !important;
+      -webkit-line-clamp: 2 !important;
+      overflow: hidden !important;
       overflow-wrap: anywhere !important;
     }
-
-    html body .product-viewport .rail > .story .story-teaser .price-line,
-    html body .product-viewport .rail > .story .story-teaser .spec-line {
-      display: block !important;
-      width: 100% !important;
-      white-space: nowrap !important;
-      overflow: hidden !important;
-      text-overflow: clip !important;
-      overflow-wrap: normal !important;
-    }
-
     html body .product-viewport .rail > .story .product-price {
-      display: none !important;
+      min-height: 1.3em !important;
+      font-size: 2.85cqi !important;
+      margin-top: .3cqi !important;
     }
-
     html body .product-viewport .rail > .story .story-actions {
       display: flex !important;
-      flex: 0 0 auto !important;
       flex-direction: column !important;
-      align-items: stretch !important;
-      justify-content: flex-end !important;
-      width: 100% !important;
-      gap: .3rem !important;
-      margin: auto 0 0 !important;
-      padding: .45rem 0 0 !important;
+      gap: .9cqi !important;
+      margin-top: auto !important;
+      padding-top: 2.7cqi !important;
       min-height: 0 !important;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 160ms ease, visibility 160ms ease !important;
     }
-
-    html body .product-viewport .rail > .story:hover .story-actions,
-    html body .product-viewport .rail > .story:focus-within .story-actions {
-      opacity: 1 !important;
-      visibility: visible !important;
-      pointer-events: auto !important;
-    }
-
     html body .product-viewport .rail > .story .story-actions a.amazon-button,
     html body .product-viewport .rail > .story .story-actions button {
       display: flex !important;
@@ -4066,39 +4009,46 @@
       justify-content: center !important;
       box-sizing: border-box !important;
       width: 100% !important;
-      max-width: 100% !important;
-      min-height: 2.2rem !important;
+      min-height: 10.5cqi !important;
       margin: 0 !important;
-      padding: .42rem .35rem !important;
-      font-size: .64rem !important;
-      line-height: 1.2 !important;
+      padding: 1.4cqi 1cqi !important;
+      font-size: 2.55cqi !important;
+      line-height: 1.15 !important;
       white-space: normal !important;
       overflow-wrap: anywhere !important;
       text-align: center !important;
     }
-
+    html body .product-viewport > .arrow.left {
+      left: calc(-5vw + 1cqi) !important;
+    }
+    html body .product-viewport > .arrow.right {
+      right: calc(-5vw + 1cqi) !important;
+    }
     html body .product-viewport > .arrow {
-      width: calc(2.6rem * var(--desktop-gallery-scale)) !important;
-      height: calc(2.6rem * var(--desktop-gallery-scale)) !important;
+      width: 2.7cqi !important;
+      height: 2.7cqi !important;
+      min-width: 24px !important;
+      min-height: 24px !important;
+      z-index: 90 !important;
     }
-
     html body .product-viewport > .arrow svg {
-      width: calc(1.25rem * var(--desktop-gallery-scale)) !important;
-      height: calc(1.25rem * var(--desktop-gallery-scale)) !important;
+      width: 1.3cqi !important;
+      height: 1.3cqi !important;
+      min-width: 12px !important;
+      min-height: 12px !important;
     }
-
     html body .product-viewport .dots {
-      bottom: calc(.8rem * var(--desktop-gallery-scale)) !important;
-      gap: calc(.45rem * var(--desktop-gallery-scale)) !important;
+      bottom: 1cqi !important;
+      gap: .4cqi !important;
     }
-
     html body .product-viewport .dots button {
-      width: calc(8px * var(--desktop-gallery-scale)) !important;
-      height: calc(8px * var(--desktop-gallery-scale)) !important;
+      width: .85cqi !important;
+      height: .85cqi !important;
+      min-width: 5px !important;
+      min-height: 5px !important;
     }
-
     html body .product-viewport .dots button[aria-current="true"] {
-      width: calc(22px * var(--desktop-gallery-scale)) !important;
+      width: 1.7cqi !important;
     }
   }
 </style>
