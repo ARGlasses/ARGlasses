@@ -4147,6 +4147,12 @@
       font-size: clamp(.92rem, 1vw, 1.05rem) !important;
       line-height: 1.2 !important;
     }
+    /* The manufacturer name is wrapped in its own element by the title script.
+       Override its older fixed font-size so it always matches the model name. */
+    html body .product-viewport .story-content .story-title .manufacturer-inline {
+      font-size: inherit !important;
+      line-height: inherit !important;
+    }
     html body .product-viewport .story-content .story-teaser {
       font-size: clamp(.76rem, .82vw, .88rem) !important;
       line-height: 1.38 !important;
