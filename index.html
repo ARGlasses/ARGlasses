@@ -3953,6 +3953,20 @@
       transform: none !important;
     }
 
+    /* Direct IMG cards must use the same top image stage as PICTURE cards.
+       A full-card, vertically centred image was being covered by the opaque
+       lower text panel, making the product appear to have dropped underneath it. */
+    html body .product-viewport .rail > .story > img.bg {
+      inset: 0 0 auto 0 !important;
+      height: 38% !important;
+      z-index: 1 !important;
+      object-position: center center !important;
+    }
+
+    html body .product-viewport .rail > .story > .story-content {
+      z-index: 2 !important;
+    }
+
     html body .product-viewport .rail > .story > .story-content {
       position: absolute !important;
       inset: auto 0 0 0 !important;
