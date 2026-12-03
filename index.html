@@ -3877,7 +3877,7 @@
    */
   @media screen and (min-width: 901px) and (max-width: 1599px) and (hover: hover) and (pointer: fine) {
     html body .product-viewport {
-      --desktop-card-scale: clamp(.55, calc(100vw * .0006341 - .01523), 1);
+      --desktop-card-scale: calc(clamp(.55, calc(100vw * .0006341 - .01523), 1) * .95);
       width: 80% !important;
       height: calc(100svh - 72px) !important;
       min-height: 0 !important;
