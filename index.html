@@ -3798,4 +3798,41 @@
     box-shadow: none !important;
   }
 </style>
+
+<style id="gallery-compare-selected-state-consistency-v1">
+  /* Selected comparison cards always show the same blue outline and check badge,
+     overriding the neutral grey carousel border and focus-state rules. */
+  html body .product-viewport .rail > .story.product-card.gallery-compare-picked,
+  html body .product-viewport .rail > .story.product-card.gallery-compare-picked:hover,
+  html body .product-viewport .rail > .story.product-card.gallery-compare-picked:focus,
+  html body .product-viewport .rail > .story.product-card.gallery-compare-picked:focus-within,
+  html body .product-viewport .rail > .story.product-card.gallery-compare-picked.is-gallery-active {
+    box-sizing: border-box !important;
+    border: 3px solid #087db5 !important;
+    outline: none !important;
+    outline-color: transparent !important;
+    background: #edf8ff !important;
+    box-shadow: 0 0 0 2px rgba(8,125,181,.14), 0 8px 22px rgba(8,75,115,.16) !important;
+  }
+  html body .product-viewport .rail > .story.product-card.gallery-compare-picked .story-content {
+    background: #edf8ff !important;
+  }
+  html body .product-viewport .rail > .story.product-card.gallery-compare-picked::before {
+    content: '\\2713 Selected to compare' !important;
+    position: absolute !important;
+    top: .55rem !important;
+    left: .55rem !important;
+    z-index: 20 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: .35rem .6rem !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: #087db5 !important;
+    color: #fff !important;
+    font: 600 .72rem/1.2 Poppins,system-ui,sans-serif !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,.14) !important;
+    pointer-events: none !important;
+  }
+</style>
 </body></html>
