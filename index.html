@@ -3869,22 +3869,24 @@
 
 
 
-<style id="desktop-small-window-uniform-card-scaling-v2">
+<style id="desktop-small-window-uniform-card-scaling-v3">
   /*
-   * Desktop-only proportional catalogue layout.
-   * Cards use their 1600px reference dimensions and are zoomed as one unit.
-   * Fine-pointer/hover gating protects touch tablets, mobile and Fold layouts.
+   * Scale the complete desktop gallery in one proportion as either the
+   * available width or height decreases. The card uses CSS zoom (not transform),
+   * so its contents and its flex layout footprint shrink together.
+   * The fine-pointer/hover gate leaves touch tablets, phones and Fold layouts alone.
    */
   @media screen and (min-width: 901px) and (max-width: 1599px) and (hover: hover) and (pointer: fine) {
     html body .product-viewport {
-      --desktop-card-scale: clamp(.55, calc(100vw * .0006341 - .01523), 1);
+      --desktop-gallery-scale: clamp(.55, min(calc(100vw * .000625), calc(100svh * .001111)), 1);
       width: 80% !important;
-      height: calc(100svh - 72px) !important;
+      height: calc(828px * var(--desktop-gallery-scale)) !important;
       min-height: 0 !important;
-      max-height: calc(100svh - 72px) !important;
+      max-height: calc(828px * var(--desktop-gallery-scale)) !important;
       margin-left: auto !important;
       margin-right: auto !important;
       box-sizing: border-box !important;
+      overflow: visible !important;
     }
 
     html body .product-viewport .rail {
@@ -3894,9 +3896,9 @@
       min-height: 0 !important;
       box-sizing: border-box !important;
       align-items: center !important;
-      gap: calc(.55vw) !important;
-      padding-inline: calc(.75rem * var(--desktop-card-scale)) !important;
-      scroll-padding-inline: calc(.75rem * var(--desktop-card-scale)) !important;
+      gap: calc(.55vw * var(--desktop-gallery-scale)) !important;
+      padding-inline: calc(.75rem * var(--desktop-gallery-scale)) !important;
+      scroll-padding-inline: calc(.75rem * var(--desktop-gallery-scale)) !important;
       perspective: none !important;
       transform-style: flat !important;
       overflow-x: auto !important;
@@ -3912,14 +3914,14 @@
       width: 244.28px !important;
       min-width: 0 !important;
       max-width: 244.28px !important;
-      height: min(88svh, 760px) !important;
-      max-height: calc(100svh - 88px) !important;
+      height: 760px !important;
+      max-height: 760px !important;
       min-height: 0 !important;
       align-self: center !important;
       top: 0 !important;
       translate: none !important;
       transform: none !important;
-      zoom: var(--desktop-card-scale) !important;
+      zoom: var(--desktop-gallery-scale) !important;
       scroll-snap-align: center !important;
       overflow: hidden !important;
       border-radius: 12px !important;
@@ -4047,6 +4049,7 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
+      transition: opacity 160ms ease, visibility 160ms ease !important;
     }
 
     html body .product-viewport .rail > .story:hover .story-actions,
@@ -4074,8 +4077,28 @@
       text-align: center !important;
     }
 
-    html body .product-viewport .rail > .story .story-actions {
-      transition: opacity 160ms ease, visibility 160ms ease !important;
+    html body .product-viewport > .arrow {
+      width: calc(2.6rem * var(--desktop-gallery-scale)) !important;
+      height: calc(2.6rem * var(--desktop-gallery-scale)) !important;
+    }
+
+    html body .product-viewport > .arrow svg {
+      width: calc(1.25rem * var(--desktop-gallery-scale)) !important;
+      height: calc(1.25rem * var(--desktop-gallery-scale)) !important;
+    }
+
+    html body .product-viewport .dots {
+      bottom: calc(.8rem * var(--desktop-gallery-scale)) !important;
+      gap: calc(.45rem * var(--desktop-gallery-scale)) !important;
+    }
+
+    html body .product-viewport .dots button {
+      width: calc(8px * var(--desktop-gallery-scale)) !important;
+      height: calc(8px * var(--desktop-gallery-scale)) !important;
+    }
+
+    html body .product-viewport .dots button[aria-current="true"] {
+      width: calc(22px * var(--desktop-gallery-scale)) !important;
     }
   }
 </style>
