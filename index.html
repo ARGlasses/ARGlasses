@@ -4080,4 +4080,20 @@
   }
 </style>
 
+
+<style id="homepage-compact-screen-carousel-header-gap-fix-v1">
+  /* On compact desktop/tablet viewports, start the cards just below the fixed
+     navigation instead of vertically centring them and leaving a large blank band. */
+  @media screen and (min-width: 701px) and (max-width: 1599px) {
+    html body .product-viewport .rail {
+      align-items: flex-start !important;
+    }
+    html body .product-viewport .rail > .story {
+      align-self: flex-start !important;
+      margin-top: 16px !important;
+      top: 0 !important;
+    }
+  }
+</style>
+
 </body></html>
