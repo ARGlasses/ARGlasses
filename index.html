@@ -893,28 +893,6 @@
 </style>
 
 
-<style id="smaller-laptop-company-filter-right-gutter-v1">
-  /* Keep the Company filter usable in the right gutter on smaller laptops only.
-     The popup opens leftward from the trigger so it stays within the viewport. */
-  @media screen and (min-width: 901px) and (max-width: 1599px) and (hover: hover) and (pointer: fine) {
-    html body .product-viewport .manufacturer-filter {
-      left: auto !important;
-      right: calc(-10vw + 24px) !important;
-      top: 12% !important;
-      width: clamp(120px, 8vw, 145px) !important;
-      display: flex !important;
-    }
-
-    html body .product-viewport .manufacturer-filter .manufacturer-options {
-      left: auto !important;
-      right: calc(10vw + 24px) !important;
-      width: clamp(500px, 52vw, 760px) !important;
-      max-width: calc(80vw - 32px) !important;
-      max-height: min(470px, 70vh) !important;
-    }
-  }
-</style>
-
 </head>
 <body class="comparison-page">
   <!-- Shared header is rendered in the initial HTML on the homepage to prevent a late-appearing navigation bar. Keep in sync with header.html. -->
@@ -3629,7 +3607,8 @@
     html body .product-viewport .manufacturer-filter {
       position: absolute;
       z-index: 85;
-      left: calc(-10vw + 24px);
+      left: auto;
+      right: calc(-10vw + 24px);
       top: 12%;
       transform: none;
       width: clamp(120px, 8vw, 145px);
@@ -3683,7 +3662,8 @@
       position: absolute;
       z-index: 100;
       top: calc(100% + 9px);
-      left: calc(10vw + 24px);
+      left: auto;
+      right: calc(10vw + 24px);
       width: clamp(560px, 52vw, 820px);
       max-width: calc(80vw - 32px);
       max-height: min(470px, 70vh);
