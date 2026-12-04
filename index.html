@@ -893,6 +893,24 @@
 </style>
 
 
+
+<style id="homepage-header-logo-spin">
+  /* The homepage renders its header inline, so it needs the shared logo animation CSS here too. */
+  @media (min-width: 769px) {
+    #navbar .logo img.logo-intro-spin {
+      transform-origin: 50% 50%;
+      animation: arglasses-logo-intro-spin 850ms cubic-bezier(.2,.75,.25,1) both;
+    }
+    @keyframes arglasses-logo-intro-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #navbar .logo img { animation: none !important; }
+  }
+</style>
+
 </head>
 <body class="comparison-page">
   <!-- Shared header is rendered in the initial HTML on the homepage to prevent a late-appearing navigation bar. Keep in sync with header.html. -->
@@ -905,7 +923,8 @@
       <li>
         <strong class="logo">
           <a href="index.html" style="display:flex;align-items:center;gap:0;color:#000 !important;text-decoration:none;">
-            <img src="images/logo96x96.webp" alt="AR Glasses Logo" width="40" height="40" loading="eager" decoding="async" />
+            <img src="images/logo96x96.webp" alt="AR Glasses Logo" width="40" height="40" loading="eager" decoding="async"
+              onload="if(window.matchMedia('(min-width: 769px)').matches&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){this.classList.remove('logo-intro-spin');void this.offsetWidth;this.classList.add('logo-intro-spin');}" />
             AR glasses
           </a>
         </strong>
