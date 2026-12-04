@@ -1860,6 +1860,7 @@
         const manufacturerOptions = manufacturerFilter.querySelector('.manufacturer-options');
         const selectedManufacturers = new Set();
         manufacturerClear.addEventListener('click', () => {
+          spinHeaderLogoFromCompanyFilter();
           selectedManufacturers.clear();
           manufacturerOptions.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
             checkbox.checked = false;
