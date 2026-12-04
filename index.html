@@ -911,6 +911,94 @@
   }
 </style>
 
+
+<style id="homepage-spec-glossary">
+  .spec-glossary {
+    background:#fff !important;
+    color:#172b3a;
+    padding:3.5rem 1.25rem 3.25rem;
+  }
+  .spec-glossary-inner { max-width:1180px; margin:0 auto; }
+  .spec-glossary-kicker {
+    margin:0 0 .55rem;
+    color:#087db5;
+    font-size:.7rem;
+    font-weight:700;
+    letter-spacing:.14em;
+  }
+  .spec-glossary h2 {
+    margin:0;
+    color:#123b5d;
+    font-size:clamp(1.7rem,3vw,2.45rem);
+    line-height:1.15;
+    letter-spacing:-.035em;
+  }
+  .spec-glossary-intro {
+    max-width:700px;
+    margin:.65rem 0 1.6rem;
+    color:#5b6b76;
+    font-size:.94rem;
+    line-height:1.65;
+  }
+  .spec-glossary-grid {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:1rem;
+  }
+  .spec-glossary-tile {
+    min-width:0;
+    padding:1.15rem 1.1rem 1.2rem;
+    background:#fff;
+    border:1px solid #e0e7ec;
+    border-radius:14px;
+    box-shadow:0 4px 14px rgba(25,55,75,.045);
+  }
+  .spec-glossary-icon {
+    display:inline-flex;
+    width:2rem;
+    height:2rem;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:.65rem;
+    border-radius:9px;
+    background:#eef7fb;
+    color:#087db5;
+    font-size:1.15rem;
+    font-weight:700;
+  }
+  .spec-glossary-tile h3 {
+    margin:0 0 .4rem;
+    color:#183d55;
+    font-size:.98rem;
+    line-height:1.3;
+  }
+  .spec-glossary-tile p {
+    margin:0;
+    color:#596b77;
+    font-size:.8rem;
+    line-height:1.6;
+  }
+  .spec-glossary-footnote {
+    margin:1.25rem 0 0;
+    color:#687985;
+    font-size:.76rem;
+    line-height:1.55;
+  }
+  @media(max-width:1000px) {
+    .spec-glossary-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  }
+  @media(max-width:700px) {
+    .spec-glossary { padding:2.5rem 1rem; }
+    .spec-glossary-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7rem; }
+    .spec-glossary-tile { padding:.9rem .85rem 1rem; border-radius:12px; }
+    .spec-glossary-tile h3 { font-size:.88rem; }
+    .spec-glossary-tile p { font-size:.75rem; line-height:1.5; }
+  }
+  @media(max-width:380px) {
+    .spec-glossary-grid { grid-template-columns:1fr; }
+  }
+</style>
+
 </head>
 <body class="comparison-page">
   <!-- Shared header is rendered in the initial HTML on the homepage to prevent a late-appearing navigation bar. Keep in sync with header.html. -->
@@ -1554,6 +1642,29 @@
       </div>
     </section>
 
+    <section class="spec-glossary" aria-labelledby="spec-glossary-title">
+      <div class="spec-glossary-inner">
+        <p class="spec-glossary-kicker">UNDERSTANDING THE SPECS</p>
+        <h2 id="spec-glossary-title">What do the glasses specifications mean?</h2>
+        <p class="spec-glossary-intro">A quick guide to the numbers and features you’ll see when comparing AR, XR and AI glasses.</p>
+        <div class="spec-glossary-grid">
+          <article class="spec-glossary-tile"><span class="spec-glossary-icon">▣</span><h3>Display type</h3><p>Shows whether the glasses have a built-in screen, a transparent AR display, or no display at all. Display-free models rely on audio, cameras and AI instead.</p></article>
+          <article class="spec-glossary-tile"><span class="spec-glossary-icon">◇</span><h3>Resolution</h3><p>The number of pixels used to form the image. Higher resolution can make text and details sharper, but optics and the source device also affect clarity.</p></article>
+          <article class="spec-glossary-tile"><span class="spec-glossary-icon">◉</span><h3>Field of view (FOV)</h3><p>How much of your vision the virtual image covers, measured in degrees. A wider FOV makes screens and overlays feel larger, but does not automatically mean better image quality.</p></article>
+          <article class="spec-glossary-tile"><span class="spec-glossary-icon">↻</span><h3>Refresh rate (Hz)</h3><p>How many times per second the image updates. Higher rates, such as 90 or 120 Hz, can make movement look smoother, especially in games and fast-moving content.</p></article>
+          <article class="spec-glossary-tile"><span class="spec-glossary-icon">☼</span><h3>Brightness (nits)</h3><p>How bright the displayed image can get. More brightness can help in brighter rooms, although outdoor visibility also depends on lens tint, contrast and display design.</p></article>
+          <article class="spec-glossary-tile"><span class="spec-glossary-icon">◎</span><h3>Optics and display technology</h3><p>Describes how the image reaches your eyes, such as waveguide, birdbath or micro-OLED optics. Each approach balances image quality, transparency, size and power differently.</p></article>
+          <article class="spec-glossary-tile"><span class="spec-glossary-icon">⌖</span><h3>Tracking and 3DoF / 6DoF</h3><p>3DoF tracks head rotation. 6DoF also tracks your position as you move through space, allowing virtual objects to stay anchored more naturally in your surroundings.</p></article>
+          <article class="spec-glossary-tile"><span class="spec-glossary-icon">↔</span><h3>IPD and diopter adjustment</h3><p>IPD is the distance between your pupils; correct alignment helps the image sit comfortably. Diopter adjustment compensates for some vision prescriptions without separate inserts.</p></article>
+          <article class="spec-glossary-tile"><span class="spec-glossary-icon">▤</span><h3>Battery life</h3><p>An estimate of how long the glasses run between charges. Actual life varies with brightness, cameras, wireless connections and how heavily you use AI or spatial features.</p></article>
+          <article class="spec-glossary-tile"><span class="spec-glossary-icon">⌁</span><h3>Connectivity and compatibility</h3><p>Shows how the glasses connect — for example USB-C, Bluetooth or Wi-Fi — and which phones, computers or accessories they work with. Check the supported devices before buying.</p></article>
+          <article class="spec-glossary-tile"><span class="spec-glossary-icon">◖</span><h3>Audio and microphones</h3><p>Open-ear speakers let you hear audio without covering your ears; microphone quality affects calls and voice control. Sound leakage and performance vary by design.</p></article>
+          <article class="spec-glossary-tile"><span class="spec-glossary-icon">⌁</span><h3>Camera and AI features</h3><p>Camera resolution is only one part of image quality. Also consider video capability, privacy indicators, on-device processing, supported AI services and whether subscriptions are required.</p></article>
+        </div>
+        <p class="spec-glossary-footnote">Specifications are not directly comparable across every product category. A display-free AI pair, a USB-C personal screen and a spatial AR system are designed for different jobs.</p>
+      </div>
+    </section>
+
     <!-- Guided product comparison dialog -->
     <div id="gallery-compare-dialog" role="dialog" aria-modal="false" aria-labelledby="gallery-compare-title" hidden>
       <button type="button" class="gallery-compare-close" id="gallery-compare-close" aria-label="Close comparison popup">×</button>
@@ -1571,7 +1682,6 @@
 
   <main class="compare-shell">
     <section id="explorer" class="explorer-section">
-      <div class="section-heading catalogue-title"><div><p class="compare-eyebrow">EXPLORE THE LINE-UP</p><h1>Compare AR Glasses, XR Glasses and Smart Glasses</h1><p>Select up to three products from the list to compare their specifications side by side.</p></div></div>
       <div class="catalogue-layout">
         <aside class="catalogue-sidebar" aria-label="Comparison controls">
           <div class="compare-controls">
