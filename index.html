@@ -1868,7 +1868,6 @@
               ? selectedManufacturers.size + (selectedManufacturers.size === 1 ? ' company' : ' companies')
               : 'Company';
             refreshVisibleProducts();
-            if (checkbox.checked && window.__spinFaviconOnFilterChange) window.__spinFaviconOnFilterChange();
           });
           manufacturerOptions.appendChild(option);
         });
@@ -1877,6 +1876,7 @@
         manufacturerOk.className = 'manufacturer-ok';
         manufacturerOk.textContent = 'OK';
         manufacturerOk.addEventListener('click', () => {
+          if (window.__spinFaviconOnFilterChange) window.__spinFaviconOnFilterChange();
           manufacturerOptions.hidden = true;
           manufacturerTrigger.setAttribute('aria-expanded', 'false');
           manufacturerTrigger.focus();
