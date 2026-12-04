@@ -900,6 +900,10 @@
       pointer-events: none;
       transition: left .12s ease, width .12s ease, height .12s ease;
     }
+    /* Do not animate the progress thumb from its default left edge on first reveal. */
+    html body.comparison-page .product-viewport:not(.is-progress-animated) .dots::after {
+      transition: none !important;
+    }
     html body.comparison-page .product-viewport .dots.is-dragging::after {
       width: 58px;
       height: 26px;
@@ -2670,6 +2674,13 @@
           initialised = true;
           const viewport = rail.closest('.product-viewport');
           if (viewport) viewport.classList.add('is-carousel-ready');
+          // Enable thumb movement only after its first correctly positioned paint.
+          // This prevents the initial CSS transition from animating in from the far-left edge.
+          if (viewport) {
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+              viewport.classList.add('is-progress-animated');
+            }));
+          }
         }
 
         function initialiseWhenLayoutIsStable() {
