@@ -4573,7 +4573,7 @@
   const desktopQuery = window.matchMedia("(min-width: 901px)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const START_DELAY = 1000;
-  const SPEED = 60;
+  const SPEED = 72;
   let rail, viewport, timer = 0, raf = 0, lastTime = 0;
   let cycleWidth = 0, wrapAt = 0, userClicked = false;
 
@@ -4624,12 +4624,23 @@
     rail = viewport && viewport.querySelector(".rail");
     if (!rail) return;
 
-    // Do not pause for pointer movement, hover, dragging, or scrolling.
-    // Autoplay stops only after an actual click, as requested.
-    document.addEventListener("click", () => {
-      userClicked = true;
-      stop();
-    }, { capture: true, once: true });
+    // Any click pauses autoplay, except the carousel/filter clear actions,
+    // which explicitly resume it after the clear interaction.
+    document.addEventListener("click", (event) => {
+      const control = event.target && event.target.closest
+        ? event.target.closest('button, a, [role="button"]')
+        : null;
+      const actionText = control ? control.textContent.trim().replace(/\\s+/g, " ").toLowerCase() : "";
+      const isClearAction = actionText === "clear" || actionText === "clear selection";
+
+      if (isClearAction) {
+        userClicked = false;
+        start();
+      } else {
+        userClicked = true;
+        stop();
+      }
+    }, true);
 
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) stop();
