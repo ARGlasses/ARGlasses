@@ -5,35 +5,69 @@
   if (window.__headerInit) return;
   window.__headerInit = true;
 
-  // Spin the browser-tab favicon whenever the homepage's manufacturer filter
-  // is changed or cleared. Use a temporary animated SVG favicon, then restore
-  // the site's original icon so the motion is a single 360-degree flourish.
+  // Animate the actual favicon by supplying a sequence of freshly rendered
+  // PNG frames. Animated SVG favicons are ignored by several Chromium browsers,
+  // so canvas-generated data URLs provide the reliable cross-browser approach.
+  let faviconImage = null;
+  let faviconOriginalHref = null;
+  let faviconOriginalType = null;
+  let faviconFrame = 0;
+  let faviconAnimationToken = 0;
+
   function spinFilterFavicon() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const icon = document.querySelector('link[rel~="icon"]');
     if (!icon) return;
-    const originalHref = icon.dataset.filterSpinOriginal || icon.href;
-    icon.dataset.filterSpinOriginal = originalHref;
-    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">' +
-      '<g transform-origin="20 20"><image href="https://www.arglasses.com/images/logo40x40.webp" width="40" height="40"/>' +
-      '<animateTransform attributeName="transform" type="rotate" from="0 20 20" to="360 20 20" dur=".8s" fill="freeze"/></g></svg>';
-    icon.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-    if (window.__faviconFilterSpinTimer) clearTimeout(window.__faviconFilterSpinTimer);
-    window.__faviconFilterSpinTimer = setTimeout(() => {
-      icon.href = originalHref;
-    }, 950);
+
+    if (!faviconImage) {
+      faviconOriginalHref = icon.href;
+      faviconOriginalType = icon.getAttribute('type');
+      faviconImage = new Image();
+      faviconImage.onload = () => runFaviconSpin(icon);
+      faviconImage.onerror = () => { faviconImage = null; };
+      faviconImage.src = faviconOriginalHref;
+      return;
+    }
+    if (faviconImage.complete && faviconImage.naturalWidth) runFaviconSpin(icon);
   }
 
-  document.addEventListener('change', event => {
-    if (event.target.closest && event.target.closest('.manufacturer-filter')) {
-      spinFilterFavicon();
-    }
-  });
-  document.addEventListener('click', event => {
-    if (event.target.closest && event.target.closest('.manufacturer-filter .manufacturer-clear')) {
-      spinFilterFavicon();
-    }
-  });
+  function runFaviconSpin(icon) {
+    const token = ++faviconAnimationToken;
+    const canvas = document.createElement('canvas');
+    canvas.width = 64;
+    canvas.height = 64;
+    const context = canvas.getContext('2d');
+    if (!context || !faviconImage || !faviconImage.naturalWidth) return;
+
+    const started = performance.now();
+    const duration = 720;
+    const renderFrame = now => {
+      if (token !== faviconAnimationToken) return;
+      const progress = Math.min(1, (now - started) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      context.clearRect(0, 0, 64, 64);
+      context.save();
+      context.translate(32, 32);
+      context.rotate(eased * Math.PI * 2);
+      context.drawImage(faviconImage, -32, -32, 64, 64);
+      context.restore();
+      icon.type = 'image/png';
+      icon.href = canvas.toDataURL('image/png');
+
+      if (progress < 1) {
+        requestAnimationFrame(renderFrame);
+      } else {
+        // Leave the favicon upright and restore the original source/type.
+        icon.href = faviconOriginalHref;
+        if (faviconOriginalType) icon.setAttribute('type', faviconOriginalType);
+        else icon.removeAttribute('type');
+      }
+    };
+    requestAnimationFrame(renderFrame);
+  }
+
+  // Called directly by the homepage filter's apply and clear handlers.
+  window.__spinFaviconOnFilterChange = spinFilterFavicon;
 
   // ---------- Helpers ----------
   const mqMobile = '(max-width: 768px)';
