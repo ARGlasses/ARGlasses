@@ -220,6 +220,22 @@ body.news-hub{margin:0;background:#fff;color:#182636;font-family:Poppins,system-
   .latest-card:hover .latest-image img{transform:none}
 }
 
+
+/* Match the homepage's seamless pure-white canvas and remove the header seam. */
+html,
+body.news-hub,
+body.news-hub main {
+  background: #fff !important;
+  background-color: #fff !important;
+  background-image: none !important;
+}
+body.news-hub #navbar,
+body.news-hub nav.container-fluid {
+  background: #fff !important;
+  background-color: #fff !important;
+  box-shadow: none !important;
+  border-bottom: 0 !important;
+}
 </style>
   <link rel="preload" as="fetch" href="./header.html?v=8" crossorigin="anonymous">
 </head>
