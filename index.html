@@ -4219,4 +4219,61 @@
     }
   }
 </style>
+<script id="desktop-product-carousel-autoplay">
+(function () {
+  const desktopQuery = window.matchMedia("(min-width: 901px) and (hover: hover) and (pointer: fine)");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let timer = null;
+  let rail = null;
+  let cards = [];
+  let paused = false;
+
+  function stopTimer() {
+    if (timer) window.clearTimeout(timer);
+    timer = null;
+  }
+
+  function scheduleNext() {
+    stopTimer();
+    if (!desktopQuery.matches || reducedMotion.matches || paused || document.hidden || !rail || cards.length < 6) return;
+    timer = window.setTimeout(advance, 6000);
+  }
+
+  function advance() {
+    if (!desktopQuery.matches || reducedMotion.matches || paused || document.hidden || !rail) return;
+    const current = rail.scrollLeft;
+    const step = cards[5].offsetLeft - cards[0].offsetLeft;
+    const max = rail.scrollWidth - rail.clientWidth;
+    const next = current + step;
+    rail.scrollTo({ left: next >= max - 8 ? 0 : next, behavior: "smooth" });
+    scheduleNext();
+  }
+
+  function setup() {
+    rail = document.querySelector("#products .rail");
+    if (!rail) return;
+    cards = Array.from(rail.querySelectorAll(":scope > .story"));
+    if (!desktopQuery.matches || cards.length < 6) return;
+
+    rail.addEventListener("mouseenter", () => { paused = true; stopTimer(); });
+    rail.addEventListener("mouseleave", () => { paused = false; scheduleNext(); });
+    rail.addEventListener("focusin", () => { paused = true; stopTimer(); });
+    rail.addEventListener("focusout", () => { paused = false; scheduleNext(); });
+    rail.addEventListener("pointerdown", () => { paused = true; stopTimer(); }, { passive: true });
+    rail.addEventListener("scroll", () => {
+      if (!paused) scheduleNext();
+    }, { passive: true });
+    document.addEventListener("visibilitychange", scheduleNext);
+    desktopQuery.addEventListener("change", scheduleNext);
+    reducedMotion.addEventListener("change", scheduleNext);
+    scheduleNext();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setup, { once: true });
+  } else {
+    setup();
+  }
+})();
+</script>
 </body></html>
