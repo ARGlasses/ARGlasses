@@ -521,6 +521,15 @@
     printRoot.setAttribute("aria-label", "Printable product comparison");
     printRoot.querySelectorAll(".comparison-actions, .difference-toggle").forEach(el => el.remove());
     printRoot.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
+    // Product data can contain escaped newline markers (\n) as literal text.
+    // Clean only the printable clone so the PDF never shows those escape sequences.
+    const printTextWalker = document.createTreeWalker(printRoot, NodeFilter.SHOW_TEXT);
+    let printTextNode;
+    while ((printTextNode = printTextWalker.nextNode())) {
+      printTextNode.nodeValue = printTextNode.nodeValue
+        .replace(/\\r\\n|\\n|\\r/g, " ")
+        .replace(/[ \\t]{2,}/g, " ");
+    }
     const title = printRoot.querySelector("h2");
     if (title) title.textContent = "AR Glasses — Product Comparison";
     const note = document.createElement("p");
