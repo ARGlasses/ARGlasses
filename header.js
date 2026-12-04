@@ -5,69 +5,6 @@
   if (window.__headerInit) return;
   window.__headerInit = true;
 
-  // Animate the actual favicon by supplying a sequence of freshly rendered
-  // PNG frames. Animated SVG favicons are ignored by several Chromium browsers,
-  // so canvas-generated data URLs provide the reliable cross-browser approach.
-  let faviconImage = null;
-  let faviconOriginalHref = null;
-  let faviconOriginalType = null;
-  let faviconFrame = 0;
-  let faviconAnimationToken = 0;
-
-  function spinFilterFavicon() {
-    const icon = document.querySelector('link[rel~="icon"]');
-    if (!icon) return;
-
-    if (!faviconImage) {
-      faviconOriginalHref = icon.href;
-      faviconOriginalType = icon.getAttribute('type');
-      faviconImage = new Image();
-      faviconImage.onload = () => runFaviconSpin(icon);
-      faviconImage.onerror = () => { faviconImage = null; };
-      faviconImage.src = faviconOriginalHref;
-      return;
-    }
-    if (faviconImage.complete && faviconImage.naturalWidth) runFaviconSpin(icon);
-  }
-
-  function runFaviconSpin(icon) {
-    const token = ++faviconAnimationToken;
-    const canvas = document.createElement('canvas');
-    canvas.width = 64;
-    canvas.height = 64;
-    const context = canvas.getContext('2d');
-    if (!context || !faviconImage || !faviconImage.naturalWidth) return;
-
-    const started = performance.now();
-    const duration = 720;
-    const renderFrame = now => {
-      if (token !== faviconAnimationToken) return;
-      const progress = Math.min(1, (now - started) / duration);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      context.clearRect(0, 0, 64, 64);
-      context.save();
-      context.translate(32, 32);
-      context.rotate(eased * Math.PI * 2);
-      context.drawImage(faviconImage, -32, -32, 64, 64);
-      context.restore();
-      icon.type = 'image/png';
-      icon.setAttribute('href', canvas.toDataURL('image/png'));
-
-      if (progress < 1) {
-        requestAnimationFrame(renderFrame);
-      } else {
-        // Leave the favicon upright and restore the original source/type.
-        icon.setAttribute('href', faviconOriginalHref);
-        if (faviconOriginalType) icon.setAttribute('type', faviconOriginalType);
-        else icon.removeAttribute('type');
-      }
-    };
-    requestAnimationFrame(renderFrame);
-  }
-
-  // Called directly by the homepage filter's apply and clear handlers.
-  window.__spinFaviconOnFilterChange = spinFilterFavicon;
-
   // ---------- Helpers ----------
   const mqMobile = '(max-width: 768px)';
   const isMobile = () => window.matchMedia(mqMobile).matches;
