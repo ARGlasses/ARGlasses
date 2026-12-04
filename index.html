@@ -922,9 +922,9 @@
     <ul>
       <li>
         <strong class="logo">
-          <a href="index.html" style="display:flex;align-items:center;gap:0;color:#000 !important;text-decoration:none;">
+          <a href="index.html" style="display:flex;align-items:center;gap:0;color:#000 !important;text-decoration:none;" onclick="const img=this.querySelector('img');const spin=()=>{if(img&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&window.matchMedia('(min-width: 769px)').matches){img.classList.remove('logo-intro-spin');void img.offsetWidth;img.classList.add('logo-intro-spin');}};if(document.readyState==='complete')spin();else window.addEventListener('load',spin,{once:true});">
             <img src="images/logo96x96.webp" alt="AR Glasses Logo" width="40" height="40" loading="eager" decoding="async"
-              onload="if(window.matchMedia('(min-width: 769px)').matches&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){this.classList.remove('logo-intro-spin');void this.offsetWidth;this.classList.add('logo-intro-spin');}" />
+              onload="const spin=()=>{if(window.matchMedia('(min-width: 769px)').matches&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){this.classList.remove('logo-intro-spin');void this.offsetWidth;this.classList.add('logo-intro-spin');}};if(document.readyState==='complete')spin();else window.addEventListener('load',spin,{once:true});" />
             AR glasses
           </a>
         </strong>
@@ -1898,14 +1898,19 @@
         // Re-trigger the exact header-logo animation used on page load.
         // The Company filter is client-side, so no navigation/load event occurs.
         function spinHeaderLogoFromCompanyFilter() {
-          if (window.matchMedia('(min-width: 769px)').matches &&
-              !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            const logo = document.querySelector('#navbar .logo img');
-            if (!logo) return;
-            logo.classList.remove('logo-intro-spin');
-            void logo.offsetWidth;
-            logo.classList.add('logo-intro-spin');
-          }
+          const runSpin = () => {
+            if (window.matchMedia('(min-width: 769px)').matches &&
+                !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+              const logo = document.querySelector('#navbar .logo img');
+              if (!logo) return;
+              logo.classList.remove('logo-intro-spin');
+              void logo.offsetWidth;
+              logo.classList.add('logo-intro-spin');
+            }
+          };
+          // Never start the animation until the complete page-load event has fired.
+          if (document.readyState === 'complete') runSpin();
+          else window.addEventListener('load', runSpin, { once: true });
         }
         // Also spin the header logo when a comparison panel's Clear selection button is used.
         document.addEventListener('click', event => {
