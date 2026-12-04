@@ -27,21 +27,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=15"><link rel="stylesheet" href="compare.css?v=7"><link rel="stylesheet" href="product-hover.css"><link rel="stylesheet" href="homepage-polish.css?v=3"><link rel="stylesheet" href="product-detail.css?v=14">
   <style>
-    /* Paint the homepage canvas white from the very first frame, before the later gallery styles load. */
+    /* Keep every part of the homepage canvas pure white from its first paint. */
     html,
     body.comparison-page,
     body.comparison-page main,
     body.comparison-page .product-viewport,
+    body.comparison-page .product-viewport .rail,
     body.comparison-page #explorer,
     body.comparison-page main.compare-shell {
+      background: #fff !important;
       background-color: #fff !important;
       background-image: none !important;
     }
     /* Reserve the fixed navigation's real layout space; fixed elements do not occupy document flow. */
     body.comparison-page { padding-top: 56px !important; }
-    /* Avoid painting the unpositioned carousel at its default scroll offset. */
-    .product-viewport .rail { visibility: hidden; }
-    .product-viewport.is-carousel-ready .rail { visibility: visible; }
     /* Keep controls and progress indicators hidden until the carousel has its final geometry and centred scroll position. */
     .product-viewport > .arrow,
     .product-viewport > .dots,
@@ -2693,14 +2692,17 @@
           }
         }
 
-        function initialiseWhenLayoutIsStable() {
-          const fontsReady = document.fonts && document.fonts.ready
-            ? document.fonts.ready
-            : Promise.resolve();
-          fontsReady.then(() => requestAnimationFrame(() => requestAnimationFrame(initialise)));
+        // The carousel has fixed card geometry, so do not hold the products back
+        // while every image and web font finishes loading. Initialise as soon as
+        // the parsed page and its styles are ready.
+        function initialiseWhenPageIsReady() {
+          requestAnimationFrame(() => requestAnimationFrame(initialise));
         }
-        if (document.readyState === 'complete') initialiseWhenLayoutIsStable();
-        else window.addEventListener('load', initialiseWhenLayoutIsStable, { once: true });
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initialiseWhenPageIsReady, { once: true });
+        } else {
+          initialiseWhenPageIsReady();
+        }
       })();
     </script>
 
