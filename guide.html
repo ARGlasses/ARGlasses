@@ -4,8 +4,8 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AR Glasses Buying Guide (2026): AR, XR &amp; Smart Glasses</title>
-  <meta name="description" content="Learn how to choose AR glasses in 2026. Compare display, AI and spatial glasses, understand FOV and tracking, check device compatibility and avoid buying mistakes.">
+  <title>AR Glasses Buying Guide (2026): Find Your AR, XR &amp; AI Glasses</title>
+  <meta name="description" content="Find the right AR, XR or AI glasses. Understand displays, tracking, compatibility, comfort and the specs that matter before you buy.">
 <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://www.arglasses.com/guide">
 <meta property="og:type" content="website">
@@ -175,6 +175,52 @@
   .guide-page .guide-button { text-align: center; width: 100%; }
 }
 
+
+/* Cinematic, media-led Guide landing hero. Scoped to guide.html only. */
+.guide-page .guide-shell{max-width:none;padding:0 0 2rem}
+.guide-page .guide-hero-feature{
+  position:relative;isolation:isolate;display:flex;align-items:center;min-height:min(76svh,760px);
+  width:100%;max-width:none;margin:0 0 3.5rem;padding:clamp(7rem,12vh,9.5rem) clamp(1.5rem,8vw,8.5rem) 5.5rem;
+  overflow:hidden;background:#061426;color:#fff;border-radius:0 0 30px 30px;
+}
+.guide-page .guide-hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 46%;z-index:-3;filter:saturate(1.16) contrast(1.05)}
+.guide-page .guide-hero-feature:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(3,12,28,.94) 0%,rgba(4,19,40,.83) 37%,rgba(6,22,44,.32) 72%,rgba(5,15,31,.15) 100%),linear-gradient(0deg,rgba(2,11,25,.65),transparent 44%)}
+.guide-page .guide-hero-aurora{position:absolute;z-index:-1;right:-10%;top:-22%;width:58vw;height:85%;border-radius:50%;background:radial-gradient(ellipse at 32% 40%,rgba(0,215,255,.34),transparent 46%),radial-gradient(ellipse at 72% 54%,rgba(120,63,255,.34),transparent 45%),radial-gradient(ellipse at 48% 80%,rgba(255,48,161,.22),transparent 48%);filter:blur(28px);animation:guide-aurora-drift 13s ease-in-out infinite alternate}
+.guide-page .guide-hero-content{max-width:760px;position:relative;z-index:2}
+.guide-page .guide-hero-feature .guide-eyebrow{color:#c5eaff;font-size:.7rem;letter-spacing:.16em;display:flex;align-items:center;gap:.65rem}
+.guide-page .guide-live-dot{width:7px;height:7px;display:inline-block;border-radius:50%;background:#6cf7e2;box-shadow:0 0 16px #6cf7e2}
+.guide-page .guide-hero-feature h1{font-size:clamp(3.1rem,8vw,7rem);line-height:.99;letter-spacing:-.065em;font-weight:600;color:#fff;max-width:850px;margin:.5rem 0 1.5rem;text-shadow:0 4px 40px rgba(0,0,0,.22)}
+.guide-page .guide-hero-feature h1 span{background:linear-gradient(100deg,#91f5ff 2%,#b8a4ff 48%,#ff9cdb 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.guide-page .guide-hero-feature .guide-lead{font-size:clamp(1rem,1.6vw,1.22rem);line-height:1.75;color:#e1edf9;max-width:660px}
+.guide-page .guide-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:2rem}
+.guide-page .guide-hero-primary,.guide-page .guide-hero-secondary{display:inline-flex;align-items:center;gap:.75rem;text-decoration:none;font-weight:600;font-size:.9rem;border-radius:999px;padding:.95rem 1.35rem;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.guide-page .guide-hero-primary{color:#061426;background:linear-gradient(110deg,#a2f8ff,#d4c5ff 70%,#ffc5e8);box-shadow:0 8px 30px rgba(92,190,255,.2)}
+.guide-page .guide-hero-secondary{color:#fff;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);backdrop-filter:blur(12px)}
+.guide-page .guide-hero-primary:hover,.guide-page .guide-hero-secondary:hover{transform:translateY(-2px)}
+.guide-page .guide-hero-primary:hover{box-shadow:0 12px 36px rgba(92,190,255,.32)}
+.guide-page .guide-hero-secondary:hover{background:rgba(255,255,255,.16)}
+.guide-page .guide-hero-tags{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:2.3rem}
+.guide-page .guide-hero-tags span{font-size:.66rem;letter-spacing:.09em;color:#d7e7f7;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.055);border-radius:999px;padding:.48rem .75rem}
+.guide-page .guide-hero-caption{position:absolute;bottom:1.8rem;left:clamp(1.5rem,8vw,8.5rem);right:clamp(1.5rem,8vw,8.5rem);display:flex;justify-content:space-between;gap:1rem;color:rgba(231,243,255,.68);font-size:.62rem;letter-spacing:.13em}
+.guide-page .guide-hero-scroll{position:absolute;right:clamp(1.5rem,8vw,8.5rem);bottom:5.2rem;display:flex;align-items:center;gap:.7rem;color:#d8e9f8;font-size:.6rem;letter-spacing:.13em}
+.guide-page .guide-hero-scroll span{width:26px;height:1px;background:#b6e9ff;display:block}
+.guide-page .guide-nav{max-width:1180px;margin:0 auto 3rem}
+.guide-page .guide-section,.guide-page .guide-cta{max-width:1180px;margin-left:auto;margin-right:auto}
+@keyframes guide-aurora-drift{from{transform:translate3d(-2%,1%,0) scale(.96)}to{transform:translate3d(3%,-2%,0) scale(1.08)}}
+@media(max-width:700px){
+ .guide-page .guide-hero-feature{min-height:650px;min-height:76svh;padding:7rem 1.35rem 5rem;margin-bottom:2rem;border-radius:0 0 20px 20px}
+ .guide-page .guide-hero-video{object-position:60% center}
+ .guide-page .guide-hero-feature:before{background:linear-gradient(90deg,rgba(3,12,28,.9),rgba(4,19,40,.52)),linear-gradient(0deg,rgba(2,11,25,.7),transparent 60%)}
+ .guide-page .guide-hero-feature h1{font-size:clamp(3rem,13vw,4.6rem)}
+ .guide-page .guide-hero-actions{align-items:stretch;flex-direction:column;max-width:340px}
+ .guide-page .guide-hero-primary,.guide-page .guide-hero-secondary{justify-content:center}
+ .guide-page .guide-hero-caption{left:1.35rem;right:1.35rem;bottom:1.25rem;font-size:.52rem}
+ .guide-page .guide-hero-scroll{display:none}
+ .guide-page .guide-hero-tags{gap:.45rem;margin-top:1.7rem}
+ .guide-page .guide-hero-tags span{font-size:.58rem}
+}
+@media(prefers-reduced-motion:reduce){.guide-page .guide-hero-aurora{animation:none}.guide-page .guide-hero-video{display:none}}
+
 </style>
   <script src="./header.js?v=6" defer></script>
 <script type="application/ld+json">
@@ -207,13 +253,23 @@
   <div id="site-header"></div>
 
   <main class="guide-shell">
-    <section class="guide-hero">
-      <p class="guide-eyebrow">THE AR GLASSES GUIDE <span aria-hidden="true">/</span> BUYING ADVICE</p>
-      <h1>AR Glasses Guide: Understand AR, XR &amp; Smart Glasses</h1>
-      <p class="guide-lead">AR glasses are not one product category. Some are wearable screens for movies and games, some are everyday AI eyewear, and some are designed to place digital information into the physical world. This guide explains the differences, the specifications that matter and the practical questions to ask before you buy.</p>
-      <div class="guide-meta">
-        <span>Display &amp; XR glasses</span><span>AI smart glasses</span><span>Spatial AR</span><span>Enterprise AR</span><span>Updated October 2026</span>
+    <section class="guide-hero guide-hero-feature">
+      <video class="guide-hero-video" autoplay muted loop playsinline preload="metadata" poster="images/arglasses-reflection.webp" aria-hidden="true">
+        <source src="images/arglasses-video.mp4" type="video/mp4">
+      </video>
+      <div class="guide-hero-aurora" aria-hidden="true"></div>
+      <div class="guide-hero-content">
+        <p class="guide-eyebrow"><span class="guide-live-dot"></span> THE FUTURE, IN FOCUS <span aria-hidden="true">/</span> AR GLASSES GUIDE</p>
+        <h1>A new way<br>to <span>see the world.</span></h1>
+        <p class="guide-lead">From cinematic personal screens to AI in your everyday eyewear and digital worlds layered over reality—find the right glasses, understand the tech, and buy with confidence.</p>
+        <div class="guide-hero-actions">
+          <a class="guide-hero-primary" href="#start">Find your glasses <span aria-hidden="true">↗</span></a>
+          <a class="guide-hero-secondary" href="/database">Explore the comparison database <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="guide-hero-tags"><span>DISPLAY &amp; XR</span><span>AI SMART GLASSES</span><span>SPATIAL AR</span><span>ENTERPRISE</span></div>
       </div>
+      <div class="guide-hero-caption"><span>AR / XR / AI EYEWEAR</span><span>THE BUYER’S FIELD GUIDE · DEC 2026</span></div>
+      <div class="guide-hero-scroll" aria-hidden="true"><span></span> SCROLL TO EXPLORE</div>
     </section>
 
     <nav class="guide-nav" aria-label="Guide sections">
@@ -362,6 +418,20 @@
         <article class="guide-card"><h3>Waveguide</h3><p>An optical structure that guides light from a display into the user's field of view.</p></article>
         <article class="guide-card"><h3>See-through</h3><p>A design where the user can see the real environment while digital imagery is presented through the optics.</p></article>
         <article class="guide-card"><h3>3DoF virtual screen</h3><p>A display that can appear spatially anchored through rotational tracking without tracking the user's position in the room.</p></article>
+      </div>
+    </section>
+
+
+    <section id="faq" class="guide-section">
+      <p class="guide-eyebrow">10 / QUESTIONS BUYERS ASK</p>
+      <h2>AR glasses: quick answers before you buy.</h2>
+      <div class="guide-grid">
+        <article class="guide-card"><h3>Are AR glasses the same as VR headsets?</h3><p>No. Many glasses keep your surroundings visible and show a screen or information in your view. VR and mixed-reality headsets typically enclose more of your vision and use a larger headset form factor. Some products called “AR glasses” are simply wearable external displays.</p></article>
+        <article class="guide-card"><h3>Can any USB-C phone or laptop work with display glasses?</h3><p>No. The device's USB-C port must support video output—often DisplayPort Alt Mode—or you need a compatible video adapter. Check the exact device and glasses compatibility lists before ordering.</p></article>
+        <article class="guide-card"><h3>Do I need 6DoF to watch films or play games?</h3><p>Usually not. A standard display or 3DoF screen anchoring can be enough for media. 6DoF becomes more valuable when content should respond to your movement through a room or support richer spatial interaction.</p></article>
+        <article class="guide-card"><h3>Do all smart glasses have a screen?</h3><p>No. Many AI glasses focus on cameras, voice, open-ear audio and phone-connected assistants. Others add a small heads-up display or provide a larger virtual monitor. Confirm the actual display type and capabilities.</p></article>
+        <article class="guide-card"><h3>Can I wear AR glasses with prescription lenses?</h3><p>Some models support prescription inserts or custom lenses; others have narrower limits or may not support them. Confirm the model's current prescription range, lens partner, fit and return policy before buying.</p></article>
+        <article class="guide-card"><h3>What should I trust when specifications disagree?</h3><p>Use the manufacturer's current product and support pages for the exact regional model, and check whether a figure describes the glasses alone, a companion accessory or a specific mode. If a spec is not published, treat it as unknown rather than guessing.</p></article>
       </div>
     </section>
 
