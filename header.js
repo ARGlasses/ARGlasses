@@ -15,7 +15,6 @@
   let faviconAnimationToken = 0;
 
   function spinFilterFavicon() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const icon = document.querySelector('link[rel~="icon"]');
     if (!icon) return;
 
@@ -52,13 +51,13 @@
       context.drawImage(faviconImage, -32, -32, 64, 64);
       context.restore();
       icon.type = 'image/png';
-      icon.href = canvas.toDataURL('image/png');
+      icon.setAttribute('href', canvas.toDataURL('image/png'));
 
       if (progress < 1) {
         requestAnimationFrame(renderFrame);
       } else {
         // Leave the favicon upright and restore the original source/type.
-        icon.href = faviconOriginalHref;
+        icon.setAttribute('href', faviconOriginalHref);
         if (faviconOriginalType) icon.setAttribute('type', faviconOriginalType);
         else icon.removeAttribute('type');
       }
