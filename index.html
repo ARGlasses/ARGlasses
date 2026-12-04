@@ -1875,76 +1875,20 @@
         manufacturerOk.type = 'button';
         manufacturerOk.className = 'manufacturer-ok';
         manufacturerOk.textContent = 'OK';
-        // Keep the favicon animation beside the actual Apply button so it
-        // cannot silently depend on the shared header script having initialized.
-        let companyFaviconImage = null;
-        let companyFaviconHref = null;
-        let companyFaviconType = null;
-        let companyFaviconToken = 0;
-        function spinCompanyFavicon() {
-          const currentIcon = document.querySelector('link[rel~="icon"]');
-          if (!currentIcon) return;
-          if (!companyFaviconImage) {
-            companyFaviconHref = currentIcon.getAttribute('href');
-            companyFaviconType = currentIcon.getAttribute('type');
-            companyFaviconImage = new Image();
-            companyFaviconImage.onload = () => animateCompanyFavicon();
-            companyFaviconImage.onerror = () => { companyFaviconImage = null; };
-            companyFaviconImage.src = new URL(companyFaviconHref, document.baseURI).href;
-            return;
+        // Re-trigger the exact header-logo animation used on page load.
+        // The Company filter is client-side, so no navigation/load event occurs.
+        function spinHeaderLogoFromCompanyFilter() {
+          if (window.matchMedia('(min-width: 769px)').matches &&
+              !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const logo = document.querySelector('#navbar .logo img');
+            if (!logo) return;
+            logo.classList.remove('logo-intro-spin');
+            void logo.offsetWidth;
+            logo.classList.add('logo-intro-spin');
           }
-          if (companyFaviconImage.complete && companyFaviconImage.naturalWidth) animateCompanyFavicon();
-        }
-        function animateCompanyFavicon() {
-          const token = ++companyFaviconToken;
-          const canvas = document.createElement('canvas');
-          canvas.width = 64;
-          canvas.height = 64;
-          const context = canvas.getContext('2d');
-          if (!context || !companyFaviconImage || !companyFaviconImage.naturalWidth) return;
-          const started = performance.now();
-          const duration = 900;
-          let lastFrame = -1;
-          const drawFrame = now => {
-            if (token !== companyFaviconToken) return;
-            const progress = Math.min(1, (now - started) / duration);
-            const frame = Math.min(14, Math.floor(progress * 15));
-            if (frame !== lastFrame) {
-              lastFrame = frame;
-              const angle = (frame / 15) * Math.PI * 2;
-              context.clearRect(0, 0, 64, 64);
-              context.save();
-              context.translate(32, 32);
-              context.rotate(angle);
-              context.drawImage(companyFaviconImage, -32, -32, 64, 64);
-              context.restore();
-              // Replace the LINK node on every frame. Several browsers ignore
-              // rapid href mutations on an existing favicon element.
-              const oldIcon = document.querySelector('link[rel~="icon"]');
-              if (oldIcon && oldIcon.parentNode) {
-                const nextIcon = oldIcon.cloneNode(false);
-                nextIcon.setAttribute('type', 'image/png');
-                nextIcon.setAttribute('href', canvas.toDataURL('image/png'));
-                oldIcon.parentNode.replaceChild(nextIcon, oldIcon);
-              }
-            }
-            if (progress < 1) {
-              requestAnimationFrame(drawFrame);
-            } else {
-              const oldIcon = document.querySelector('link[rel~="icon"]');
-              if (oldIcon && oldIcon.parentNode) {
-                const finalIcon = oldIcon.cloneNode(false);
-                if (companyFaviconType) finalIcon.setAttribute('type', companyFaviconType);
-                else finalIcon.removeAttribute('type');
-                finalIcon.setAttribute('href', companyFaviconHref);
-                oldIcon.parentNode.replaceChild(finalIcon, oldIcon);
-              }
-            }
-          };
-          requestAnimationFrame(drawFrame);
         }
         manufacturerOk.addEventListener('click', () => {
-          spinCompanyFavicon();
+          spinHeaderLogoFromCompanyFilter();
           manufacturerOptions.hidden = true;
           manufacturerTrigger.setAttribute('aria-expanded', 'false');
           manufacturerTrigger.focus();
