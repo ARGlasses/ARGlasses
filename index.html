@@ -4561,54 +4561,116 @@
     }
   }
 </style>
+<style id="desktop-product-carousel-continuous-motion-v1">
+  /* Continuous autoplay uses pixel scrolling rather than card-by-card snapping. */
+  #products .rail.is-auto-scrolling {
+    scroll-snap-type: none !important;
+    scroll-behavior: auto !important;
+  }
+</style>
 <script id="desktop-product-carousel-autoplay">
 (function () {
   const desktopQuery = window.matchMedia("(min-width: 901px) and (hover: hover) and (pointer: fine)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let timer = null;
+  const START_DELAY = 3000;
+  const SPEED = 18; // pixels per second: deliberately slow, continuous movement
+  let startTimer = null;
+  let frame = null;
   let rail = null;
-  let cards = [];
-  let paused = false;
+  let pausedByHover = false;
+  let userTookControl = false;
+  let lastFrameTime = 0;
+  let direction = 1;
 
-  function stopTimer() {
-    if (timer) window.clearTimeout(timer);
-    timer = null;
+  function stop() {
+    if (startTimer) window.clearTimeout(startTimer);
+    if (frame) window.cancelAnimationFrame(frame);
+    startTimer = null;
+    frame = null;
+    lastFrameTime = 0;
+    if (rail) rail.classList.remove("is-auto-scrolling");
   }
 
-  function scheduleNext() {
-    stopTimer();
-    if (!desktopQuery.matches || reducedMotion.matches || paused || document.hidden || !rail || cards.length < 6) return;
-    timer = window.setTimeout(advance, 6000);
+  function canRun() {
+    return desktopQuery.matches && !reducedMotion.matches &&
+      !pausedByHover && !userTookControl && !document.hidden && rail;
   }
 
-  function advance() {
-    if (!desktopQuery.matches || reducedMotion.matches || paused || document.hidden || !rail) return;
-    const current = rail.scrollLeft;
-    const step = cards[5].offsetLeft - cards[0].offsetLeft;
-    const max = rail.scrollWidth - rail.clientWidth;
-    const next = current + step;
-    rail.scrollTo({ left: next >= max - 8 ? 0 : next, behavior: "smooth" });
-    scheduleNext();
+  function animate(timestamp) {
+    if (!canRun()) {
+      stop();
+      return;
+    }
+    if (!lastFrameTime) lastFrameTime = timestamp;
+    const elapsed = Math.min((timestamp - lastFrameTime) / 1000, 0.05);
+    lastFrameTime = timestamp;
+
+    const max = Math.max(0, rail.scrollWidth - rail.clientWidth);
+    if (max > 0) {
+      let next = rail.scrollLeft + direction * SPEED * elapsed;
+      if (next >= max) {
+        next = max;
+        direction = -1;
+      } else if (next <= 0 && direction < 0) {
+        next = 0;
+        direction = 1;
+      }
+      rail.scrollLeft = next;
+    }
+    frame = window.requestAnimationFrame(animate);
+  }
+
+  function scheduleStart() {
+    stop();
+    if (!canRun()) return;
+    startTimer = window.setTimeout(() => {
+      if (!canRun()) return;
+      rail.classList.add("is-auto-scrolling");
+      frame = window.requestAnimationFrame(animate);
+    }, START_DELAY);
   }
 
   function setup() {
     rail = document.querySelector("#products .rail");
-    if (!rail) return;
-    cards = Array.from(rail.querySelectorAll(":scope > .story"));
-    if (!desktopQuery.matches || cards.length < 6) return;
+    if (!rail || rail.querySelectorAll(":scope > .story").length < 6) return;
 
-    rail.addEventListener("mouseenter", () => { paused = true; stopTimer(); });
-    rail.addEventListener("mouseleave", () => { paused = false; scheduleNext(); });
-    rail.addEventListener("focusin", () => { paused = true; stopTimer(); });
-    rail.addEventListener("focusout", () => { paused = false; scheduleNext(); });
-    rail.addEventListener("pointerdown", () => { paused = true; stopTimer(); }, { passive: true });
-    rail.addEventListener("scroll", () => {
-      if (!paused) scheduleNext();
+    rail.addEventListener("mouseenter", () => {
+      pausedByHover = true;
+      stop();
+    });
+    rail.addEventListener("mouseleave", () => {
+      pausedByHover = false;
+      if (!userTookControl) scheduleStart();
+    });
+    rail.addEventListener("pointerdown", () => {
+      userTookControl = true;
+      stop();
     }, { passive: true });
-    document.addEventListener("visibilitychange", scheduleNext);
-    desktopQuery.addEventListener("change", scheduleNext);
-    reducedMotion.addEventListener("change", scheduleNext);
-    scheduleNext();
+    rail.addEventListener("wheel", () => {
+      userTookControl = true;
+      stop();
+    }, { passive: true });
+    rail.addEventListener("keydown", () => {
+      userTookControl = true;
+      stop();
+    });
+    rail.addEventListener("focusin", () => {
+      userTookControl = true;
+      stop();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stop();
+      else if (!pausedByHover && !userTookControl) scheduleStart();
+    });
+    desktopQuery.addEventListener("change", () => {
+      if (desktopQuery.matches && !userTookControl) scheduleStart();
+      else stop();
+    });
+    reducedMotion.addEventListener("change", () => {
+      if (reducedMotion.matches) stop();
+      else if (!pausedByHover && !userTookControl) scheduleStart();
+    });
+    scheduleStart();
   }
 
   if (document.readyState === "loading") {
