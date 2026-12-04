@@ -18,6 +18,7 @@
               height="40"
               loading="lazy"
               decoding="async"
+              onload="try { const desktop = window.matchMedia('(min-width: 769px)').matches; const motionOK = !window.matchMedia('(prefers-reduced-motion: reduce)').matches; if (desktop && motionOK && !sessionStorage.getItem('arglassesLogoIntroPlayed')) { sessionStorage.setItem('arglassesLogoIntroPlayed', '1'); this.classList.add('logo-intro-spin'); } } catch (_) {}"
             />
             AR glasses
           </a>
@@ -46,9 +47,9 @@
 <div id="backdrop" aria-hidden="true" style="z-index:10000 !important;" onclick="const m=document.getElementById('primary-nav');const b=this;const t=document.getElementById('menu-toggle');if(m){m.classList.remove('open');m.setAttribute('aria-hidden','true');}b.classList.remove('show');b.setAttribute('aria-hidden','true');if(t){t.setAttribute('aria-expanded','false');t.setAttribute('aria-label','Open menu');}document.body.style.overflow='';"></div>
 
 <style>
-  /* A single desktop intro spin when the shared header first appears. */
+  /* Play once per browser tab session, on desktop only. */
   @media (min-width: 769px) {
-    #navbar .logo img {
+    #navbar .logo img.logo-intro-spin {
       transform-origin: 50% 50%;
       animation: arglasses-logo-intro-spin 850ms cubic-bezier(.2,.75,.25,1) both;
     }
