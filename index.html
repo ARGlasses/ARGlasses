@@ -32,6 +32,22 @@
     /* Avoid painting the unpositioned carousel at its default scroll offset. */
     .product-viewport .rail { visibility: hidden; }
     .product-viewport.is-carousel-ready .rail { visibility: visible; }
+    /* Keep controls and progress indicators hidden until the carousel has its final geometry and centred scroll position. */
+    .product-viewport > .arrow,
+    .product-viewport > .dots,
+    .product-viewport > .manufacturer-filter {
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+    .product-viewport.is-carousel-ready > .arrow,
+    .product-viewport.is-carousel-ready > .dots,
+    .product-viewport.is-carousel-ready > .manufacturer-filter {
+      visibility: visible !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+      transition: opacity 120ms ease-out;
+    }
 
     /* Apply product action colours before the browser can paint the cards. */
     .product-viewport .story-content .story-actions a.amazon-button,
