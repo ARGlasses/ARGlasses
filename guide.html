@@ -221,6 +221,17 @@
 }
 @media(prefers-reduced-motion:reduce){.guide-page .guide-hero-aurora{animation:none}.guide-page .guide-hero-video{display:none}}
 
+
+/* Brighter, more colourful hero treatment — Guide page only. */
+.guide-page .guide-hero-video{filter:brightness(1.28) saturate(1.42) contrast(1.02)!important}
+.guide-page .guide-hero-feature:before{
+ background:linear-gradient(90deg,rgba(4,18,38,.56) 0%,rgba(5,22,43,.32) 34%,rgba(8,25,48,.08) 70%,rgba(8,25,48,.02) 100%),linear-gradient(0deg,rgba(4,16,34,.28),transparent 42%)!important
+}
+.guide-page .guide-hero-aurora{
+ opacity:1.45!important;
+ background:radial-gradient(ellipse at 30% 34%,rgba(0,238,255,.52),transparent 46%),radial-gradient(ellipse at 74% 48%,rgba(145,83,255,.5),transparent 45%),radial-gradient(ellipse at 50% 82%,rgba(255,61,174,.38),transparent 48%)!important
+}
+
 </style>
   <script src="./header.js?v=6" defer></script>
 <script type="application/ld+json">
