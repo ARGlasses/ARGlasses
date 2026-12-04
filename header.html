@@ -32,24 +32,32 @@
         <button class="drawer-close" aria-label="Close menu" aria-controls="primary-nav" onclick="event.preventDefault();event.stopPropagation();const m=document.getElementById('primary-nav');const b=document.getElementById('backdrop');const t=document.getElementById('menu-toggle');if(m){m.classList.remove('open');m.setAttribute('aria-hidden','true');}if(b){b.classList.remove('show');b.setAttribute('aria-hidden','true');}if(t){t.setAttribute('aria-expanded','false');t.setAttribute('aria-label','Open menu');}document.body.style.overflow='';">&times;</button>
       </li>
 
-
-
-
       <li><a href="/guide">Guide</a></li>
-
       <li><a href="/reviews">Reviews</a></li>
-
       <li><a href="/news">News</a></li>
-
       <li><a href="/database">Database</a></li>
-
       <li><a href="sales.html" class="sales-nav-link">Sales</a></li>
-
       <li><a href="future.html">Future</a></li>
-
     </ul>
   </div>
 </nav>
 
 <!-- Backdrop for mobile drawer -->
 <div id="backdrop" aria-hidden="true" style="z-index:10000 !important;" onclick="const m=document.getElementById('primary-nav');const b=this;const t=document.getElementById('menu-toggle');if(m){m.classList.remove('open');m.setAttribute('aria-hidden','true');}b.classList.remove('show');b.setAttribute('aria-hidden','true');if(t){t.setAttribute('aria-expanded','false');t.setAttribute('aria-label','Open menu');}document.body.style.overflow='';"></div>
+
+<style>
+  /* A single desktop intro spin when the shared header first appears. */
+  @media (min-width: 769px) {
+    #navbar .logo img {
+      transform-origin: 50% 50%;
+      animation: arglasses-logo-intro-spin 850ms cubic-bezier(.2,.75,.25,1) both;
+    }
+    @keyframes arglasses-logo-intro-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #navbar .logo img { animation: none !important; }
+  }
+</style>
