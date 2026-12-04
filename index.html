@@ -1298,7 +1298,7 @@
       body.comparison-page #homepage-scrollbar-top {
         position: fixed;
         top: 3px;
-        right: 2px;
+        right: calc(2px - var(--page-scrollbar-width, 0px));
         z-index: 10020;
         display: grid;
         place-items: center;
