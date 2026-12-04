@@ -71,6 +71,32 @@
 .review-pills span{font-size:.75rem;padding:.42rem .7rem}
 @media(max-width:650px){.reviews-page .reviews-shell{padding:0 1rem 2rem}.reviews-hero{padding:4.5rem 0 2rem}.reviews-hero h1{font-size:clamp(2rem,8vw,2.7rem)}}
 
+/* Bright, cinematic review hero with compact editorial content. */
+.reviews-page .reviews-shell{max-width:1180px;padding:0 1.25rem 3rem}
+.reviews-page .reviews-hero-feature{position:relative;isolation:isolate;display:flex;align-items:center;min-height:min(72svh,720px);max-width:none;width:100%;margin:0 calc((1180px - 100vw)/2) 2rem;padding:clamp(7rem,12vh,9rem) clamp(1.5rem,8vw,8.5rem);overflow:hidden;background:#061426;color:#fff;border-radius:0 0 28px 28px}
+.reviews-page .reviews-hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 46%;z-index:-3;filter:brightness(1.3) saturate(1.45) contrast(1.02)}
+.reviews-page .reviews-hero-feature:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(4,18,38,.55),rgba(5,22,43,.25) 38%,rgba(8,25,48,.04) 78%),linear-gradient(0deg,rgba(4,16,34,.25),transparent 45%)}
+.reviews-page .reviews-hero-glow{position:absolute;z-index:-1;right:-10%;top:-20%;width:60vw;height:90%;border-radius:50%;filter:blur(28px);background:radial-gradient(ellipse at 30% 34%,rgba(0,238,255,.5),transparent 46%),radial-gradient(ellipse at 74% 48%,rgba(145,83,255,.48),transparent 45%),radial-gradient(ellipse at 50% 82%,rgba(255,61,174,.35),transparent 48%)}
+.reviews-page .reviews-hero-content{max-width:760px;position:relative;z-index:2}
+.reviews-page .reviews-hero-feature .reviews-eyebrow{color:#d8f2ff!important;display:flex;align-items:center;gap:.65rem}
+.reviews-page .reviews-live-dot{width:7px;height:7px;border-radius:50%;background:#6cf7e2;box-shadow:0 0 16px #6cf7e2;display:inline-block}
+.reviews-page .reviews-hero-feature h1{font-size:clamp(3.1rem,8vw,6.5rem);line-height:.99;letter-spacing:-.065em;font-weight:600;color:#fff;max-width:850px;margin:.5rem 0 1.5rem;text-shadow:0 4px 40px rgba(0,0,0,.22)}
+.reviews-page .reviews-hero-feature h1 span{background:linear-gradient(100deg,#91f5ff 2%,#b8a4ff 48%,#ff9cdb 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.reviews-page .reviews-hero-feature .reviews-lead{font-size:clamp(1rem,1.6vw,1.2rem);line-height:1.7;color:#f0f6ff;max-width:660px}
+.reviews-page .reviews-hero-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.8rem}
+.reviews-page .reviews-hero-primary,.reviews-page .reviews-hero-secondary{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;font-weight:700;font-size:.88rem;border-radius:999px;padding:.9rem 1.3rem}
+.reviews-page .reviews-hero-primary{color:#061426;background:linear-gradient(110deg,#a2f8ff,#d4c5ff 70%,#ffc5e8)}
+.reviews-page .reviews-hero-secondary{color:#fff;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);backdrop-filter:blur(10px)}
+.reviews-page .reviews-hero-feature .review-pills span{color:#e8f5ff;border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.08)}
+.reviews-page .reviews-hero-caption{position:absolute;bottom:1.5rem;left:clamp(1.5rem,8vw,8.5rem);right:clamp(1.5rem,8vw,8.5rem);display:flex;justify-content:space-between;gap:1rem;color:rgba(231,243,255,.72);font-size:.62rem;letter-spacing:.13em}
+.reviews-page .review-section{padding:2rem 0;border-top:1px solid #e6ecef}
+.reviews-page .review-section h2{font-size:clamp(1.55rem,3vw,2.1rem);letter-spacing:-.025em}
+.reviews-page .review-grid{gap:.85rem;margin-top:1rem}
+.reviews-page .review-card{padding:1.1rem;border-radius:14px}
+.reviews-page .review-card p{margin:.35rem 0;font-size:.85rem}
+.reviews-page .review-jump{top:64px}
+@media(max-width:650px){.reviews-page .reviews-shell{padding:0 1rem 2rem}.reviews-page .reviews-hero-feature{margin:0 -1rem 1.5rem;width:calc(100% + 2rem);min-height:70svh;padding:6.5rem 1.3rem 4.5rem;border-radius:0 0 20px 20px}.reviews-page .reviews-hero-feature h1{font-size:clamp(3rem,13vw,4.5rem)}.reviews-page .reviews-hero-actions{flex-direction:column;max-width:330px}.reviews-page .reviews-hero-primary,.reviews-page .reviews-hero-secondary{justify-content:center}.reviews-page .reviews-hero-caption{left:1.3rem;right:1.3rem;font-size:.52rem}.reviews-page .reviews-hero-caption span{max-width:55%;text-align:right}.reviews-page .review-jump{top:52px}}
+@media(prefers-reduced-motion:reduce){.reviews-page .reviews-hero-video{display:none}}
 </style>
 <script src="./header.js?v=6" defer></script>
 <script type="application/ld+json">
@@ -114,113 +140,61 @@
 <body class="reviews-page">
 <div id="site-header"></div>
 <main class="reviews-shell">
-<section class="reviews-hero">
-<p class="reviews-eyebrow">ARGLASSES.COM REVIEWS</p>
-<h1>AR Glasses Reviews: Testing Standards &amp; Source Profiles</h1>
-<p class="reviews-lead">Reviews should tell you what a product is like to use, not simply repeat its specification sheet. This section separates hands-on findings from manufacturer claims, records the evidence behind each conclusion and uses a transparent certification standard so readers can see exactly how a review was produced.</p>
-<div class="review-pills"><span>Evidence-led methodology</span><span>Manufacturer sources</span><span>Hands-on status disclosed</span><span>Limitations explained</span><span>Updated October 2026</span></div>
+<section class="reviews-hero reviews-hero-feature">
+<video class="reviews-hero-video" autoplay muted loop playsinline preload="metadata" poster="images/arglasses-reflection.webp" aria-hidden="true"><source src="images/arglasses-video.mp4" type="video/mp4"></video>
+<div class="reviews-hero-glow" aria-hidden="true"></div>
+<div class="reviews-hero-content">
+<p class="reviews-eyebrow"><span class="reviews-live-dot"></span> ARGLASSES.COM / REVIEWS</p>
+<h1>Real insight.<br><span>Clear evidence.</span></h1>
+<p class="reviews-lead">Understand what’s tested, what’s claimed, and what matters before you buy. No invented hands-on verdicts. No confusing marketing with evidence.</p>
+<div class="reviews-hero-actions"><a class="reviews-hero-primary" href="#review-status">Explore review profiles <span aria-hidden="true">↗</span></a><a class="reviews-hero-secondary" href="/database">Compare specifications →</a></div>
+<div class="review-pills"><span>Evidence-led</span><span>Testing status disclosed</span><span>Sources linked</span></div>
+</div>
+<div class="reviews-hero-caption">AR / XR / AI EYEWEAR <span>REVIEW STANDARDS &amp; SOURCE PROFILES</span></div>
 </section>
 
-<nav class="review-jump" aria-label="Review sections">
-<a href="#standard">Certified standard</a><a href="#reviews">Reviews</a><a href="#testing">Testing</a><a href="#evidence">Evidence</a><a href="#methodology">Methodology</a><a href="#sources">Sources</a>
-</nav>
+<nav class="review-jump" aria-label="Review sections"><a href="#review-status">Review status</a><a href="#standard">Our standard</a><a href="#testing">What we test</a><a href="#sources">Sources</a></nav>
+
+<section id="review-status" class="review-section">
+<p class="reviews-eyebrow">01 / REVIEW STATUS</p><h2>Honest status. No pretend testing.</h2>
+<p class="review-intro">Current product pages are <strong>Source Profiles</strong>—summaries of published information, not hands-on reviews. We’ll only call a review Certified when the product has been tested and the evidence documented.</p>
+<div class="review-grid">
+<article class="review-card"><span class="badge-pending badge">Source Profile</span><h3>Meta Ray-Ban Display</h3><p>Manufacturer information covering display, camera, audio, connectivity and battery claims.</p><p><strong>Source:</strong> Ray-Ban / Meta documentation.</p></article>
+<article class="review-card"><span class="badge-pending badge">Source Profile</span><h3>RayNeo Air 4 Pro</h3><p>Published display, brightness, refresh rate, weight, connection and compatibility information.</p><p><strong>Source:</strong> RayNeo documentation.</p></article>
+<article class="review-card"><span class="badge-pending badge">Source Profile</span><h3>VITURE Beast</h3><p>Published resolution, field of view, brightness, refresh rate, spatial features and prescription options.</p><p><strong>Source:</strong> VITURE documentation.</p></article>
+</div>
+<div class="review-callout"><strong>What this means:</strong> these profiles carry no hands-on score or personal-use verdict. Manufacturer claims are identified separately from independently observed results.</div>
+</section>
 
 <section id="standard" class="review-section">
-<h2>The ARGlasses Certified Review Standard</h2>
-<p class="review-intro">“Certified” is an ARGlasses.com editorial designation, not a government, safety, medical or manufacturer certification. It means a review has met the publication's documented review requirements below. A product is never certified merely because its manufacturer supplied information.</p>
+<p class="reviews-eyebrow">02 / THE REVIEW STANDARD</p><h2>What earns a Certified Review?</h2>
 <div class="review-grid">
-<article class="review-card"><span class="badge">Certified</span><h3>Hands-on requirement</h3><p>The reviewer must have access to the actual product and record first-hand observations. Manufacturer demonstrations or marketing material alone cannot qualify a review as Certified.</p></article>
-<article class="review-card"><span class="badge">Certified</span><h3>Evidence requirement</h3><p>Published specifications are checked against primary manufacturer material. Where a claim depends on software, firmware, an accessory or a particular host device, that dependency is identified.</p></article>
-<article class="review-card"><span class="badge">Certified</span><h3>Repeatable test notes</h3><p>Core tests are documented so the review can be understood and, where practical, repeated: display, fit, comfort, connection, tracking, audio, camera and everyday use.</p></article>
-<article class="review-card"><span class="badge">Certified</span><h3>Limitations disclosed</h3><p>A Certified Review must document meaningful compromises rather than presenting a product as universally suitable. Missing or unverified information is labelled rather than guessed.</p></article>
-<article class="review-card"><span class="badge">Certified</span><h3>Date and software state</h3><p>Reviews record the review date and relevant firmware/software state because connected glasses can change substantially after launch.</p></article>
-<article class="review-card"><span class="badge">Certified</span><h3>No pay-for-rating</h3><p>Certification is an editorial process. It is not purchased by a manufacturer, and receiving a review unit does not guarantee favourable coverage.</p></article>
+<article class="review-card"><h3>Hands-on testing</h3><p>We use the actual product and document real observations—not just launch material or a spec sheet.</p></article>
+<article class="review-card"><h3>Evidence &amp; context</h3><p>Specs are checked against primary sources. Dependencies on firmware, apps, host devices and accessories are made clear.</p></article>
+<article class="review-card"><h3>Transparent limitations</h3><p>We explain meaningful trade-offs, record test conditions and disclose what we could not verify. Certification is editorial—not official or safety certification.</p></article>
 </div>
-<div class="review-callout"><strong>Important:</strong> We will not invent hands-on findings. If a product has only been assessed from published information, it is labelled a <strong>Source Profile</strong> rather than a Certified Review.</div>
-</section>
-
-<section id="reviews" class="review-section">
-<h2>Reviews and review status</h2>
-<p class="review-intro">Transparency matters more than publishing a large number of shallow verdicts. The three profiles below are source-based summaries, not hands-on reviews. As of October 2026, no product on this page is presented as a Certified hands-on review; we will only use that label when first-hand testing and documented evidence are available.</p>
-<div class="review-grid">
-<article class="review-card"><span class="badge-pending badge">Source Profile</span><h3>Meta Ray-Ban Display</h3><p>Published manufacturer information reviewed for display, camera, audio, connectivity, controls and battery claims. This is not a Certified hands-on review.</p><p><strong>Primary source:</strong> Ray-Ban / Meta product documentation.</p></article>
-<article class="review-card"><span class="badge-pending badge">Source Profile</span><h3>RayNeo Air 4 Pro</h3><p>Manufacturer specifications reviewed for display, brightness, refresh rate, weight, connectivity, audio and compatibility. This is not a Certified hands-on review.</p><p><strong>Primary source:</strong> RayNeo product documentation.</p></article>
-<article class="review-card"><span class="badge-pending badge">Source Profile</span><h3>VITURE Beast</h3><p>Manufacturer specifications reviewed for resolution, FOV, brightness, refresh rate, 3DoF, optical transmission, audio and prescription configuration. This is not a Certified hands-on review.</p><p><strong>Primary source:</strong> VITURE product documentation.</p></article>
-</div>
-<p class="review-note">As products are physically tested, Source Profiles can be replaced or supplemented by Certified Reviews. A Source Profile is intentionally not presented with a review score or a hands-on verdict.</p>
-</section>
-
-<section id="coverage" class="review-section">
-<h2>Find the right type of glasses to research</h2>
-<p class="review-intro">The wider catalogue covers products with very different purposes. Start with the use case, then check the exact model's specifications and source links. Inclusion in the catalogue does not mean a product has been physically tested or endorsed.</p>
-<div class="review-grid">
-<article class="review-card"><h3>Display and virtual-screen glasses</h3><p>Examples in the catalogue include XREAL One Pro, XREAL 1 Pro+, VITURE Beast, RayNeo Air 4 Pro and Rokid Max 2. Prioritise optical comfort, image size, host-device video output and the software features you actually need.</p><p><a href="/database">Check display-glasses specifications →</a></p></article>
-<article class="review-card"><h3>AI and everyday smart glasses</h3><p>Examples include Ray-Ban Meta (Gen 2 and Gen 3), Ray-Ban Meta Display, Even Realities G2, RayNeo iO and Rokid AI Glasses Style. Check camera and display presence separately, along with privacy controls, phone support and regional AI availability.</p><p><a href="/database">Check smart-glasses specifications →</a></p></article>
-<article class="review-card"><h3>Spatial AR and specialist systems</h3><p>Examples include RayNeo X3 Pro, Snap Specs (2026), Magic Leap 2, Vuzix M400 and RealWear Navigator Z1. These systems are not direct substitutes: compare tracking, see-through approach, computing requirements, support and intended work environment.</p><p><a href="/database">Check spatial and enterprise specifications →</a></p></article>
-</div>
-<div class="review-callout"><strong>How to use this site:</strong> the <a href="/guide">buying guide</a> explains the technology and trade-offs; the <a href="/database">database</a> organises published specifications; the <a href="index.html#explorer">comparison tool</a> helps compare selected models. This page explains review evidence and status.</div>
 </section>
 
 <section id="testing" class="review-section">
-<h2>What a Certified Review actually tests</h2>
+<p class="reviews-eyebrow">03 / WHAT MATTERS IN USE</p><h2>Our core test areas</h2>
 <div class="review-grid">
-<article class="review-card"><h3>1. Fit &amp; comfort</h3><ul><li>Weight and balance</li><li>Nose and temple pressure</li><li>Lens position and adjustability</li><li>Heat and long-session comfort</li><li>Prescription-lens practicality</li></ul></article>
-<article class="review-card"><h3>2. Display &amp; optics</h3><ul><li>Clarity and text readability</li><li>Effective viewing area</li><li>Brightness in indoor/outdoor conditions</li><li>Colour, contrast and black levels</li><li>Edge clarity and optical artefacts</li></ul></article>
-<article class="review-card"><h3>3. Tracking &amp; spatial behaviour</h3><ul><li>3DoF or 6DoF behaviour</li><li>Stability while moving</li><li>Anchor drift where applicable</li><li>Latency and responsiveness</li><li>Room/environment requirements</li></ul></article>
-<article class="review-card"><h3>4. Compatibility</h3><ul><li>USB-C video behaviour</li><li>Phone, tablet and computer testing</li><li>Adapters and accessories</li><li>Operating-system requirements</li><li>Companion-app reliability</li></ul></article>
-<article class="review-card"><h3>5. Audio, camera &amp; controls</h3><ul><li>Speaker clarity and leakage</li><li>Microphone quality</li><li>Camera framing and capture</li><li>Touch, voice and gesture controls</li><li>Control reliability in normal use</li></ul></article>
-<article class="review-card"><h3>6. Everyday ownership</h3><ul><li>Battery behaviour</li><li>Charging and cable management</li><li>Setup friction</li><li>Software updates</li><li>Case, accessories and portability</li></ul></article>
+<article class="review-card"><h3>Comfort &amp; fit</h3><p>Weight balance, pressure points, heat, adjustment and prescription practicality.</p></article>
+<article class="review-card"><h3>Display &amp; tracking</h3><p>Clarity, usable image area, brightness, optics, 3DoF / 6DoF behaviour and stability.</p></article>
+<article class="review-card"><h3>Everyday reliability</h3><p>Device compatibility, connection, audio, controls, battery, setup and software experience.</p></article>
 </div>
-</section>
-
-<section id="evidence" class="review-section">
-<h2>How findings are labelled</h2>
-<div class="review-table-wrap">
-<table class="review-table">
-<thead><tr><th>Label</th><th>Meaning</th><th>How it is supported</th></tr></thead>
-<tbody>
-<tr><td><strong>Observed</strong></td><td>Something the reviewer directly experienced during testing.</td><td>Hands-on test notes, test conditions and review date.</td></tr>
-<tr><td><strong>Measured</strong></td><td>A value measured using a stated method or instrument.</td><td>Measurement method and conditions are recorded where practical.</td></tr>
-<tr><td><strong>Manufacturer specification</strong></td><td>A published product claim rather than an ARGlasses.com measurement.</td><td>Linked primary manufacturer source.</td></tr>
-<tr><td><strong>Verified compatibility</strong></td><td>A host/device combination actually checked by the reviewer.</td><td>Named device, connection method and relevant software state.</td></tr>
-<tr><td><strong>Unverified</strong></td><td>Information that could not be independently checked.</td><td>Clearly identified; no invented conclusion.</td></tr>
-</tbody>
-</table>
-</div>
-</section>
-
-<section id="methodology" class="review-section">
-<h2>Review methodology and editorial safeguards</h2>
-<div class="review-grid">
-<article class="review-card"><h3>Primary sources first</h3><p>Manufacturer documentation is used for technical specifications because it is the closest source to the product's intended configuration. Independent testing is used for experiential findings.</p></article>
-<article class="review-card"><h3>Facts vs experience</h3><p>“We observed” and “the manufacturer states” are treated as different kinds of evidence. The review will not quietly convert a specification into a performance conclusion.</p></article>
-<article class="review-card"><h3>Software matters</h3><p>Connected glasses can change through firmware and companion apps. A review records the relevant software state and may be updated when material changes alter the experience.</p></article>
-<article class="review-card"><h3>Accessories matter</h3><p>Adapters, neckbands, battery accessories, prescription inserts and companion controllers can materially change the experience. Reviews identify when they are required.</p></article>
-<article class="review-card"><h3>No universal winner</h3><p>Different glasses solve different problems. Reviews therefore focus on documented strengths, limitations and suitable use cases rather than forcing every product into one overall score.</p></article>
-<article class="review-card"><h3>Corrections welcome</h3><p>If a published specification or observation is shown to be incorrect, the page should record the correction and update the underlying source information.</p></article>
-</div>
-</section>
-
-<section id="faq" class="review-section">
-<h2>AR glasses review FAQs</h2>
-<div class="review-grid">
-<article class="review-card"><h3>Are these hands-on AR glasses reviews?</h3><p>No. The products currently listed are labelled Source Profiles because they summarise published information. We do not claim first-hand experience or assign review scores where physical testing has not been completed.</p></article>
-<article class="review-card"><h3>What does Certified mean here?</h3><p>It is an ARGlasses.com editorial designation for a review that meets the published hands-on, evidence, repeatability and disclosure requirements. It is not a manufacturer, government or safety certification.</p></article>
-<article class="review-card"><h3>How should I choose between different glasses?</h3><p>Start with your main task, then check the display type, tracking, device compatibility, comfort, privacy, total accessory cost and current regional availability. A virtual-screen product and optical AR system may solve different problems.</p></article>
-<article class="review-card"><h3>Where can I compare specifications?</h3><p>Use the <a href="/database">AR glasses database</a> for structured product details and source links, and the <a href="index.html#explorer">comparison tool</a> to view selected models side by side.</p></article>
-</div>
+<div class="review-callout"><strong>Evidence labels:</strong> Observed (tested directly) · Manufacturer specification (published claim) · Verified compatibility (device combination checked) · Unverified (not independently confirmed).</div>
 </section>
 
 <section id="sources" class="review-section">
-<h2>Primary sources for current review profiles</h2>
-<p class="review-intro">These manufacturer sources are used for the current Source Profiles. They are not substitutes for hands-on testing and are clearly separated from Certified Review findings.</p>
+<p class="reviews-eyebrow">04 / PRIMARY SOURCES</p><h2>Check the original documentation</h2>
+<p class="review-intro">Source links underpin the current profiles. Specifications, prices, software and regional availability can change—confirm the exact model before buying.</p>
 <div class="source-list">
-<a href="https://www.ray-ban.com/uk/electronics/HX000001meta%20ray-ban%20display-black/815820026686" target="_blank" rel="noopener">Meta Ray-Ban Display<small>Ray-Ban UK product specification</small></a>
-<a href="https://www.rayneo.com/products/rayneo-air-4-pro-ar-smart-glasses" target="_blank" rel="noopener">RayNeo Air 4 Pro<small>RayNeo official product specifications</small></a>
-<a href="https://www.viture.com/academy/xr-glasses/the-beast" target="_blank" rel="noopener">VITURE Beast<small>VITURE official technical documentation</small></a>
+<a href="https://www.ray-ban.com/uk/electronics/HX000001meta%20ray-ban%20display-black/815820026686" target="_blank" rel="noopener">Meta Ray-Ban Display<small>Ray-Ban UK product details</small></a>
+<a href="https://www.rayneo.com/products/rayneo-air-4-pro-ar-smart-glasses" target="_blank" rel="noopener">RayNeo Air 4 Pro<small>RayNeo official specifications</small></a>
+<a href="https://www.viture.com/academy/xr-glasses/the-beast" target="_blank" rel="noopener">VITURE Beast<small>VITURE technical documentation</small></a>
 </div>
-<p class="review-note">These links are primary-source starting points for the three profiles above, not proof of independent testing. Prices, availability, specifications and software features can change; check the manufacturer page for the exact region and configuration before buying.</p>
-<div class="review-cta"><h2>Use Reviews with the rest of ARGlasses.com</h2><p>Once you have read a review, use the Database for structured specifications, Compare for side-by-side research, and the Guide for explanations of the technology behind the numbers.</p><a class="review-button" href="/database">Open Database</a><a class="review-button" href="index.html#explorer">Compare Products</a><a class="review-button" href="/guide">Read the Guide</a></div>
+<div class="review-cta"><h2>Research with confidence</h2><p>Use the Guide to understand the technology, the Database to check specs, and Compare to evaluate models side by side.</p><a class="review-button" href="/guide">Read the Guide</a><a class="review-button" href="/database">Open Database</a><a class="review-button" href="index.html#explorer">Compare Products</a></div>
+<p class="review-note">“Certified” is an ARGlasses.com editorial designation only. It is not a manufacturer, government, medical or safety certification. Review units or manufacturer access do not guarantee favourable coverage.</p>
 </section>
 </main>
 <footer class="container professional-footer">
