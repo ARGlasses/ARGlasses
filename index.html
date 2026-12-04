@@ -1292,6 +1292,40 @@
       width: auto !important;
     }
   </style>
+  <style id="homepage-visible-scrollbar-up-control-v1">
+    /* Chrome's overlay scrollbar omits arrow buttons; provide a visible, clickable top arrow in its gutter. */
+    @media (min-width: 769px) {
+      body.comparison-page #homepage-scrollbar-top {
+        position: fixed;
+        top: 3px;
+        right: 2px;
+        z-index: 10020;
+        display: grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        padding: 0;
+        border: 0;
+        border-radius: 4px;
+        color: #263746;
+        background: #fff;
+        cursor: pointer;
+        opacity: .92;
+      }
+      body.comparison-page #homepage-scrollbar-top:hover {
+        background: #eaf2f8;
+        opacity: 1;
+      }
+      body.comparison-page #homepage-scrollbar-top svg {
+        display: block;
+        width: 14px;
+        height: 14px;
+      }
+    }
+    @media (max-width: 768px) {
+      body.comparison-page #homepage-scrollbar-top { display: none; }
+    }
+  </style>
   <script id="homepage-header-scrollbar-clearance-script">
     (function () {
       const root = document.documentElement;
@@ -1303,6 +1337,25 @@
       document.addEventListener("DOMContentLoaded", syncPageScrollbarClearance, { once: true });
       window.addEventListener("load", syncPageScrollbarClearance, { once: true });
       window.addEventListener("resize", syncPageScrollbarClearance, { passive: true });
+      function installTopArrow() {
+        if (document.getElementById("homepage-scrollbar-top")) return;
+        const button = document.createElement("button");
+        button.id = "homepage-scrollbar-top";
+        button.type = "button";
+        button.setAttribute("aria-label", "Scroll page to top");
+        button.title = "Scroll to top";
+        button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 14.5 12 7.5l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        button.addEventListener("click", function () {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        document.body.appendChild(button);
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", installTopArrow, { once: true });
+      } else {
+        installTopArrow();
+      }
+
       if ("ResizeObserver" in window) {
         new ResizeObserver(syncPageScrollbarClearance).observe(root);
       }
