@@ -141,7 +141,7 @@
 <div id="site-header"></div>
 <main class="reviews-shell">
 <section class="reviews-hero reviews-hero-feature">
-<video class="reviews-hero-video" autoplay muted loop playsinline preload="metadata" poster="images/arglasses-reflection.webp" aria-hidden="true"><source src="images/arglasses-video.mp4" type="video/mp4"></video>
+<video class="reviews-hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="images/arglasses-video.mp4" type="video/mp4"></video>
 <div class="reviews-hero-glow" aria-hidden="true"></div>
 <div class="reviews-hero-content">
 <p class="reviews-eyebrow"><span class="reviews-live-dot"></span> ARGLASSES.COM / REVIEWS</p>
@@ -214,3 +214,12 @@ window.addEventListener("DOMContentLoaded",function(){const mount=document.getEl
 .reviews-page .reviews-hero-feature{width:100%!important;max-width:none!important;margin:0 0 2rem!important;border-radius:0 0 30px 30px}
 .reviews-page .review-jump,.reviews-page .review-section{max-width:1180px;margin-left:auto;margin-right:auto;padding-left:1.25rem;padding-right:1.25rem}
 @media(max-width:650px){.reviews-page .reviews-shell{padding:0 0 2rem!important}.reviews-page .reviews-hero-feature{width:100%!important;margin:0 0 1.5rem!important;padding-left:1.3rem;padding-right:1.3rem}.reviews-page .review-jump,.reviews-page .review-section{padding-left:1rem;padding-right:1rem}}
+
+
+/* Definitive full-bleed hero sizing, matching Guide; remove constrained-shell bleed math. */
+.reviews-page .reviews-shell{max-width:none!important;width:100%!important;margin:0!important;padding:0 0 3rem!important;overflow:visible!important}
+.reviews-page .reviews-hero-feature{position:relative!important;left:50%!important;transform:translateX(-50%)!important;width:100vw!important;max-width:100vw!important;margin:0 0 2.5rem!important;box-sizing:border-box!important;min-height:min(76svh,760px)!important;border-radius:0 0 30px 30px!important;padding:clamp(7rem,12vh,9.5rem) clamp(1.5rem,8vw,8.5rem) 5.5rem!important}
+.reviews-page .reviews-hero-video{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center 46%!important;background:#061426!important;z-index:-3!important}
+.reviews-page .reviews-hero-feature:before{inset:0!important}
+.reviews-page .review-jump,.reviews-page .review-section{max-width:1180px!important;margin-left:auto!important;margin-right:auto!important;padding-left:1.25rem!important;padding-right:1.25rem!important;box-sizing:border-box!important}
+@media(max-width:650px){.reviews-page .reviews-shell{padding:0 0 2rem!important}.reviews-page .reviews-hero-feature{width:100vw!important;max-width:100vw!important;min-height:76svh!important;padding:7rem 1.3rem 5rem!important;margin:0 0 1.5rem!important;border-radius:0 0 20px 20px!important}.reviews-page .review-jump,.reviews-page .review-section{padding-left:1rem!important;padding-right:1rem!important}}
