@@ -4631,7 +4631,7 @@
         ? event.target.closest('button, a, [role="button"]')
         : null;
       const actionText = control ? control.textContent.trim().replace(/\\s+/g, " ").toLowerCase() : "";
-      const isClearAction = actionText === "clear" || actionText === "clear selection";
+      const isClearAction = actionText === "clear" || actionText === "clear selection" || actionText === "reset/clear";
 
       if (isClearAction) {
         userClicked = false;
