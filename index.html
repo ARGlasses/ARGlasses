@@ -1907,6 +1907,13 @@
             logo.classList.add('logo-intro-spin');
           }
         }
+        // Also spin the header logo when a comparison panel's Clear selection button is used.
+        document.addEventListener('click', event => {
+          const clearSelectionButton = event.target.closest('button');
+          if (clearSelectionButton && clearSelectionButton.textContent.trim().toLowerCase() === 'clear selection') {
+            spinHeaderLogoFromCompanyFilter();
+          }
+        }, true);
         manufacturerOk.addEventListener('click', () => {
           manufacturerOptions.hidden = true;
           manufacturerTrigger.setAttribute('aria-expanded', 'false');
