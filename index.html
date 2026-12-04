@@ -4634,14 +4634,14 @@
     rail = document.querySelector("#products .rail");
     if (!rail || rail.querySelectorAll(":scope > .story").length < 6) return;
 
-    rail.addEventListener("mouseenter", () => {
-      pausedByHover = true;
-      stop();
-    });
-    rail.addEventListener("mouseleave", () => {
-      pausedByHover = false;
-      if (!userTookControl) scheduleStart();
-    });
+    /* Merely having the pointer resting over the carousel must not prevent autoplay.
+       Stop only when the user actually moves or presses the mouse to take control. */
+    rail.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "mouse") {
+        userTookControl = true;
+        stop();
+      }
+    }, { passive: true });
     rail.addEventListener("pointerdown", () => {
       userTookControl = true;
       stop();
