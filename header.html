@@ -10,7 +10,7 @@
     <ul>
       <li>
         <strong class="logo">
-          <a href="index.html" style="display:flex;align-items:center;gap:0;color:#000 !important;text-decoration:none;" onclick="const img=this.querySelector('img');if(img&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&window.matchMedia('(min-width: 769px)').matches){img.classList.remove('logo-intro-spin');void img.offsetWidth;img.classList.add('logo-intro-spin');}">
+          <a href="index.html" style="display:flex;align-items:center;gap:0;color:#000 !important;text-decoration:none;" onclick="const img=this.querySelector('img');const spin=()=>{if(img&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&window.matchMedia('(min-width: 769px)').matches){img.classList.remove('logo-intro-spin');void img.offsetWidth;img.classList.add('logo-intro-spin');}};if(document.readyState==='complete')spin();else window.addEventListener('load',spin,{once:true});">
             <img
               src="images/logo96x96.webp"
               alt="AR Glasses Logo"
@@ -18,7 +18,7 @@
               height="40"
               loading="lazy"
               decoding="async"
-              onload="if(window.matchMedia('(min-width: 769px)').matches&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){this.classList.remove('logo-intro-spin');void this.offsetWidth;this.classList.add('logo-intro-spin');}"
+              onload="const spin=()=>{if(window.matchMedia('(min-width: 769px)').matches&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){this.classList.remove('logo-intro-spin');void this.offsetWidth;this.classList.add('logo-intro-spin');}};if(document.readyState==='complete')spin();else window.addEventListener('load',spin,{once:true});"
             />
             AR glasses
           </a>
