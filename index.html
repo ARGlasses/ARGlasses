@@ -4346,4 +4346,24 @@
   }
 </style>
 
+<style id="detailed-comparison-side-gutters-v1">
+  /* Keep the detailed comparison centred with clear white gutters, as before. */
+  body.comparison-page #comparison.comparison-results {
+    box-sizing: border-box !important;
+    width: calc(100% - clamp(32px, 8vw, 160px)) !important;
+    max-width: 1440px !important;
+    margin: 56px auto 64px !important;
+  }
+  body.comparison-page #comparison .comparison-table-wrap {
+    width: 100%;
+    max-width: 100%;
+  }
+  @media (max-width: 700px) {
+    body.comparison-page #comparison.comparison-results {
+      width: calc(100% - 28px) !important;
+      margin: 36px auto 44px !important;
+    }
+  }
+</style>
+
 </body></html>
