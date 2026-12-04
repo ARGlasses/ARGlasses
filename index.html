@@ -4573,14 +4573,16 @@
   const desktopQuery = window.matchMedia("(min-width: 901px) and (hover: hover) and (pointer: fine)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const START_DELAY = 3000;
-  const SPEED = 18; // pixels per second: deliberately slow, continuous movement
+  const SPEED = 18; // slow, steady movement in pixels per second
   let startTimer = null;
   let frame = null;
   let rail = null;
-  let pausedByHover = false;
+  let viewport = null;
   let userTookControl = false;
   let lastFrameTime = 0;
-  let direction = 1;
+  let wrapAt = 0;
+  let cycleWidth = 0;
+  let readyObserver = null;
 
   function stop() {
     if (startTimer) window.clearTimeout(startTimer);
@@ -4593,7 +4595,9 @@
 
   function canRun() {
     return desktopQuery.matches && !reducedMotion.matches &&
-      !pausedByHover && !userTookControl && !document.hidden && rail;
+      !userTookControl && !document.hidden && rail && viewport &&
+      viewport.classList.contains("is-carousel-ready") &&
+      cycleWidth > 0 && wrapAt > 0;
   }
 
   function animate(timestamp) {
@@ -4605,18 +4609,11 @@
     const elapsed = Math.min((timestamp - lastFrameTime) / 1000, 0.05);
     lastFrameTime = timestamp;
 
-    const max = Math.max(0, rail.scrollWidth - rail.clientWidth);
-    if (max > 0) {
-      let next = rail.scrollLeft + direction * SPEED * elapsed;
-      if (next >= max) {
-        next = max;
-        direction = -1;
-      } else if (next <= 0 && direction < 0) {
-        next = 0;
-        direction = 1;
-      }
-      rail.scrollLeft = next;
-    }
+    let next = rail.scrollLeft + SPEED * elapsed;
+    // The rail already contains matching full-cycle clones. Shift back by
+    // exactly one cycle at the seam so the visible products never jump.
+    if (next >= wrapAt) next -= cycleWidth;
+    rail.scrollLeft = next;
     frame = window.requestAnimationFrame(animate);
   }
 
@@ -4630,37 +4627,40 @@
     }, START_DELAY);
   }
 
-  function setup() {
-    rail = document.querySelector("#products .rail");
-    if (!rail || rail.querySelectorAll(":scope > .story").length < 6) return;
+  function takeControl() {
+    userTookControl = true;
+    stop();
+  }
 
-    /* Merely having the pointer resting over the carousel must not prevent autoplay.
-       Stop only when the user actually moves or presses the mouse to take control. */
-    rail.addEventListener("pointermove", (event) => {
-      if (event.pointerType === "mouse") {
-        userTookControl = true;
-        stop();
-      }
-    }, { passive: true });
-    rail.addEventListener("pointerdown", () => {
-      userTookControl = true;
-      stop();
-    }, { passive: true });
-    rail.addEventListener("wheel", () => {
-      userTookControl = true;
-      stop();
-    }, { passive: true });
-    rail.addEventListener("keydown", () => {
-      userTookControl = true;
-      stop();
-    });
-    rail.addEventListener("focusin", () => {
-      userTookControl = true;
-      stop();
-    });
+  function measureLoop() {
+    if (!rail) return;
+    const firstOriginal = rail.querySelector('.story:not([data-loop-clone="true"])');
+    const firstForwardClone = rail.querySelector('.story[data-loop-clone="true"][data-copy-index="1"][data-original-index="0"]');
+    if (!firstOriginal || !firstForwardClone) return;
+    cycleWidth = firstForwardClone.offsetLeft - firstOriginal.offsetLeft;
+    wrapAt = firstForwardClone.offsetLeft;
+  }
+
+  function setup() {
+    viewport = document.querySelector("#products.product-viewport") ||
+      document.querySelector(".product-viewport");
+    rail = viewport && viewport.querySelector(".rail");
+    if (!rail || rail.querySelectorAll('.story:not([data-loop-clone="true"])').length < 2) return;
+
+    measureLoop();
+
+    // Only deliberate interaction takes over. Simply moving the pointer over
+    // the carousel or leaving it hovered must not cancel the automatic motion.
+    viewport.addEventListener("pointerdown", takeControl, { passive: true });
+    rail.addEventListener("wheel", takeControl, { passive: true });
+    rail.addEventListener("keydown", takeControl);
+    viewport.addEventListener("click", event => {
+      if (event.target.closest(".arrow, .manufacturer-filter, .dots, a, button")) takeControl();
+    }, true);
+
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) stop();
-      else if (!pausedByHover && !userTookControl) scheduleStart();
+      else if (!userTookControl) scheduleStart();
     });
     desktopQuery.addEventListener("change", () => {
       if (desktopQuery.matches && !userTookControl) scheduleStart();
@@ -4668,9 +4668,26 @@
     });
     reducedMotion.addEventListener("change", () => {
       if (reducedMotion.matches) stop();
-      else if (!pausedByHover && !userTookControl) scheduleStart();
+      else if (!userTookControl) scheduleStart();
     });
-    scheduleStart();
+    window.addEventListener("resize", () => {
+      measureLoop();
+      if (!userTookControl) scheduleStart();
+    });
+
+    if (viewport.classList.contains("is-carousel-ready")) {
+      scheduleStart();
+    } else if (window.MutationObserver) {
+      readyObserver = new MutationObserver(() => {
+        if (viewport.classList.contains("is-carousel-ready")) {
+          readyObserver.disconnect();
+          readyObserver = null;
+          measureLoop();
+          scheduleStart();
+        }
+      });
+      readyObserver.observe(viewport, { attributes: true, attributeFilter: ["class"] });
+    }
   }
 
   if (document.readyState === "loading") {
