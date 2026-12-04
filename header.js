@@ -5,6 +5,36 @@
   if (window.__headerInit) return;
   window.__headerInit = true;
 
+  // Spin the browser-tab favicon whenever the homepage's manufacturer filter
+  // is changed or cleared. Use a temporary animated SVG favicon, then restore
+  // the site's original icon so the motion is a single 360-degree flourish.
+  function spinFilterFavicon() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const icon = document.querySelector('link[rel~="icon"]');
+    if (!icon) return;
+    const originalHref = icon.dataset.filterSpinOriginal || icon.href;
+    icon.dataset.filterSpinOriginal = originalHref;
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">' +
+      '<g transform-origin="20 20"><image href="https://www.arglasses.com/images/logo40x40.webp" width="40" height="40"/>' +
+      '<animateTransform attributeName="transform" type="rotate" from="0 20 20" to="360 20 20" dur=".8s" fill="freeze"/></g></svg>';
+    icon.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    if (window.__faviconFilterSpinTimer) clearTimeout(window.__faviconFilterSpinTimer);
+    window.__faviconFilterSpinTimer = setTimeout(() => {
+      icon.href = originalHref;
+    }, 950);
+  }
+
+  document.addEventListener('change', event => {
+    if (event.target.closest && event.target.closest('.manufacturer-filter')) {
+      spinFilterFavicon();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (event.target.closest && event.target.closest('.manufacturer-filter .manufacturer-clear')) {
+      spinFilterFavicon();
+    }
+  });
+
   // ---------- Helpers ----------
   const mqMobile = '(max-width: 768px)';
   const isMobile = () => window.matchMedia(mqMobile).matches;
