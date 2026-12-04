@@ -999,6 +999,259 @@
   }
 </style>
 
+
+  <!-- Critical carousel controls/filter styling is placed in the head to prevent unstyled first paint. -->
+  <style id="homepage-carousel-arrows-in-gutters-v1">
+  /* Place desktop navigation controls in the 10% side gutters, outside the card rail. */
+  @media screen and (min-width: 901px) {
+    html body .product-viewport {
+      overflow: visible !important;
+    }
+    html body .product-viewport > .arrow.left {
+      left: calc(-5vw - 1.5rem) !important;
+    }
+    html body .product-viewport > .arrow.right {
+      right: calc(-5vw - 1.5rem) !important;
+    }
+  }
+</style>
+  <style id="homepage-carousel-arrow-icon-centering-v1">
+  /* Keep the chevron precisely centred in the resized circular arrow buttons. */
+  html body .product-viewport > .arrow {
+    display: grid !important;
+    place-items: center !important;
+    padding: 0 !important;
+    line-height: 0 !important;
+  }
+  html body .product-viewport > .arrow svg {
+    display: block !important;
+    margin: 0 !important;
+    flex: 0 0 auto !important;
+  }
+</style>
+  <style id="homepage-carousel-arrows-slightly-smaller-v1">
+  /* Slightly reduce the gutter navigation buttons while keeping them easy to tap. */
+  html body .product-viewport > .arrow {
+    width: 2.6rem !important;
+    height: 2.6rem !important;
+  }
+  html body .product-viewport > .arrow svg {
+    width: 1.25rem !important;
+    height: 1.25rem !important;
+  }
+</style>
+  <style id="homepage-carousel-arrow-contrast-v1">
+  /* White circular controls with a dark outline and black chevrons. */
+  html body .product-viewport > .arrow {
+    background: #fff !important;
+    border: 2px solid #a3a3a3 !important;
+    color: #111 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,.16) !important;
+  }
+  html body .product-viewport > .arrow svg {
+    color: #111 !important;
+  }
+</style>
+  <style id="homepage-manufacturer-filter-v1">
+  @media screen and (min-width: 901px) {
+    html body .product-viewport .manufacturer-filter {
+      position: absolute;
+      z-index: 85;
+      left: calc(-10vw + 24px);
+      right: auto;
+      top: 12%;
+      transform: none;
+      width: clamp(120px, 8vw, 145px);
+      display: flex;
+      flex-direction: column;
+      gap: .45rem;
+      color: #25313d;
+      font-family: inherit;
+    }
+    html body .product-viewport .manufacturer-filter label {
+      font-size: .76rem;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+    html body .product-viewport .manufacturer-filter .manufacturer-trigger,
+    html body .product-viewport .manufacturer-filter .manufacturer-clear {
+      width: 100%;
+      min-width: 0;
+      min-height: 42px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .45rem;
+      padding: .55rem .65rem;
+      border: 1px solid #b9c6d2;
+      border-radius: 11px;
+      background: #fff;
+      color: #202830;
+      font: inherit;
+      font-size: .72rem;
+      text-align: left;
+      box-shadow: 0 3px 12px rgba(25,45,65,.08);
+      cursor: pointer;
+    }
+    html body .product-viewport .manufacturer-filter .manufacturer-trigger:focus-visible,
+    html body .product-viewport .manufacturer-filter .manufacturer-option:focus-visible {
+      outline: 2px solid #397eb8;
+      outline-offset: 2px;
+    }
+    html body .product-viewport .manufacturer-filter .manufacturer-chevron {
+      flex: 0 0 auto;
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+    html body .product-viewport .manufacturer-filter .manufacturer-clear {
+      text-align: left;
+    }
+    html body .product-viewport .manufacturer-filter .manufacturer-options {
+      position: absolute;
+      z-index: 100;
+      top: calc(100% + 9px);
+      left: calc(10vw + 24px);
+      right: auto;
+      width: clamp(560px, 52vw, 820px);
+      max-width: calc(80vw - 32px);
+      max-height: min(470px, 70vh);
+      overflow-y: auto;
+      box-sizing: border-box;
+      padding: 16px;
+      border: 1px solid #c5ced8;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 12px 34px rgba(25,45,65,.2);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px 12px;
+    }
+    html body .product-viewport .manufacturer-filter .manufacturer-options[hidden] {
+      display: none !important;
+    }
+    html body .product-viewport .manufacturer-filter .manufacturer-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
+      min-height: 36px;
+      padding: .38rem .5rem;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #202830;
+      font: inherit;
+      font-size: .59rem;
+      line-height: 1.25;
+      text-align: left;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      cursor: pointer;
+    }
+    html body .product-viewport .manufacturer-filter .manufacturer-option:hover {
+      background: #edf3f8;
+    }
+    html body .product-viewport .manufacturer-filter .manufacturer-option input {
+      flex: 0 0 auto;
+      width: 15px;
+      height: 15px;
+      margin: 0;
+      accent-color: #0878bd;
+    }
+    html body .product-viewport .manufacturer-filter .manufacturer-ok {
+      grid-column: 1 / -1;
+      justify-self: end;
+      min-width: 76px;
+      margin-top: 8px;
+      padding: .42rem 1rem;
+      border: 1px solid #aeb8c1;
+      border-radius: 12px;
+      background: #fff;
+      background-image: none;
+      color: #075b91;
+      font: inherit;
+      font-size: .7rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: none;
+      transition: border-color 120ms ease, color 120ms ease;
+    }
+    html body .product-viewport .manufacturer-filter .manufacturer-ok:hover,
+    html body .product-viewport .manufacturer-filter .manufacturer-ok:focus-visible {
+      background: #fff;
+      background-image: none;
+      border: 3px solid #0878bd;
+      color: #064773;
+      outline: none;
+      box-shadow: none;
+    }
+    @media screen and (min-width: 901px) and (max-width: 1150px) {
+      html body .product-viewport .manufacturer-filter .manufacturer-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: clamp(500px, 62vw, 700px);
+      }
+    }
+    html body .product-viewport.comparison-filter-active .manufacturer-filter {
+      display: none;
+    }
+  }
+  @media screen and (max-width: 900px) {
+    html body .product-viewport .manufacturer-filter { display: none !important; }
+  }
+</style>
+  <style id="manufacturer-popup-align-trigger-v1">
+  /* Align the company popup's top edge with the Company trigger button. */
+  @media screen and (min-width: 901px) {
+    html body .product-viewport .manufacturer-filter .manufacturer-options {
+      top: 1.45rem !important;
+    }
+  }
+</style>
+  <style id="manufacturer-filter-button-text-size-v1">
+  /* Slightly reduce the text size in the Company and Clear filter buttons. */
+  @media screen and (min-width: 901px) {
+    html body .product-viewport .manufacturer-filter .manufacturer-trigger,
+    html body .product-viewport .manufacturer-filter .manufacturer-clear {
+      font-size: .67rem !important;
+    }
+  }
+</style>
+  <style id="desktop-gutter-controls-responsive-sizing-v1">
+  /* Keep desktop gutter controls proportional as the browser narrows, so they stay clear of product cards. */
+  @media screen and (min-width: 901px) and (max-width: 1599px) {
+    html body .product-viewport .manufacturer-filter {
+      width: clamp(76px, 7.5vw, 125px) !important;
+      gap: clamp(.2rem, .35vw, .45rem) !important;
+    }
+    html body .product-viewport .manufacturer-filter label {
+      font-size: clamp(.56rem, .65vw, .72rem) !important;
+    }
+    html body .product-viewport .manufacturer-filter .manufacturer-trigger,
+    html body .product-viewport .manufacturer-filter .manufacturer-clear {
+      min-height: clamp(30px, 3vw, 40px) !important;
+      padding: clamp(.25rem, .45vw, .5rem) clamp(.3rem, .55vw, .6rem) !important;
+      font-size: clamp(.52rem, .6vw, .65rem) !important;
+      gap: clamp(.15rem, .3vw, .35rem) !important;
+      border-radius: clamp(7px, .8vw, 10px) !important;
+    }
+    html body .product-viewport .manufacturer-filter .manufacturer-chevron {
+      font-size: clamp(.75rem, .9vw, 1rem) !important;
+    }
+    html body .product-viewport > .arrow {
+      width: clamp(2rem, 2.4vw, 2.6rem) !important;
+      height: clamp(2rem, 2.4vw, 2.6rem) !important;
+    }
+    html body .product-viewport > .arrow svg {
+      width: clamp(.95rem, 1.15vw, 1.25rem) !important;
+      height: clamp(.95rem, 1.15vw, 1.25rem) !important;
+    }
+  }
+</style>
 </head>
 <body class="comparison-page">
   <!-- Shared header is rendered in the initial HTML on the homepage to prevent a late-appearing navigation bar. Keep in sync with header.html. -->
