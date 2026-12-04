@@ -1283,6 +1283,31 @@
     }
   }
 </style>
+
+  <style id="homepage-header-scrollbar-clearance-v1">
+    /* Keep the fixed homepage header out of the browser's native vertical scrollbar gutter. */
+    html { scrollbar-gutter: stable; }
+    body.comparison-page #navbar {
+      right: var(--page-scrollbar-width, 0px) !important;
+      width: auto !important;
+    }
+  </style>
+  <script id="homepage-header-scrollbar-clearance-script">
+    (function () {
+      const root = document.documentElement;
+      function syncPageScrollbarClearance() {
+        const width = Math.max(0, window.innerWidth - root.clientWidth);
+        root.style.setProperty("--page-scrollbar-width", width + "px");
+      }
+      syncPageScrollbarClearance();
+      document.addEventListener("DOMContentLoaded", syncPageScrollbarClearance, { once: true });
+      window.addEventListener("load", syncPageScrollbarClearance, { once: true });
+      window.addEventListener("resize", syncPageScrollbarClearance, { passive: true });
+      if ("ResizeObserver" in window) {
+        new ResizeObserver(syncPageScrollbarClearance).observe(root);
+      }
+    })();
+  </script>
 </head>
 <body class="comparison-page">
   <!-- Shared header is rendered in the initial HTML on the homepage to prevent a late-appearing navigation bar. Keep in sync with header.html. -->
