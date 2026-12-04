@@ -62,7 +62,7 @@
     }
   </style>
   <link rel="icon" href="images/logo40x40.webp" type="image/webp">
-  <script src="./header.js?v=11" defer></script><script src="./products-data.js" defer></script>
+  <script src="./header.js?v=12" defer></script><script src="./products-data.js" defer></script>
   <script src="./compare.js?v=14" defer></script><script src="./product-detail.js?v=13" defer></script>
 <script type="application/ld+json">
 {
@@ -1849,6 +1849,7 @@
           manufacturerOptions.hidden = true;
           manufacturerTrigger.setAttribute('aria-expanded', 'false');
           refreshVisibleProducts();
+          if (window.__spinFaviconOnFilterChange) window.__spinFaviconOnFilterChange();
           manufacturerTrigger.focus();
         });
         manufacturerNames.forEach(name => {
@@ -1868,6 +1869,7 @@
               ? selectedManufacturers.size + (selectedManufacturers.size === 1 ? ' company' : ' companies')
               : 'Company';
             refreshVisibleProducts();
+            if (window.__spinFaviconOnFilterChange) window.__spinFaviconOnFilterChange();
           });
           manufacturerOptions.appendChild(option);
         });
