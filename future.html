@@ -57,12 +57,8 @@ window.addEventListener("DOMContentLoaded",function(){
 </script>
 <main class="future-onepage" id="top">
  <section class="future-evolution" aria-label="Explore the evolution of AR glasses">
-  <div class="future-heading">
-   <span>THE FUTURE OF AR GLASSES</span>
-   <h1>One frame.<br><i>Infinite evolution.</i></h1>
-   <p>Scroll through the years and watch the glasses evolve.</p>
-  </div>
-  <div class="future-stage" id="futureStage">
+  <div class="future-layout">
+   <div class="future-stage" id="futureStage" aria-label="Rotating concept AR glasses">
    <div class="future-orbit orbit-a"></div><div class="future-orbit orbit-b"></div>
    <div class="future-disc" id="futureDisc" aria-hidden="true">
     <div class="disc-marker marker-one"><b>2026</b><span>AI</span></div>
@@ -97,9 +93,24 @@ window.addEventListener("DOMContentLoaded",function(){
     </svg>
     <div class="product-reflection"></div>
    </div>
-   <div class="future-side-note"><span id="futurePhase">THE FIRST STEP</span><b id="futureFeature">AI enters everyday eyewear</b></div>
+   <div class="future-glint"></div>
+   </div>
+   <aside class="future-copy">
+    <span class="future-kicker">THE FUTURE OF AR GLASSES · 2026—2036</span>
+    <h1>One frame.<br><i>Infinite evolution.</i></h1>
+    <div class="future-year-large" id="futureYear">2026</div>
+    <h2 id="futureSubtitle">THE COMPANION</h2>
+    <p id="futureFeature">AI enters everyday eyewear</p>
+    <div class="future-description" id="futureDescription">A familiar frame gains a camera, microphones and an always-ready assistant.</div>
+    <div class="future-controls">
+     <button class="year-arrow" id="yearBack" type="button" aria-label="Previous year">‹</button>
+     <input id="futureRange" type="range" min="2026" max="2036" value="2026" step="1" aria-label="Scroll through years 2026 to 2036">
+     <button class="year-arrow" id="yearForward" type="button" aria-label="Next year">›</button>
+    </div>
+    <div class="future-bottom"><span>SCROLL OR DRAG TO EVOLVE</span><span id="futureProgress">01 — 11</span></div>
+   </aside>
   </div>
-  <div class="future-controls">
+  <div class="future-controls-placeholder" aria-hidden="true"></div>
    <button class="year-arrow" id="yearBack" type="button" aria-label="Previous year">‹</button>
    <div class="year-readout"><strong id="futureYear">2026</strong><span id="futureSubtitle">THE COMPANION</span></div>
    <input id="futureRange" type="range" min="2026" max="2036" value="2026" step="1" aria-label="Scroll through years 2026 to 2036">
@@ -123,61 +134,67 @@ body.future-page #navbar a,body.future-page #navbar strong,body.future-page #nav
 body.future-page #navbar .hamburger span{background:#333!important}
 body.future-page .future-onepage{background:#fff;min-height:calc(100svh - 70px);overflow:hidden}
 body.future-page .professional-footer{background:#fff!important}
-.future-evolution{max-width:1440px;margin:0 auto;min-height:calc(100svh - 70px);height:calc(100svh - 70px);max-height:1000px;position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;padding:clamp(1.1rem,3vh,2.4rem) clamp(1.25rem,6vw,6rem) 1.1rem;overflow:hidden}
-.future-heading{position:relative;z-index:2}
-.future-heading>span{font-size:.62rem;letter-spacing:.24em;font-weight:700;color:#48aeca}
-.future-heading h1{font-size:clamp(2.25rem,5vw,4.7rem);letter-spacing:-.075em;line-height:.94;margin:.55rem 0 .45rem;color:#193541;font-weight:600}
-.future-heading h1 i{font-style:normal;font-weight:300;color:#53b9d2}
-.future-heading p{font-size:clamp(.8rem,1.1vw,.95rem);color:#78909b;margin:0}
-.future-stage{position:relative;min-height:300px;display:flex;align-items:center;justify-content:center;perspective:1200px;isolation:isolate}
-.future-product-wrap{position:relative;width:min(78vw,850px);z-index:3;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.future-glasses{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 20px 22px rgba(30,65,82,.12));transition:filter .5s}
-.product-reflection{height:28px;width:72%;margin:-4px auto 0;background:radial-gradient(ellipse,rgba(76,179,207,.15),transparent 70%);filter:blur(9px)}
-.future-disc{position:absolute;width:min(55vw,560px);aspect-ratio:1;border:1px solid rgba(72,174,202,.2);border-radius:50%;transform-style:preserve-3d;transform:rotateX(72deg) rotateZ(0deg);transition:transform .9s cubic-bezier(.18,.72,.2,1);z-index:1}
-.future-disc:before,.future-disc:after{content:"";position:absolute;inset:8%;border:1px solid rgba(72,174,202,.18);border-radius:50%}
-.future-disc:after{inset:22%;border-color:rgba(72,174,202,.13)}
-.disc-marker{position:absolute;left:50%;top:-19px;transform:translateX(-50%) rotateX(-72deg);display:flex;flex-direction:column;align-items:center;gap:2px;color:#8aa1ac;font-size:.55rem;letter-spacing:.15em;white-space:nowrap}
+.future-evolution{max-width:1480px;margin:0 auto;min-height:calc(100svh - 70px);height:calc(100svh - 70px);max-height:1000px;padding:clamp(1.4rem,4vh,3rem) clamp(1.5rem,6vw,6rem);overflow:hidden}
+.future-layout{height:100%;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(320px,.7fr);align-items:center;gap:clamp(2rem,6vw,7rem)}
+.future-stage{position:relative;height:min(72vh,700px);min-height:400px;display:flex;align-items:center;justify-content:center;perspective:1500px;isolation:isolate}
+.future-disc{position:absolute;width:min(47vw,590px);aspect-ratio:1;border:1px solid rgba(72,174,202,.27);border-radius:50%;transform-style:preserve-3d;transform:rotateY(72deg) rotateZ(0deg);transition:transform 1.05s cubic-bezier(.18,.72,.2,1);z-index:1;box-shadow:0 0 45px rgba(83,189,214,.07),inset 0 0 40px rgba(83,189,214,.04)}
+.future-disc:before,.future-disc:after{content:"";position:absolute;inset:8%;border:1px solid rgba(72,174,202,.22);border-radius:50%}
+.future-disc:after{inset:22%;border-color:rgba(72,174,202,.16)}
+.disc-marker{position:absolute;left:50%;top:-19px;transform:translateX(-50%) rotateY(-72deg);display:flex;flex-direction:column;align-items:center;gap:2px;color:#8aa1ac;font-size:.55rem;letter-spacing:.15em;white-space:nowrap}
 .disc-marker b{color:#2e829c;font-size:.72rem}
-.marker-two{transform:rotate(90deg) translateX(-50%) rotateX(-72deg);transform-origin:0 50%;left:auto;right:-48px;top:50%}
-.marker-three{top:auto;bottom:-20px;transform:translateX(-50%) rotateX(-72deg)}
-.marker-four{left:-48px;top:50%;transform:rotate(-90deg) translateX(-50%) rotateX(-72deg);transform-origin:100% 50%}
-.future-orbit{position:absolute;width:min(65vw,670px);height:42%;border:1px solid rgba(77,180,207,.16);border-radius:50%;transform:rotate(-13deg);z-index:0}
-.orbit-b{width:min(72vw,760px);height:32%;transform:rotate(13deg);border-color:rgba(77,180,207,.1)}
-.feature{opacity:0;transform:scale(.8);transform-origin:center;transition:opacity .55s,transform .65s}
+.marker-two{left:auto;right:-48px;top:50%;transform:rotate(90deg) translateX(-50%) rotateY(-72deg);transform-origin:0 50%}
+.marker-three{top:auto;bottom:-20px;transform:translateX(-50%) rotateY(-72deg)}
+.marker-four{left:-48px;top:50%;transform:rotate(-90deg) translateX(-50%) rotateY(-72deg);transform-origin:100% 50%}
+.future-orbit{position:absolute;width:min(68vw,760px);height:52%;border:1px solid rgba(77,180,207,.15);border-radius:50%;transform:rotate(-13deg);z-index:0}
+.orbit-b{width:min(72vw,820px);height:39%;transform:rotate(13deg);border-color:rgba(77,180,207,.1)}
+.future-product-wrap{position:relative;width:min(100%,850px);z-index:3;transform-style:preserve-3d;transform:perspective(1300px) rotateY(-17deg) rotateX(4deg);transition:transform .9s cubic-bezier(.2,.7,.2,1);animation:glassesFloat 6s ease-in-out infinite}
+.future-glasses{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 28px 28px rgba(30,65,82,.19));transition:filter .5s}
+.product-reflection{height:32px;width:72%;margin:-4px auto 0;background:radial-gradient(ellipse,rgba(76,179,207,.19),transparent 70%);filter:blur(10px)}
+.future-glint{position:absolute;inset:12% 10%;pointer-events:none;background:linear-gradient(112deg,transparent 38%,rgba(255,255,255,.3) 49%,transparent 54%);opacity:.4;mix-blend-mode:screen}
+.feature{opacity:0;transform:scale(.72);transform-origin:center;transition:opacity .55s,transform .65s}
 .feature.is-visible{opacity:1;transform:scale(1)}
-.future-side-note{position:absolute;right:2%;bottom:12%;display:flex;flex-direction:column;gap:.35rem;max-width:210px;text-align:right;border-right:2px solid #69c9df;padding-right:1rem;z-index:4}
-.future-side-note span{font-size:.55rem;letter-spacing:.18em;color:#48aeca;font-weight:700}
-.future-side-note b{font-size:.9rem;line-height:1.3;color:#375563;font-weight:500}
-.future-controls{display:flex;align-items:center;gap:clamp(.7rem,2vw,1.5rem);max-width:850px;width:100%;margin:0 auto;padding:.8rem 0}
-.year-readout{min-width:120px;display:flex;flex-direction:column;gap:0}
-.year-readout strong{font-size:2rem;line-height:1;color:#1d3c49;letter-spacing:-.06em;font-weight:500;font-variant-numeric:tabular-nums}
-.year-readout span{font-size:.53rem;letter-spacing:.17em;color:#58a9bd;font-weight:700;white-space:nowrap}
+.future-copy{align-self:center;max-width:460px;padding:2rem 0;position:relative;z-index:4}
+.future-kicker{font-size:.62rem;letter-spacing:.22em;font-weight:700;color:#48aeca}
+.future-copy h1{font-size:clamp(2.6rem,4.4vw,5rem);letter-spacing:-.075em;line-height:.92;margin:1rem 0 2rem;color:#193541;font-weight:600}
+.future-copy h1 i{font-style:normal;font-weight:300;color:#53b9d2}
+.future-year-large{font-size:clamp(4rem,7vw,7rem);font-weight:300;letter-spacing:-.09em;line-height:.9;color:#1c3b49;font-variant-numeric:tabular-nums}
+.future-copy h2{font-size:.68rem;letter-spacing:.2em;color:#53a9be;margin:.8rem 0 .45rem;font-weight:700}
+.future-copy>p{font-size:1.18rem;color:#294b59;font-weight:500;margin:0 0 .4rem}
+.future-description{font-size:.9rem;line-height:1.7;color:#81949d;max-width:360px;min-height:3.2em}
+.future-controls{display:flex;align-items:center;gap:1rem;max-width:390px;width:100%;margin:2rem 0 1.4rem}
 .future-controls input{flex:1;min-width:50px;accent-color:#45b4d0;cursor:ew-resize}
-.year-arrow{width:36px;height:36px;border-radius:50%;border:1px solid #d4e7ec;background:#fff;color:#347f94;font-size:1.5rem;line-height:1;display:grid;place-items:center;cursor:pointer;transition:.2s}
+.year-arrow{width:36px;height:36px;flex:0 0 36px;border-radius:50%;border:1px solid #d4e7ec;background:#fff;color:#347f94;font-size:1.5rem;line-height:1;display:grid;place-items:center;cursor:pointer;transition:.2s}
 .year-arrow:hover{background:#eaf8fb;border-color:#72c9dc}
-.future-bottom{display:flex;justify-content:space-between;color:#9aadb5;font-size:.55rem;letter-spacing:.18em;border-top:1px solid #edf2f4;padding-top:.8rem}
-@media(max-width:700px){
- .future-evolution{height:auto;min-height:calc(100svh - 64px);max-height:none;padding:1.25rem 1rem .8rem;grid-template-rows:auto minmax(300px,1fr) auto auto}
- .future-heading h1{font-size:clamp(2.4rem,11vw,3.5rem)}
- .future-stage{min-height:320px}
- .future-product-wrap{width:112vw;max-width:760px;transform:translateX(-1%)}
- .future-disc{width:78vw}
- .future-orbit{width:92vw;height:34%}
- .orbit-b{width:100vw}
- .future-side-note{right:0;bottom:3%;max-width:150px}
- .future-side-note b{font-size:.75rem}
- .year-readout{min-width:85px}
- .year-readout strong{font-size:1.65rem}
- .year-readout span{font-size:.46rem}
- .future-controls{gap:.55rem}
- .year-arrow{width:32px;height:32px;flex:0 0 32px}
- .future-bottom{font-size:.48rem}
+.future-bottom{display:flex;justify-content:space-between;gap:1rem;color:#9aadb5;font-size:.52rem;letter-spacing:.15em;border-top:1px solid #edf2f4;padding-top:.8rem;max-width:390px}
+.future-controls-placeholder{display:none}
+@keyframes glassesFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@media(max-width:850px){
+ .future-evolution{height:auto;min-height:calc(100svh - 64px);max-height:none;padding:2rem 1.25rem}
+ .future-layout{grid-template-columns:1fr;grid-template-rows:minmax(320px,48vh) auto;gap:0}
+ .future-stage{height:48vh;min-height:300px;grid-row:1}
+ .future-disc{width:min(68vw,490px)}
+ .future-product-wrap{width:min(105%,740px)}
+ .future-copy{grid-row:2;max-width:620px;width:100%;padding:1.5rem 0 1rem;margin:0 auto}
+ .future-copy h1{font-size:clamp(2.5rem,8vw,4rem);margin:.6rem 0 1rem}
+ .future-year-large{font-size:4rem}
+ .future-description{min-height:0}
+ .future-controls{margin:1.1rem 0}
+ .future-bottom{max-width:none}
 }
-@media(prefers-reduced-motion:reduce){.future-disc,.future-product-wrap,.feature,.future-glasses{transition:none!important}}
+@media(max-width:480px){
+ .future-stage{height:40vh;min-height:250px}
+ .future-layout{grid-template-rows:minmax(250px,40vh) auto}
+ .future-disc{width:74vw}
+ .future-product-wrap{width:116%;max-width:none}
+ .future-copy{padding-top:.5rem}
+ .future-copy h1{font-size:2.7rem}
+ .future-year-large{font-size:3.5rem}
+}
+@media(prefers-reduced-motion:reduce){.future-disc,.future-product-wrap,.feature,.future-glasses{transition:none!important;animation:none!important}}
 </style>
 <script>
 document.addEventListener("DOMContentLoaded",function(){
- const range=document.getElementById("futureRange"),year=document.getElementById("futureYear"),subtitle=document.getElementById("futureSubtitle"),phase=document.getElementById("futurePhase"),feature=document.getElementById("futureFeature"),disc=document.getElementById("futureDisc"),progress=document.getElementById("futureProgress"),stage=document.getElementById("futureStage");
+ const range=document.getElementById("futureRange"),year=document.getElementById("futureYear"),subtitle=document.getElementById("futureSubtitle"),feature=document.getElementById("futureFeature"),description=document.getElementById("futureDescription"),disc=document.getElementById("futureDisc"),progress=document.getElementById("futureProgress"),stage=document.getElementById("futureStage");
  const featureGroups={camera:document.querySelector(".feature-camera"),display:document.querySelector(".feature-display"),sensors:document.querySelector(".feature-sensors"),spatial:document.querySelector(".feature-spatial"),ai:document.querySelector(".feature-ai"),light:document.querySelector(".feature-light")};
  const stages=[
  ["THE COMPANION","AI enters everyday eyewear","A familiar frame gains a camera, microphones and an always-ready assistant."],
@@ -194,12 +211,12 @@ document.addEventListener("DOMContentLoaded",function(){
  ];
  function render(){
   const y=Number(range.value),i=y-2026,d=stages[i];
-  year.textContent=y;subtitle.textContent=d[0];phase.textContent=d[0];feature.textContent=d[1];progress.textContent=String(i+1).padStart(2,"0")+" — 11";
+  year.textContent=y;subtitle.textContent=d[0];feature.textContent=d[1];description.textContent=d[2];progress.textContent=String(i+1).padStart(2,"0")+" — 11";
   const show={camera:y>=2026,ai:y>=2027,display:y>=2028,sensors:y>=2029,spatial:y>=2031,light:y>=2034};
   Object.keys(show).forEach(k=>featureGroups[k].classList.toggle("is-visible",show[k]));
-  disc.style.transform="rotateX(72deg) rotateZ("+(-i*32.73)+"deg)";
+  disc.style.transform="rotateY(72deg) rotateZ("+(-i*32.73)+"deg)";
   const product=document.querySelector(".future-product-wrap");
-  product.style.transform="rotateY("+(Math.sin(i/10*Math.PI)*5)+"deg) translateY("+(Math.sin(i/10*Math.PI*2)*5)+"px)";
+  product.style.transform="perspective(1300px) rotateY("+(-17+Math.sin(i/10*Math.PI)*5)+"deg) rotateX("+(4+Math.sin(i/10*Math.PI*2)*2)+"deg)";
   document.getElementById("futureGlasses").style.filter="drop-shadow(0 20px 22px rgba(30,65,82,"+(.10+i*.008)+"))";
   stage.setAttribute("aria-label",y+": "+d[0]+". "+d[2]);
  }
