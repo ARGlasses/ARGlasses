@@ -573,3 +573,11 @@ body.comparison-page .compare-hero .compare-trust span:before{color:#1681b7}
   #comparison[hidden] { display: none !important; }
   #comparison:not([hidden]) { display: block !important; }
 }
+
+/* Keep the fixed homepage header clear of the browser scrollbar gutter. */
+@media (min-width: 1px) {
+  .comparison-page #navbar {
+    right: 12px !important;
+    width: auto !important;
+  }
+}
