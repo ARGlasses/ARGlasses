@@ -6,12 +6,12 @@ https://arglasses.com/*    https://www.arglasses.com/:splat    301!
 # Canonical clean URLs for the four main content pages.
 # Internally serve the existing HTML files at clean paths; redirect legacy .html URLs.
 /guide       /guide.html       200!
-/reviews     /reviews.html     200!
+/reviews       /       301!
 /news        /news.html        200!
 /database       /       301!
 /database.html   /       301!
 /guide.html      /guide       301!
-/reviews.html    /reviews     301!
+
 /news.html       /news        301!
 
 # The legacy gallery URL redirects to the homepage.
