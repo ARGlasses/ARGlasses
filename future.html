@@ -46,145 +46,68 @@
 </head>
 <body class="future-page">
 <div id="site-header"></div>
-
-<main class="future-experience" id="top">
-<h1 class="visually-hidden">The Future of AR Glasses</h1>
-
-<section class="fx-cinematic-intro" aria-label="The evolution of AR glasses">
-  <div class="fx-intro-image" role="img" aria-label="A conceptual futuristic pair of augmented reality glasses"></div>
-  <div class="fx-intro-shade"></div>
-  <div class="fx-intro-copy">
-    <span class="fx-overline">A DECADE OF POSSIBILITY · 2026—2036</span>
-    <h2>THE NEXT<br><i>WAY OF SEEING.</i></h2>
-    <p>One idea. Ten years of evolution. From smart eyewear to a world that responds to you.</p>
-    <a class="fx-intro-cta" href="#timeline">ENTER THE FUTURE <span>↓</span></a>
+<script>
+window.addEventListener("DOMContentLoaded",function(){
+ const mount=document.getElementById("site-header");
+ fetch("./header.html?v=9").then(r=>r.text()).then(html=>{
+  mount.innerHTML=html;
+  if(typeof window.__initHeader==="function"){try{window.__initHeader()}catch(e){}}
+ });
+});
+</script>
+<main class="future-onepage" id="top">
+ <section class="future-evolution" aria-label="Explore the evolution of AR glasses">
+  <div class="future-heading">
+   <span>THE FUTURE OF AR GLASSES</span>
+   <h1>One frame.<br><i>Infinite evolution.</i></h1>
+   <p>Scroll through the years and watch the glasses evolve.</p>
   </div>
-  <div class="fx-intro-index"><span>CONCEPT SERIES</span><b>001 / 010</b><i></i><span>HUMAN × MACHINE</span></div>
-  <div class="fx-intro-scroll">SCROLL TO EVOLVE <span>↓</span></div>
-</section>
-
-<section class="fx-evolution-strip" aria-label="Four imagined design milestones">
-  <div class="fx-evolution-heading"><span class="fx-overline">FORM FOLLOWS POSSIBILITY</span><p>THE FRAME CHANGES.<br><i>THE WORLD OPENS.</i></p></div>
-  <button class="fx-evolution-card" data-jump-year="2026" type="button"><span>01 / 2026</span><div class="fx-specimen specimen-2026"><i></i><i></i><b></b></div><strong>THE COMPANION</strong><small>Familiar eyewear. New intelligence.</small></button>
-  <button class="fx-evolution-card" data-jump-year="2029" type="button"><span>02 / 2029</span><div class="fx-specimen specimen-2029"><i></i><i></i><b></b></div><strong>THE INTERFACE</strong><small>Displays become part of the frame.</small></button>
-  <button class="fx-evolution-card" data-jump-year="2032" type="button"><span>03 / 2032</span><div class="fx-specimen specimen-2032"><i></i><i></i><b></b></div><strong>THE SPATIAL LENS</strong><small>Lightweight optics meet spatial context.</small></button>
-  <button class="fx-evolution-card" data-jump-year="2036" type="button"><span>04 / 2036</span><div class="fx-specimen specimen-2036"><i></i><i></i><b></b></div><strong>THE QUIET COMPUTER</strong><small>Technology recedes. Possibility expands.</small></button>
-</section>
-
-<section class="fx-chapter fx-timeline" id="timeline">
-  <div class="fx-section-head fx-timeline-head">
-    <div class="fx-timeline-heading"><span class="fx-overline">THE DECADE</span><h2>The future of AR</h2><p>Explore how glasses could evolve from 2026 to 2036.</p></div>
-    <div class="fx-timeline-controls">
-      <label class="fx-year-control"><span>YEAR</span><b id="fxYear">2026</b><input id="fxRange" type="range" min="2026" max="2036" value="2026" step="1" aria-label="Explore the future year by year"><span>2036</span><span id="fxEra" hidden></span></label>
-    </div>
+  <div class="future-stage" id="futureStage">
+   <div class="future-orbit orbit-a"></div><div class="future-orbit orbit-b"></div>
+   <div class="future-disc" id="futureDisc" aria-hidden="true">
+    <div class="disc-marker marker-one"><b>2026</b><span>AI</span></div>
+    <div class="disc-marker marker-two"><b>2029</b><span>DISPLAY</span></div>
+    <div class="disc-marker marker-three"><b>2032</b><span>SPATIAL</span></div>
+    <div class="disc-marker marker-four"><b>2036</b><span>AMBIENT</span></div>
+   </div>
+   <div class="future-product-wrap">
+    <svg class="future-glasses" id="futureGlasses" viewBox="0 0 920 360" role="img" aria-label="Concept illustration of AR glasses evolving over time">
+     <defs>
+      <linearGradient id="frameMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdfefe"/><stop offset=".32" stop-color="#aebbc5"/><stop offset=".56" stop-color="#fff"/><stop offset="1" stop-color="#758795"/></linearGradient>
+      <linearGradient id="lensGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dff7ff" stop-opacity=".25"/><stop offset="1" stop-color="#8ab5c8" stop-opacity=".06"/></linearGradient>
+      <linearGradient id="lightLine" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff"/><stop offset=".5" stop-color="#6bdcf4"/><stop offset="1" stop-color="#fff"/></linearGradient>
+      <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+     </defs>
+     <g class="glasses-base">
+      <path d="M98 112 Q82 108 65 115 L24 142 Q14 150 20 162 L67 237 Q77 252 94 249 L124 243" fill="none" stroke="url(#frameMetal)" stroke-width="13" stroke-linecap="round"/>
+      <path d="M125 103 Q120 93 105 95 L83 102 L95 115" fill="none" stroke="url(#frameMetal)" stroke-width="9"/>
+      <path d="M130 105 Q130 84 151 82 L390 82 Q423 84 431 111 L442 220 Q444 251 414 260 L173 271 Q139 272 132 239 Z" fill="url(#lensGlass)" stroke="url(#frameMetal)" stroke-width="13"/>
+      <path d="M442 117 Q451 91 478 91 L700 91 Q730 91 736 121 L725 233 Q720 263 690 265 L482 257 Q450 256 446 225 Z" fill="url(#lensGlass)" stroke="url(#frameMetal)" stroke-width="13"/>
+      <path d="M430 113 Q438 102 450 111 L462 121 Q470 129 460 138 L447 146" fill="none" stroke="url(#frameMetal)" stroke-width="12"/>
+      <path d="M735 108 Q756 101 778 113 L887 162 Q901 168 893 181 L841 251 Q829 268 811 262 L728 238" fill="none" stroke="url(#frameMetal)" stroke-width="13" stroke-linecap="round"/>
+      <path d="M142 110 Q270 96 414 105 M478 108 Q610 98 719 113" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3"/>
+      <path d="M153 249 Q280 260 411 239 M477 239 Q602 251 704 244" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="2"/>
+     </g>
+     <g class="feature feature-camera"><circle cx="112" cy="115" r="13" fill="#243746" stroke="#d9faff" stroke-width="4"/><circle cx="112" cy="115" r="5" fill="#62dfff" filter="url(#softGlow)"/></g>
+     <g class="feature feature-display"><path d="M180 135 L390 135" stroke="url(#lightLine)" stroke-width="3" stroke-dasharray="5 8" filter="url(#softGlow)"/><path d="M492 135 L694 135" stroke="url(#lightLine)" stroke-width="3" stroke-dasharray="5 8" filter="url(#softGlow)"/><path d="M202 153 L202 181 M674 153 L674 181" stroke="#65ddff" stroke-width="2" opacity=".7"/></g>
+     <g class="feature feature-sensors"><circle cx="765" cy="139" r="7" fill="#152c3a" stroke="#71e6ff" stroke-width="3"/><circle cx="786" cy="149" r="4" fill="#152c3a" stroke="#71e6ff" stroke-width="2"/><path d="M770 203 Q794 194 812 207" stroke="#7deaff" stroke-width="3" fill="none"/></g>
+     <g class="feature feature-spatial"><path d="M160 65 Q460 -8 755 65" fill="none" stroke="#4ac9e9" stroke-width="2" stroke-dasharray="3 9"/><path d="M460 36 L460 75 M448 48 L460 36 L472 48" fill="none" stroke="#4ac9e9" stroke-width="2"/><circle cx="460" cy="36" r="5" fill="#70e7ff" filter="url(#softGlow)"/></g>
+     <g class="feature feature-ai"><path d="M770 85 l15 -16 15 16 -15 16z" fill="none" stroke="#66dfff" stroke-width="3"/><path d="M785 69 V101 M770 85 H800" stroke="#66dfff" stroke-width="2"/></g>
+     <g class="feature feature-light"><path d="M850 181 Q872 188 876 205" stroke="#70eaff" stroke-width="4" fill="none" filter="url(#softGlow)"/></g>
+    </svg>
+    <div class="product-reflection"></div>
+   </div>
+   <div class="future-side-note"><span id="futurePhase">THE FIRST STEP</span><b id="futureFeature">AI enters everyday eyewear</b></div>
   </div>
-  <div class="fx-timeline-grid">
-    <div class="fx-timeline-visual">
-      <div class="fx-world-sun"></div><div class="fx-world-city"></div><div class="fx-world-person"></div>
-      <div class="fx-world-ring"></div>
-      <span id="fxTag1">ASK</span><span id="fxTag2">LOOK</span><span id="fxTag3">LISTEN</span>
-      <div class="fx-world-caption" id="fxCaption">Your glasses become an AI companion.</div>
-      <b class="fx-world-year" id="fxSceneYear">2026</b>
-    </div>
-    <div class="fx-timeline-story">
-      <span class="fx-overline" id="fxKicker">TODAY</span>
-      <h3 id="fxTitle">Glasses begin to see, hear and answer.</h3>
-      <p id="fxText">Audio, cameras and AI assistants converge. The phone still does most of the heavy lifting.</p>
-      <div class="fx-story-row">
-        <div title="The practical benefit imagined for the selected year."><small>YOU GAIN</small><b id="fxGain">Hands-free answers</b></div>
-        <div title="The old behaviour or friction that could become less necessary as the interface improves."><small>WHAT FADES</small><b id="fxLoss">Constant phone checking</b></div>
-        <div title="The biggest engineering, social or governance obstacle standing between the scenario and a genuinely good experience."><small>THE HARD PART</small><b id="fxHard">Battery + camera privacy</b></div>
-      </div>
-      <div class="fx-confidence"><span title="A qualitative editorial view of how close the scenario is to current capabilities. This is not a forecast or statistical probability.">SCENARIO OUTLOOK <b id="fxConfidence">Current direction</b></span><i aria-hidden="true"><em id="fxConfidenceBar"></em></i></div>
-    </div>
+  <div class="future-controls">
+   <button class="year-arrow" id="yearBack" type="button" aria-label="Previous year">‹</button>
+   <div class="year-readout"><strong id="futureYear">2026</strong><span id="futureSubtitle">THE COMPANION</span></div>
+   <input id="futureRange" type="range" min="2026" max="2036" value="2026" step="1" aria-label="Scroll through years 2026 to 2036">
+   <button class="year-arrow" id="yearForward" type="button" aria-label="Next year">›</button>
   </div>
-</section>
-
-<section class="fx-chapter fx-stack" id="tech">
-  <div class="fx-section-head compact"><div><span class="fx-overline">THE MAGIC STACK</span><h2>Six things have to get better together.</h2></div><p>AR isn't one breakthrough. It is a chain. One weak link can make the whole experience feel ordinary.</p></div>
-  <div class="fx-stack-grid">
-    <button class="fx-stack-card active" data-stack="optics" title="Optics covers brightness, field of view, resolution, focus, weight and visual comfort."><span>01</span><b>OPTICS</b><small>Light · bright · wide</small><em>Displays must become natural enough to disappear.</em></button>
-    <button class="fx-stack-card" data-stack="ai" title="AI combines vision, speech, spatial context and intent so the glasses understand more than a spoken command."><span>02</span><b>AI</b><small>Context · reasoning · intent</small><em>The system must understand more than words.</em></button>
-    <button class="fx-stack-card" data-stack="power" title="All-day wear depends on batteries, chips, displays and thermal efficiency working together."><span>03</span><b>POWER</b><small>All day · face light</small><em>No one wants a computer strapped to their temples.</em></button>
-    <button class="fx-stack-card" data-stack="spatial" title="Spatial computing gives digital information a physical location in the real world."><span>04</span><b>SPATIAL</b><small>Places · objects · depth</small><em>Digital information becomes useful when it knows where it belongs.</em></button>
-    <button class="fx-stack-card" data-stack="agents" title="Agents move from answering questions to carrying out bounded tasks, subject to permissions."><span>05</span><b>AGENTS</b><small>Intent → action</small><em>The leap is from answering to safely doing.</em></button>
-    <button class="fx-stack-card" data-stack="trust" title="Because glasses can observe the world, privacy, recording signals, memory ownership and a real off switch become core features."><span>06</span><b>TRUST</b><small>Private · visible · owned</small><em>The glasses can see intimate parts of life. That changes everything.</em></button>
-  </div>
-  <div class="fx-stack-note"><span id="fxStackNumber">01</span><strong id="fxStackTitle">OPTICS</strong><p id="fxStackText">The display must become bright, wide, light and natural enough that you stop thinking about the display.</p></div>
-</section>
-
-<section class="fx-chapter fx-scenarios" id="scenarios">
-  <div class="fx-section-head compact"><div><span class="fx-overline">WHEN IT WORKS</span><h2>What becomes possible?</h2></div><p>Tap a future. The panel changes with it.</p></div>
-  <div class="fx-scenario-layout">
-    <div class="fx-scenario-list">
-      <button class="active" data-scenario="language"><span>01</span><b>Language disappears</b><small>Conversation becomes more universal.</small></button>
-      <button data-scenario="expertise"><span>02</span><b>Expertise travels</b><small>Knowledge is no longer trapped by geography.</small></button>
-      <button data-scenario="learning"><span>03</span><b>Reality becomes the classroom</b><small>The world itself becomes the lesson.</small></button>
-      <button data-scenario="memory"><span>04</span><b>Memory becomes searchable</b><small>Useful continuity, if you own it.</small></button>
-      <button data-scenario="presence"><span>05</span><b>Distance becomes less flat</b><small>Remote people can share a place.</small></button>
-    </div>
-    <div class="fx-scenario-stage">
-      <div class="fx-stage-orbit"></div><div class="fx-stage-core"><span id="fxScenarioIcon">01</span></div>
-      <span class="fx-stage-label label-a" id="fxScenarioTagA">TRANSLATE</span><span class="fx-stage-label label-b" id="fxScenarioTagB">LISTEN</span><span class="fx-stage-label label-c" id="fxScenarioTagC">TALK</span>
-      <div class="fx-scenario-copy"><span id="fxScenarioKicker">LANGUAGE</span><h3 id="fxScenarioTitle">A conversation without the language barrier.</h3><p id="fxScenarioText">Look at a person speaking another language and hear or see a translation that preserves timing and eye contact. The goal is not perfect translation, but a more natural conversation with less need to interrupt eye contact.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="fx-chapter fx-day" id="life">
-  <div class="fx-day-visual">
-    <div class="fx-window-sky"></div><div class="fx-window-city"></div><div class="fx-window-person"></div>
-    <div class="fx-day-glow"></div><div class="fx-day-arc"></div>
-    <div class="fx-day-ui ui-weather"><small>07:10 · MORNING</small><b title="The example temperature the glasses could surface at a glance.">18°</b><span>rain later · commute 24 min</span></div>
-    <div class="fx-day-ui ui-work"><small>09:05 · WORK</small><b title="A simple example of contextual memory: surfacing unfinished decisions from earlier work.">2 decisions</b><span>from yesterday · 1 needs you</span></div>
-    <div class="fx-day-ui ui-translate"><small>12:40 · CONNECTION</small><b title="Translation is ready without requiring you to stop and look down at a phone.">TRANSLATION READY</b><span>eye contact stays intact</span></div>
-    <div class="fx-day-ui ui-quiet"><small>22:15 · HOME</small><b title="An intentional privacy boundary: context collection stops rather than merely hiding the interface.">QUIET MODE</b><span>context collection stopped</span></div>
-    <div class="fx-day-signal"><span>2034</span><b>CONTEXT / ON</b><i></i></div>
-    <div class="fx-day-orb"><span>AR</span></div>
-  </div>
-  <div class="fx-day-copy">
-    <span class="fx-overline">A DAY IN 2034</span>
-    <h2>The future should feel like intuition.</h2>
-    <p>In this optimistic scenario, the glasses surface useful context only when appropriate, then recede. Navigation, translation and reminders could require fewer deliberate app interactions, while the phone remains available for tasks that need it.</p>
-    <div class="fx-day-stats"><span><b>06</b><small>useful moments</small></span><span><b>00</b><small>feeds opened</small></span><span><b>01</b><small>explicit pause</small></span></div>
-    <div class="fx-day-rule"><span>07:10</span><b>Morning</b><i>the glasses notice the rain window, suggest the faster route, then go quiet</i></div>
-    <div class="fx-day-rule"><span>09:05</span><b>Work</b><i>yesterday's unfinished decision appears beside the right document — no search required</i></div>
-    <div class="fx-day-rule"><span>12:40</span><b>Connection</b><i>you meet someone speaking Japanese; subtitles arrive softly, timed to their voice</i></div>
-    <div class="fx-day-rule"><span>15:30</span><b>Memory</b><i>you pass a café and a small note appears: “Maya recommended this place in 2031.”</i></div>
-    <div class="fx-day-rule"><span>18:20</span><b>World</b><i>your child asks about the moon; a quiet constellation appears above the street for ten seconds</i></div>
-    <div class="fx-day-rule"><span>22:15</span><b>Quiet</b><i>the glasses stop remembering the room — privacy becomes a physical state, not a setting</i></div>
-  </div>
-</section>
-
-<section class="fx-chapter fx-choice" id="risks">
-  <div class="fx-choice-copy"><span class="fx-overline">THE CHOICE</span><h2>There are two futures inside the same pair of glasses.</h2><p>More intelligence is not automatically more freedom. The difference is design: who owns memory, where data is processed, whether recording is visible, and whether the system can truly be switched off.</p></div>
-  <div class="fx-choice-stage">
-    <div class="fx-choice-tabs"><button class="active" data-choice="human">HUMAN-FIRST</button><button data-choice="attention">ATTENTION-FIRST</button></div>
-    <div class="fx-choice-card"><span id="fxChoiceLabel">THE GOOD VERSION</span><h3 id="fxChoiceTitle">Technology quietly amplifies agency.</h3><p id="fxChoiceText">It helps when invited, stays out of the way when not, and makes people more capable without making them more dependent.</p><div class="fx-guardrails"><span>LOCAL BY DEFAULT</span><span>VISIBLE RECORDING</span><span>USER-OWNED MEMORY</span><span>EASY OFF SWITCH</span></div></div>
-  </div>
-</section>
-
-<section class="fx-chapter fx-sources" id="sources">
-  <div><span class="fx-overline">RESEARCH BASIS</span><h2>Big imagination.<br>Real trend lines.</h2><p>These dates are illustrative scenarios, not forecasts or promises. Current research can inform the pressures shaping smart glasses—adoption, display and battery constraints, AI capability and privacy—but it cannot establish exactly when these experiences will arrive.</p></div>
-  <div class="fx-source-grid">
-    <a href="https://hai.stanford.edu/ai-index/2026-ai-index-report" target="_blank" rel="noopener"><b>01</b><strong>Stanford AI Index 2026</strong><span>AI capability, adoption and impact ↗</span></a>
-    <a href="https://www.edpb.europa.eu/news/edpb-publishes-statement-on-the-data-protection-challenges-of-smart-glasses_ga" target="_blank" rel="noopener"><b>02</b><strong>European Data Protection Board</strong><span>Smart-glasses privacy and transparency ↗</span></a>
-    <a href="https://www.iea.org/reports/key-questions-on-energy-and-ai" target="_blank" rel="noopener"><b>03</b><strong>IEA · Energy & AI</strong><span>Compute and infrastructure constraints ↗</span></a>
-    <a href="https://www.idc.com/resource-center/blog/smart-glasses-growth-cools-to-35-as-meta-doubles-down-on-distribution/" target="_blank" rel="noopener"><b>05</b><strong>IDC · Smart glasses market</strong><span>2026 market trends and near-term outlook ↗</span></a>
-    <a href="https://www.weforum.org/reports/the-future-of-jobs-report-2025/" target="_blank" rel="noopener"><b>04</b><strong>World Economic Forum</strong><span>Skills and work through 2030 ↗</span></a>
-  </div>
-</section>
-
-<section class="fx-chapter fx-final">
-  <div class="fx-final-orbit"></div>
-  <span class="fx-overline">THE QUESTION THAT MATTERS</span>
-  <h2>Will AR glasses<br><i>replace the phone?</i></h2>
-  <p>Maybe. But the more interesting possibility is that they replace the need to think about where the computer is.</p>
-  <strong>THE WORLD BECOMES THE INTERFACE.</strong>
-  <a href="#top">↑ Start again</a>
-</section>
+  <div class="future-bottom"><span>SCROLL OR DRAG TO EVOLVE</span><span id="futureProgress">01 — 11</span></div>
+ </section>
 </main>
-
 <footer class="container professional-footer">
   <div class="footer-content">
     <div class="footer-brand"><div class="footer-logo-group"><strong class="logo"><a href="index.html" style="display:flex;align-items:center;gap:0;color:#000 !important;text-decoration:none;"><img src="images/logo96x96.webp" alt="AR Glasses Logo" width="40" height="40" style="height:32px;width:auto;" />AR glasses</a></strong></div><p>Change how you see the world</p></div>
@@ -192,486 +115,108 @@
   </div>
   <div class="footer-bottom"><small>&copy; 2026 ARglasses.com • All rights reserved</small></div>
 </footer>
-
 <style>
-:root{--fx-ink:#102b36;--fx-muted:#66808b;--fx-blue:#39a9cf;--fx-line:#d8e9ee;--fx-bg:#f6fbfc}
-.future-page{background:var(--fx-bg);color:var(--fx-ink);font-family:Poppins,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.future-page .professional-footer{background:#fff}
-.future-experience{overflow-x:hidden;scroll-snap-type:y mandatory;scroll-behavior:smooth}
-.fx-chapter{min-height:calc(100svh - 64px);height:calc(100svh - 64px);box-sizing:border-box;scroll-snap-align:start;position:relative;overflow:hidden;flex:none}
-.fx-overline{font-size:.62rem;letter-spacing:.22em;font-weight:700;color:#2392b6}
-.fx-chapter h1,.fx-chapter h2,.fx-chapter h3,.fx-chapter p{margin-top:0}
-.fx-hero{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:3vw;padding:clamp(28px,5vw,80px) max(28px,calc((100% - 1240px)/2));background:linear-gradient(120deg,#fff 0%,#eef9fc 62%,#f7fcff 100%)}
-.fx-hero-copy{position:relative;z-index:3}
-.fx-hero h1{font-size:clamp(3.5rem,7.2vw,7.5rem);line-height:.84;letter-spacing:-.08em;margin:1rem 0 1.5rem;color:#14323d}
-.fx-hero h1 i,.fx-final h2 i{font-weight:300;color:#48aeca}
-.fx-hero p{max-width:570px;font-size:clamp(.95rem,1.4vw,1.15rem);line-height:1.7;color:var(--fx-muted);margin-bottom:1.5rem}
-.fx-start{display:inline-flex;align-items:center;gap:1rem;border-radius:999px;background:#143844;color:white;text-decoration:none;padding:.8rem 1.05rem;font-size:.8rem;box-shadow:0 14px 35px #153e4a1c}
-.fx-start b{font-size:1.1rem;font-weight:400}
-.fx-hero-copy>small{display:block;margin-top:1rem;color:#91a7ae;font-size:.65rem;letter-spacing:.04em}
-.fx-hero-art{height:min(72vh,680px);min-height:440px;position:relative;border-radius:40px;overflow:hidden;background:linear-gradient(#dff5fb 0%,#f8fdff 62%,#dcecef 62%,#dcecef 100%);box-shadow:inset 0 0 0 1px #fff,0 30px 80px #315e6c12}
-.fx-sun{position:absolute;width:150px;height:150px;border-radius:50%;right:16%;top:10%;background:#fff4cf;box-shadow:0 0 80px #ffe5a7}
-.fx-horizon{position:absolute;left:0;right:0;bottom:28%;height:1px;background:#9bc9d4}
-.fx-city{position:absolute;left:0;right:0;bottom:28%;height:30%;display:flex;align-items:end;justify-content:center;gap:1.5%;opacity:.8}
-.fx-city i{display:block;width:7%;background:linear-gradient(#9bc4cc,#668f9b);border-radius:5px 5px 0 0}.fx-city i:nth-child(1){height:45%}.fx-city i:nth-child(2){height:72%}.fx-city i:nth-child(3){height:58%}.fx-city i:nth-child(4){height:90%}.fx-city i:nth-child(5){height:52%}.fx-city i:nth-child(6){height:68%}.fx-city i:nth-child(7){height:40%}.fx-city i:nth-child(8){height:80%}
-.fx-person{position:absolute;left:43%;bottom:23%;width:70px;height:145px}.fx-person:before{content:"";position:absolute;width:36px;height:36px;border-radius:50%;left:17px;background:#173e4a;box-shadow:0 0 0 14px #64c6dc30}.fx-person:after{content:"";position:absolute;width:62px;height:94px;left:4px;top:40px;border-radius:38px 38px 12px 12px;background:#1d5261}.fx-person span{position:absolute;left:4px;right:4px;top:53px;height:2px;background:#6de1f0;z-index:2;box-shadow:0 0 18px #6de1f0}
-.fx-lens{position:absolute;width:190px;height:80px;border:1px solid #64b8cc88;border-radius:50%;top:43%;left:38%;transform:rotate(-16deg);box-shadow:0 0 45px #65c9dd25}.lens-b{transform:rotate(16deg);left:42%}
-.fx-float{position:absolute;padding:14px 16px;border:1px solid #fff9;border-radius:16px;background:#ffffffcc;backdrop-filter:blur(14px);box-shadow:0 18px 40px #225b6a18;display:flex;flex-direction:column;gap:3px}.fx-float small{font-size:.55rem;letter-spacing:.15em;color:#2791af}.fx-float strong{font-size:.78rem}.fx-float em{font-size:.58rem;color:#728990;font-style:normal}.fx-float-a{top:20%;left:6%}.fx-float-b{bottom:9%;right:6%}
-.fx-hero-scan{position:absolute;bottom:4%;left:7%;display:flex;gap:.6rem;align-items:center;font-size:.52rem;letter-spacing:.18em;color:#668893}.fx-hero-scan b{font-weight:400;color:#3eb0cc}
-.fx-scroll-cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:.55rem;letter-spacing:.2em;color:#7c969e;display:flex;gap:.7rem;align-items:center}.fx-scroll-cue span{font-size:1rem}
-.fx-statement{display:grid;grid-template-columns:1.15fr .85fr;align-content:center;gap:7vw;padding:8vw max(28px,calc((100% - 1120px)/2));background:#f8fcfd}
-.fx-statement-main h2{font-size:clamp(2.5rem,5.2vw,5.6rem);line-height:.94;letter-spacing:-.065em;max-width:760px;margin:1rem 0 1.5rem}.fx-statement-main p{max-width:650px;line-height:1.8;color:var(--fx-muted)}
-.fx-statement-side{display:grid;gap:1px;background:var(--fx-line);align-self:center}.fx-statement-side article{background:#fff;padding:1.2rem 1.4rem;display:grid;grid-template-columns:80px 1fr;gap:1rem;align-items:center}.fx-statement-side b{font-size:.68rem;letter-spacing:.16em;color:#2495b7}.fx-statement-side span{font-size:.85rem;color:#5c747d}.fx-big-word{position:absolute;right:-5%;bottom:-10%;font-size:18vw;font-weight:700;letter-spacing:-.1em;color:#e8f4f7;pointer-events:none}
-.fx-section-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:1.5rem}.fx-section-head h2{font-size:clamp(2rem,3.7vw,4rem);letter-spacing:-.06em;margin:.5rem 0 .3rem}.fx-section-head p{color:var(--fx-muted);font-size:.8rem;margin:0;max-width:560px}.fx-section-head.compact{align-items:center}
-.fx-year-readout{text-align:right;min-width:120px}.fx-year-readout small,.fx-year-readout span{display:block;font-size:.55rem;letter-spacing:.16em;color:#76919a}.fx-year-readout strong{display:block;font-size:3.6rem;line-height:.9;letter-spacing:-.07em;color:#1c5363}.fx-timeline{padding:clamp(30px,4vh,60px) max(28px,calc((100% - 1180px)/2));background:#fff}
-.fx-timeline-grid{display:grid;grid-template-columns:1.05fr .95fr;grid-template-rows:minmax(0,1fr);gap:2rem;min-height:0;height:50vh;max-height:430px;overflow:hidden}.fx-timeline-visual{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(#dff5fb 0%,#f9fdff 64%,#dcecef 64%);border:1px solid #e1eef1}.fx-world-sun{position:absolute;width:100px;height:100px;border-radius:50%;background:#fff0bf;right:13%;top:12%;box-shadow:0 0 60px #ffe7a2}.fx-world-city{position:absolute;bottom:36%;left:0;right:0;height:22%;background:repeating-linear-gradient(90deg,#8db1ba 0 8%,transparent 8% 12%);opacity:.65}.fx-world-person{position:absolute;bottom:17%;left:46%;width:44px;height:100px;border-radius:25px 25px 10px 10px;background:#214c58}.fx-world-person:before{content:"";position:absolute;width:27px;height:27px;border-radius:50%;top:-20px;left:9px;background:#183d48;box-shadow:0 0 0 9px #5fd0e430}.fx-world-ring{position:absolute;width:280px;height:90px;border:1px solid #48b5ce99;border-radius:50%;left:30%;top:38%;transform:rotate(-12deg);box-shadow:0 0 35px #49c5df22}.fx-timeline-visual>span:not(.fx-world-caption){position:absolute;padding:5px 8px;border-radius:8px;background:#ffffffc9;border:1px solid #d3e8ed;font-size:.5rem;letter-spacing:.14em;color:#277f97}.fx-timeline-visual>span:nth-of-type(1){left:12%;top:35%}.fx-timeline-visual>span:nth-of-type(2){right:14%;top:51%}.fx-timeline-visual>span:nth-of-type(3){left:17%;bottom:20%}.fx-world-caption{position:absolute;left:18px;bottom:16px;font-size:.65rem;color:#526f79;background:#ffffffb8;padding:7px 10px;border-radius:10px}.fx-world-year{position:absolute;right:20px;top:18px;font-size:4rem;letter-spacing:-.08em;color:#fff;text-shadow:0 2px 15px #416c7770}.fx-timeline-story{display:flex;flex-direction:column;justify-content:center;padding:1rem 0;min-height:0;overflow:hidden}.fx-timeline-story h3{font-size:clamp(1.65rem,2.7vw,2.7rem);line-height:1;letter-spacing:-.055em;margin:.55rem 0}.fx-timeline-story>p{font-size:.76rem;line-height:1.55;color:#627a83;max-width:520px;margin-bottom:.6rem}.fx-story-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--fx-line);margin-top:1rem}.fx-story-row div{background:#f8fcfd;padding:12px}.fx-story-row small{display:block;font-size:.48rem;letter-spacing:.13em;color:#2c9ab9;margin-bottom:5px}.fx-story-row b{font-size:.58rem;line-height:1.25;display:block}.fx-confidence{margin-top:1rem;display:flex;align-items:center;gap:10px;font-size:.55rem;color:#78919a;letter-spacing:.12em}.fx-confidence span{white-space:nowrap}.fx-confidence i{height:4px;flex:1;background:#e1eef1;border-radius:9px;overflow:hidden}.fx-confidence em{display:block;height:100%;background:#3db0cb;width:86%;transition:width .35s}.fx-range-wrap{margin-top:1.3rem}.fx-range-label{display:flex;justify-content:space-between;font-size:.5rem;letter-spacing:.15em;color:#8ba0a7}.fx-range-wrap input{width:100%;accent-color:#2ca2c3;margin:.15rem 0}.fx-year-labels{display:grid;grid-template-columns:repeat(11,1fr);margin-top:-4px}.fx-year-labels button{border:0;background:none;color:#8ba0a7;font-size:.55rem;padding:2px}.fx-year-labels button.active{color:#1685a6;font-weight:700}
-.fx-stack{padding:clamp(30px,5vh,60px) max(28px,calc((100% - 1180px)/2));background:#f4fafb}.fx-stack .fx-section-head>p{max-width:360px}.fx-stack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.fx-stack-card{text-align:left;border:1px solid #d9e8ec;background:#fff;border-radius:18px;padding:1rem;min-height:120px;position:relative;transition:.25s;cursor:pointer}.fx-stack-card:hover,.fx-stack-card.active{transform:translateY(-3px);border-color:#63bfd4;box-shadow:0 16px 35px #356f7c12}.fx-stack-card span{font-size:.5rem;color:#78a0aa}.fx-stack-card b{display:block;font-size:1rem;letter-spacing:.06em;margin-top:.4rem}.fx-stack-card small{display:block;color:#73909a;font-size:.55rem}.fx-stack-card em{display:none}.fx-stack-note{display:grid;grid-template-columns:50px 120px 1fr;gap:1rem;align-items:center;margin-top:12px;padding:12px 16px;border-radius:14px;background:#153b47;color:white}.fx-stack-note span{font-size:.65rem;color:#67cbe1}.fx-stack-note strong{font-size:.72rem;letter-spacing:.1em}.fx-stack-note p{margin:0;font-size:.7rem;color:#c2d9de}
-.fx-scenarios{padding:clamp(30px,5vh,60px) max(28px,calc((100% - 1180px)/2));background:#fff}.fx-scenario-layout{display:grid;grid-template-columns:.7fr 1.3fr;gap:18px;height:56vh;max-height:460px}.fx-scenario-list{display:grid;grid-template-rows:repeat(5,1fr);gap:7px}.fx-scenario-list button{text-align:left;border:1px solid #dcebee;background:#f8fcfd;border-radius:14px;padding:10px 14px;display:grid;grid-template-columns:30px 1fr;grid-template-rows:auto auto;column-gap:8px;cursor:pointer}.fx-scenario-list button span{grid-row:1/3;font-size:.5rem;color:#79a0aa}.fx-scenario-list b{font-size:.72rem}.fx-scenario-list small{font-size:.55rem;color:#7b9299}.fx-scenario-list button.active{background:#173d49;color:#fff;border-color:#173d49;box-shadow:0 15px 35px #193e491c}.fx-scenario-list button.active small,.fx-scenario-list button.active span{color:#8dd9e8}.fx-scenario-stage{position:relative;border-radius:28px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#dff8ff 0,#edf9fb 27%,#f8fcfd 58%,#dbecef 100%);border:1px solid #dcebee}.fx-stage-orbit{position:absolute;width:430px;height:180px;border:1px solid #52b9cf77;border-radius:50%;left:50%;top:40%;transform:translate(-50%,-50%) rotate(-18deg);box-shadow:0 0 80px #56c5dd22}.fx-stage-orbit:after{content:"";position:absolute;inset:35px -45px;border:1px solid #5ebfd377;border-radius:50%}.fx-stage-core{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:100px;height:100px;border-radius:50%;display:grid;place-items:center;background:#153e4a;color:#9be8f5;box-shadow:0 0 0 18px #56bddc19,0 0 70px #48bddc55}.fx-stage-core span{font-size:.65rem;letter-spacing:.15em}.fx-stage-label{position:absolute;padding:6px 9px;background:#ffffffcc;border:1px solid #d0e7ec;border-radius:9px;font-size:.48rem;letter-spacing:.13em;color:#267e94}.label-a{top:18%;left:16%}.label-b{top:27%;right:13%}.label-c{bottom:25%;left:20%}.fx-scenario-copy{position:absolute;left:10%;right:10%;bottom:10%}.fx-scenario-copy>span{font-size:.55rem;letter-spacing:.18em;color:#238ca8}.fx-scenario-copy h3{font-size:clamp(1.5rem,2.6vw,2.7rem);line-height:1;letter-spacing:-.05em;margin:.4rem 0}.fx-scenario-copy p{font-size:.68rem;line-height:1.6;color:#607b84;max-width:610px}
-.fx-day{display:grid;grid-template-columns:1.15fr .85fr;gap:4vw;align-items:center;padding:clamp(30px,5vh,60px) max(28px,calc((100% - 1180px)/2));background:#f5fafb}.fx-day-glow{position:absolute;width:280px;height:280px;right:6%;top:4%;border-radius:50%;background:#ffffff55;filter:blur(18px)}.fx-day-arc{position:absolute;width:72%;height:34%;left:14%;top:18%;border:1px solid #ffffffb8;border-bottom-color:#6bb8c755;border-radius:50%;transform:rotate(-8deg);box-shadow:0 0 40px #5bbcd522}.fx-day-signal{position:absolute;left:7%;bottom:7%;display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid #ffffffb8;border-radius:9px;background:#ffffff9e;backdrop-filter:blur(8px);font-size:.43rem;letter-spacing:.1em;color:#50737d}.fx-day-signal span{color:#2a9bb8;font-weight:700}.fx-day-signal i{width:5px;height:5px;border-radius:50%;background:#4bc0a4;box-shadow:0 0 0 4px #4bc0a422}.fx-day-orb{position:absolute;right:8%;bottom:12%;width:42px;height:42px;border:1px solid #ffffffcc;border-radius:50%;display:grid;place-items:center;background:#173e4ad9;color:#9ce9f4;box-shadow:0 0 0 8px #56bddc19,0 8px 25px #275d6830}.fx-day-orb span{font-size:.43rem;letter-spacing:.12em}.fx-day-stats{display:flex;gap:7px;margin:1rem 0 .7rem}.fx-day-stats span{min-width:72px;padding:7px 9px;border:1px solid #d8e8eb;border-radius:10px;background:#ffffff80}.fx-day-stats b{display:block;font-size:.78rem;line-height:1;color:#2495b1}.fx-day-stats small{font-size:.43rem;color:#70878f;letter-spacing:.04em}.fx-day-ui{z-index:2}.fx-day-visual{height:68vh;max-height:570px;border-radius:28px;position:relative;overflow:hidden;background:linear-gradient(#cceef7 0%,#f8fdff 57%,#c5d9de 57%);box-shadow:0 20px 60px #255b6814}.fx-window-sky{position:absolute;inset:0;background:radial-gradient(circle at 70% 20%,#fff2c6 0 7%,transparent 8%),linear-gradient(180deg,transparent,#ffffff18)}.fx-window-city{position:absolute;left:0;right:0;bottom:43%;height:18%;background:repeating-linear-gradient(90deg,#719aa4 0 6%,transparent 6% 10%);opacity:.55}.fx-window-person{position:absolute;bottom:12%;left:48%;width:70px;height:180px;border-radius:35px 35px 8px 8px;background:#173d48}.fx-window-person:before{content:"";position:absolute;width:43px;height:43px;left:13px;top:-31px;border-radius:50%;background:#163744}.fx-day-ui{position:absolute;padding:12px 14px;background:#ffffffd9;backdrop-filter:blur(10px);border:1px solid #fff;border-radius:13px;box-shadow:0 15px 35px #275d6814}.fx-day-ui small,.fx-day-ui span{display:block;font-size:.48rem;color:#64828c}.fx-day-ui b{display:block;font-size:.75rem;margin:2px 0}.ui-weather{top:9%;left:7%}.ui-work{top:31%;right:7%}.ui-translate{bottom:28%;left:7%}.ui-quiet{bottom:7%;right:7%}.fx-day-copy h2{font-size:clamp(2rem,4vw,4.1rem);line-height:.95;letter-spacing:-.065em;margin:1rem 0}.fx-day-copy>p{font-size:.75rem;line-height:1.7;color:#627a83;max-width:480px}.fx-day-rule{display:grid;grid-template-columns:55px 70px 1fr;gap:8px;padding:8px 0;border-top:1px solid #d8e8eb;font-size:.6rem}.fx-day-rule span{color:#3aa5bf}.fx-day-rule b{font-size:.62rem}.fx-day-rule i{font-style:normal;color:#748c94}
-.fx-choice{display:grid;grid-template-columns:.85fr 1.15fr;gap:5vw;align-items:center;padding:clamp(30px,5vh,60px) max(28px,calc((100% - 1100px)/2));background:#153c48;color:#fff}.fx-choice .fx-overline{color:#75d5e7}.fx-choice-copy h2{font-size:clamp(2.3rem,4.5vw,5rem);line-height:.93;letter-spacing:-.065em;margin:1rem 0}.fx-choice-copy p{color:#b9d0d6;line-height:1.75;font-size:.78rem;max-width:540px}.fx-choice-stage{max-width:560px}.fx-choice-tabs{display:flex;gap:5px;margin-bottom:8px}.fx-choice-tabs button{border:1px solid #ffffff30;background:transparent;color:#a9c4ca;border-radius:999px;padding:8px 12px;font-size:.55rem;letter-spacing:.12em;cursor:pointer}.fx-choice-tabs button.active{background:#fff;color:#173d48}.fx-choice-card{padding:2rem;border:1px solid #ffffff22;border-radius:25px;background:linear-gradient(145deg,#1b4a57,#12333d);box-shadow:0 25px 70px #071e251f}.fx-choice-card>span{font-size:.55rem;letter-spacing:.18em;color:#70d3e5}.fx-choice-card h3{font-size:clamp(1.5rem,2.5vw,2.6rem);letter-spacing:-.04em;margin:.6rem 0}.fx-choice-card p{color:#c2d6db;font-size:.72rem;line-height:1.7}.fx-guardrails{display:flex;flex-wrap:wrap;gap:6px;margin-top:1.2rem}.fx-guardrails span{font-size:.46rem;letter-spacing:.12em;padding:7px 8px;border-radius:999px;background:#ffffff10;color:#a8d5de}
-.fx-sources{display:grid;grid-template-columns:.75fr 1.25fr;gap:6vw;align-items:center;padding:clamp(30px,5vh,60px) max(28px,calc((100% - 1120px)/2));background:#f7fbfc}.fx-sources h2{font-size:clamp(2.4rem,4.5vw,4.7rem);line-height:.9;letter-spacing:-.07em;margin:1rem 0}.fx-sources>div:first-child p{font-size:.72rem;line-height:1.7;color:#687f88;max-width:430px}.fx-source-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fx-source-grid a{text-decoration:none;color:var(--fx-ink);padding:18px;border:1px solid #dcebed;border-radius:16px;background:#fff;min-height:120px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}.fx-source-grid a:hover{transform:translateY(-3px);border-color:#75c8d9}.fx-source-grid b{font-size:.5rem;color:#2d9bb8}.fx-source-grid strong{font-size:.78rem}.fx-source-grid span{font-size:.56rem;color:#708a93}
-.fx-final{display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 45%,#e2f8ff 0,#f7fcfd 35%,#f3fafb 100%);padding:30px}.fx-final h2{font-size:clamp(3rem,7vw,7.5rem);line-height:.84;letter-spacing:-.08em;margin:1rem 0}.fx-final p{max-width:650px;color:#627b84;line-height:1.7;font-size:.85rem}.fx-final>strong{font-size:.62rem;letter-spacing:.25em;color:#2695b2;margin-top:1rem}.fx-final>a{margin-top:1.2rem;color:#315e6a;font-size:.65rem;text-decoration:none;border-bottom:1px solid #a8cbd3;padding-bottom:4px}.fx-final-orbit{position:absolute;width:55vw;height:18vw;border:1px solid #58bcd080;border-radius:50%;transform:rotate(-12deg);box-shadow:0 0 80px #5ecde022}.fx-final-orbit:after{content:"";position:absolute;inset:35px -80px;border:1px solid #58bcd055;border-radius:50%}
-@media(max-width:900px){
- .fx-hero{grid-template-columns:1fr}.fx-hero-copy{align-self:end}.fx-hero-art{height:43vh;min-height:250px}.fx-statement{grid-template-columns:1fr}.fx-statement-side{max-width:600px}.fx-timeline-grid{grid-template-columns:1fr;height:53vh}.fx-timeline-visual{min-height:230px}.fx-timeline-story{padding:0}.fx-stack-grid{grid-template-columns:repeat(2,1fr)}.fx-scenario-layout{grid-template-columns:.8fr 1.2fr}.fx-day{grid-template-columns:1fr}.fx-day-visual{height:42vh;min-height:260px}.fx-day-copy{display:none}.fx-choice{grid-template-columns:1fr}.fx-sources{grid-template-columns:1fr}.fx-sources>div:first-child p{display:none}
+:root{--future-blue:#4bbbd8}
+body.future-page{background:#fff!important;color:#172c38;font-family:Poppins,system-ui,sans-serif}
+body.future-page #navbar{background:#fff!important;box-shadow:0 4px 10px rgba(15,40,55,.05)!important}
+body.future-page #navbar a,body.future-page #navbar strong,body.future-page #navbar .icon,body.future-page #navbar .hamburger{color:#333!important}
+body.future-page #navbar .hamburger span{background:#333!important}
+body.future-page .future-onepage{background:#fff;min-height:calc(100svh - 70px);overflow:hidden}
+body.future-page .professional-footer{background:#fff!important}
+.future-evolution{max-width:1440px;margin:0 auto;min-height:calc(100svh - 70px);height:calc(100svh - 70px);max-height:1000px;position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;padding:clamp(1.1rem,3vh,2.4rem) clamp(1.25rem,6vw,6rem) 1.1rem;overflow:hidden}
+.future-heading{position:relative;z-index:2}
+.future-heading>span{font-size:.62rem;letter-spacing:.24em;font-weight:700;color:#48aeca}
+.future-heading h1{font-size:clamp(2.25rem,5vw,4.7rem);letter-spacing:-.075em;line-height:.94;margin:.55rem 0 .45rem;color:#193541;font-weight:600}
+.future-heading h1 i{font-style:normal;font-weight:300;color:#53b9d2}
+.future-heading p{font-size:clamp(.8rem,1.1vw,.95rem);color:#78909b;margin:0}
+.future-stage{position:relative;min-height:300px;display:flex;align-items:center;justify-content:center;perspective:1200px;isolation:isolate}
+.future-product-wrap{position:relative;width:min(78vw,850px);z-index:3;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.future-glasses{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 20px 22px rgba(30,65,82,.12));transition:filter .5s}
+.product-reflection{height:28px;width:72%;margin:-4px auto 0;background:radial-gradient(ellipse,rgba(76,179,207,.15),transparent 70%);filter:blur(9px)}
+.future-disc{position:absolute;width:min(55vw,560px);aspect-ratio:1;border:1px solid rgba(72,174,202,.2);border-radius:50%;transform-style:preserve-3d;transform:rotateX(72deg) rotateZ(0deg);transition:transform .9s cubic-bezier(.18,.72,.2,1);z-index:1}
+.future-disc:before,.future-disc:after{content:"";position:absolute;inset:8%;border:1px solid rgba(72,174,202,.18);border-radius:50%}
+.future-disc:after{inset:22%;border-color:rgba(72,174,202,.13)}
+.disc-marker{position:absolute;left:50%;top:-19px;transform:translateX(-50%) rotateX(-72deg);display:flex;flex-direction:column;align-items:center;gap:2px;color:#8aa1ac;font-size:.55rem;letter-spacing:.15em;white-space:nowrap}
+.disc-marker b{color:#2e829c;font-size:.72rem}
+.marker-two{transform:rotate(90deg) translateX(-50%) rotateX(-72deg);transform-origin:0 50%;left:auto;right:-48px;top:50%}
+.marker-three{top:auto;bottom:-20px;transform:translateX(-50%) rotateX(-72deg)}
+.marker-four{left:-48px;top:50%;transform:rotate(-90deg) translateX(-50%) rotateX(-72deg);transform-origin:100% 50%}
+.future-orbit{position:absolute;width:min(65vw,670px);height:42%;border:1px solid rgba(77,180,207,.16);border-radius:50%;transform:rotate(-13deg);z-index:0}
+.orbit-b{width:min(72vw,760px);height:32%;transform:rotate(13deg);border-color:rgba(77,180,207,.1)}
+.feature{opacity:0;transform:scale(.8);transform-origin:center;transition:opacity .55s,transform .65s}
+.feature.is-visible{opacity:1;transform:scale(1)}
+.future-side-note{position:absolute;right:2%;bottom:12%;display:flex;flex-direction:column;gap:.35rem;max-width:210px;text-align:right;border-right:2px solid #69c9df;padding-right:1rem;z-index:4}
+.future-side-note span{font-size:.55rem;letter-spacing:.18em;color:#48aeca;font-weight:700}
+.future-side-note b{font-size:.9rem;line-height:1.3;color:#375563;font-weight:500}
+.future-controls{display:flex;align-items:center;gap:clamp(.7rem,2vw,1.5rem);max-width:850px;width:100%;margin:0 auto;padding:.8rem 0}
+.year-readout{min-width:120px;display:flex;flex-direction:column;gap:0}
+.year-readout strong{font-size:2rem;line-height:1;color:#1d3c49;letter-spacing:-.06em;font-weight:500;font-variant-numeric:tabular-nums}
+.year-readout span{font-size:.53rem;letter-spacing:.17em;color:#58a9bd;font-weight:700;white-space:nowrap}
+.future-controls input{flex:1;min-width:50px;accent-color:#45b4d0;cursor:ew-resize}
+.year-arrow{width:36px;height:36px;border-radius:50%;border:1px solid #d4e7ec;background:#fff;color:#347f94;font-size:1.5rem;line-height:1;display:grid;place-items:center;cursor:pointer;transition:.2s}
+.year-arrow:hover{background:#eaf8fb;border-color:#72c9dc}
+.future-bottom{display:flex;justify-content:space-between;color:#9aadb5;font-size:.55rem;letter-spacing:.18em;border-top:1px solid #edf2f4;padding-top:.8rem}
+@media(max-width:700px){
+ .future-evolution{height:auto;min-height:calc(100svh - 64px);max-height:none;padding:1.25rem 1rem .8rem;grid-template-rows:auto minmax(300px,1fr) auto auto}
+ .future-heading h1{font-size:clamp(2.4rem,11vw,3.5rem)}
+ .future-stage{min-height:320px}
+ .future-product-wrap{width:112vw;max-width:760px;transform:translateX(-1%)}
+ .future-disc{width:78vw}
+ .future-orbit{width:92vw;height:34%}
+ .orbit-b{width:100vw}
+ .future-side-note{right:0;bottom:3%;max-width:150px}
+ .future-side-note b{font-size:.75rem}
+ .year-readout{min-width:85px}
+ .year-readout strong{font-size:1.65rem}
+ .year-readout span{font-size:.46rem}
+ .future-controls{gap:.55rem}
+ .year-arrow{width:32px;height:32px;flex:0 0 32px}
+ .future-bottom{font-size:.48rem}
 }
-@media(max-width:650px){
- .future-experience{scroll-snap-type:none}.fx-chapter{height:auto;min-height:100svh}.fx-hero{min-height:calc(100svh - 64px);padding:30px 20px}.fx-hero h1{font-size:3.5rem}.fx-hero-art{height:38vh}.fx-float{transform:scale(.82);transform-origin:top left}.fx-float-b{transform-origin:bottom right}.fx-statement{padding:50px 22px}.fx-statement h2{font-size:2.8rem}.fx-big-word{font-size:25vw}.fx-timeline,.fx-stack,.fx-scenarios,.fx-day,.fx-choice,.fx-sources{height:auto;min-height:100svh;padding:42px 18px}.fx-section-head{align-items:start}.fx-section-head p{display:none}.fx-year-readout{min-width:80px}.fx-year-readout strong{font-size:2.5rem}.fx-timeline-grid{height:auto;max-height:none;grid-template-rows:240px auto}.fx-timeline-story h3{font-size:1.8rem}.fx-story-row{grid-template-columns:1fr}.fx-confidence{display:none}.fx-range-wrap{margin-top:1rem}.fx-year-labels button{font-size:.45rem}.fx-stack-grid{grid-template-columns:1fr 1fr}.fx-stack-card{min-height:105px;padding:11px}.fx-stack-card small{font-size:.5rem}.fx-stack-note{grid-template-columns:35px 80px 1fr}.fx-stack-note p{font-size:.58rem}.fx-scenario-layout{grid-template-columns:1fr;height:auto;max-height:none}.fx-scenario-list{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto)}.fx-scenario-list button{min-height:68px}.fx-scenario-stage{height:340px}.fx-day-visual{height:58vh}.fx-choice-card{padding:1.2rem}.fx-source-grid{grid-template-columns:1fr}.fx-final h2{font-size:3.7rem}.fx-final-orbit{width:100vw;height:35vw}
-}
-<style>
-</style>
-</style>
-
-<style>
-/* Shared 1160px content grid and non-overlapping timeline header. */
-.future-page .fx-chapter{padding-left:max(1.25rem,calc((100% - 1160px)/2));padding-right:max(1.25rem,calc((100% - 1160px)/2))}
-.future-page .fx-timeline-head{display:grid;grid-template-columns:minmax(0,1fr) 350px;align-items:center;column-gap:2rem;row-gap:1rem;margin-bottom:1rem;width:100%}
-.future-page .fx-timeline-heading{min-width:0;width:100%;max-width:none}
-.future-page .fx-timeline-heading .fx-overline{color:#0071b9;letter-spacing:.14em;font-size:.72rem}
-.future-page .fx-timeline-heading h2{font-size:clamp(2.2rem,4vw,3.5rem);line-height:1.08;letter-spacing:-.03em;color:#004f88;margin:0 0 .75rem;max-width:100%;overflow-wrap:break-word}
-.future-page .fx-timeline-heading h2 i{font-style:normal;font-weight:600;color:inherit}
-.future-page .fx-timeline-heading p{font-size:1.05rem;line-height:1.75;color:#56656e;width:100%;max-width:560px;margin:0;overflow-wrap:break-word}
-.future-page .fx-timeline-controls{display:block;width:max-content;min-width:0;max-width:100%;justify-self:end;margin:0}
-.future-page .fx-year-control{display:flex;align-items:center;gap:6px;width:max-content;max-width:100%;margin:0;padding:.48rem .65rem;border:1px solid #bdd2d8;border-radius:10px;background:#fff;box-shadow:0 2px 7px rgba(18,54,64,.05);white-space:nowrap}
-.future-page .fx-year-control span{font-size:.5rem;letter-spacing:.12em;color:#80949a}
-.future-page .fx-year-control b{font-size:1rem;color:#004f88;line-height:normal}
-.future-page .fx-year-control input{width:220px;min-width:0;max-width:100%;margin:0;accent-color:#004f88}
-@media(max-width:900px){
- .future-page .fx-timeline-head{grid-template-columns:minmax(0,1fr);gap:1rem}
- .future-page .fx-timeline-heading{width:100%;max-width:100%}
- .future-page .fx-timeline-heading h2{font-size:clamp(2.2rem,5vw,3.2rem)}
- .future-page .fx-timeline-controls{justify-self:start;width:max-content;max-width:100%}
- .future-page .fx-chapter{padding-left:1.25rem;padding-right:1.25rem}
-}
-@media(max-width:650px){
- .future-page .fx-timeline-head{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
- .future-page .fx-timeline-heading h2{font-size:clamp(2rem,8vw,2.7rem);line-height:1.08}
- .future-page .fx-timeline-heading p{display:block;font-size:.95rem;margin-bottom:0}
- .future-page .fx-timeline-controls{width:100%;max-width:100%;justify-self:start}
- .future-page .fx-year-control{width:100%;max-width:100%;padding:.45rem .65rem}
- .future-page .fx-year-control input{box-sizing:border-box;width: min(220px, 40vw);flex:1}
- .future-page .fx-chapter{padding-left:1rem;padding-right:1rem}
-}
-</style>
-
-
-<style>
-/* Galaxy Z Fold inner display: let Future-page diagrams and copy flow without clipping.
-   Standard mobile and desktop retain their existing layouts. */
-@media screen and (min-width: 701px) and (max-width: 900px) {
-  html body.future-page main.future-experience {
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    overflow-x: clip !important;
-    overflow-y: visible !important;
-    scroll-snap-type: none !important;
-  }
-  html body.future-page main.future-experience > section.fx-chapter {
-    display: block;
-    box-sizing: border-box !important;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    overflow: visible !important;
-    scroll-snap-align: none !important;
-    padding-top: 2.25rem !important;
-    padding-bottom: 2.25rem !important;
-  }
-
-  /* Timeline: diagram first, then the complete story and its three detail cells. */
-  html body.future-page .fx-timeline-grid {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    grid-template-rows: minmax(260px, 34vh) auto !important;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    overflow: visible !important;
-  }
-  html body.future-page .fx-timeline-visual {
-    width: 100% !important;
-    min-height: 260px !important;
-    height: 34vh !important;
-    max-height: 340px !important;
-  }
-  html body.future-page .fx-timeline-story {
-    min-height: 0 !important;
-    height: auto !important;
-    max-height: none !important;
-    overflow: visible !important;
-    padding: 1.25rem 0 0 !important;
-  }
-  html body.future-page .fx-story-row {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  }
-
-  /* Stack and scenarios: all cards and explanatory text remain in normal flow. */
-  html body.future-page .fx-stack-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    height: auto !important;
-  }
-  html body.future-page .fx-stack-card {
-    height: auto !important;
-    min-height: 120px !important;
-    max-height: none !important;
-    overflow: visible !important;
-  }
-  html body.future-page .fx-scenario-layout {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    overflow: visible !important;
-  }
-  html body.future-page .fx-scenario-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    grid-template-rows: auto !important;
-    height: auto !important;
-  }
-  html body.future-page .fx-scenario-list button {
-    min-height: 76px !important;
-    height: auto !important;
-  }
-  html body.future-page .fx-scenario-stage {
-    position: relative !important;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 420px !important;
-    max-height: none !important;
-    overflow: hidden !important;
-  }
-  html body.future-page .fx-scenario-copy {
-    bottom: 8% !important;
-  }
-
-  /* Day section: restore the copy that was hidden at the tablet breakpoint. */
-  html body.future-page .fx-day {
-    grid-template-columns: minmax(0, 1fr) !important;
-    height: auto !important;
-  }
-  html body.future-page .fx-day-visual {
-    width: 100% !important;
-    height: 42vh !important;
-    min-height: 300px !important;
-    max-height: 420px !important;
-  }
-  html body.future-page .fx-day-copy {
-    display: block !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    height: auto !important;
-    overflow: visible !important;
-    padding-top: 1.5rem !important;
-  }
-  html body.future-page .fx-day-rule {
-    grid-template-columns: 55px 78px minmax(0, 1fr) !important;
-  }
-
-  /* Choice and research sections: keep all supporting copy visible. */
-  html body.future-page .fx-choice,
-  html body.future-page .fx-sources {
-    grid-template-columns: minmax(0, 1fr) !important;
-    height: auto !important;
-  }
-  html body.future-page .fx-choice-stage,
-  html body.future-page .fx-choice-card,
-  html body.future-page .fx-source-grid,
-  html body.future-page .fx-sources > div:first-child {
-    width: 100% !important;
-    max-width: none !important;
-    min-width: 0 !important;
-  }
-  html body.future-page .fx-sources > div:first-child p {
-    display: block !important;
-  }
-  html body.future-page .fx-source-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-
-  html body.future-page .fx-final {
-    min-height: 420px !important;
-  }
-}
-</style>
-
-<script src="header.js" defer></script>
-<script>
-window.addEventListener("DOMContentLoaded",function(){
- const mount=document.getElementById("site-header");
- fetch("./header.html?v=9").then(r=>r.text()).then(html=>{
-   mount.innerHTML=html;
-   const futureMenu=mount.querySelector('a[href="future.html"]');
-   const futureList=futureMenu&&futureMenu.closest(".dropdown")&&futureMenu.closest(".dropdown").querySelector(".dropdown-menu");
-   if(futureList){
-     futureList.innerHTML=[
-       ["future.html#top","The future of AR"],
-       ["future.html#timeline","10-year evolution · 2026–2036"],
-       ["future.html#tech","The magic stack"],
-       ["future.html#scenarios","What becomes possible"],
-       ["future.html#life","A day in 2034"],
-       ["future.html#risks","The choice · risks & guardrails"],
-       ["future.html#sources","Research basis"]
-     ].map(([href,label])=>"<li><a href=\""+href+"\">"+label+"</a></li>").join("");
-   }
-   if(typeof window.__initHeader==="function"){try{window.__initHeader()}catch(e){}}
-   window.dispatchEvent(new Event("header:ready"));
- });
-
- const years={
- 2026:["CURRENT DIRECTION","AI features become part of everyday eyewear.","Audio, cameras and AI assistants are converging in products already on the market. Phones and cloud services still handle many connected features.","Hands-free assistance","Repeated screen checks","Battery life + privacy","Current direction","ASSISTANT ERA","Your glasses become an AI companion.","ASK","LOOK","LISTEN"],
- 2027:["EARLY ADOPTION","Contextual assistance becomes more useful.","If software, permissions and reliability improve, glasses could surface selected reminders or personal context when requested. Consistent usefulness will matter more than novelty.","Timely reminders","Searching across apps","Comfort + reliable assistance","Near-term possibility","CONTEXT ERA","A glance can replace a small task.","REMEMBER","RECALL","NOTICE"],
- 2028:["GLANCEABLE","Your phone stays in your pocket for more everyday tasks.","Navigation prompts, translations and short messages could appear at a glance on display-equipped glasses. Phones will still matter for setup, connectivity and tasks that need a larger screen.","Information at a glance","Frequent screen checks","Display quality + battery + social comfort","Near-term possibility","GLANCEABLE ERA","Your attention becomes the interface.","GUIDE","TRANSLATE","NAVIGATE"],
- 2029:["EVERYDAY UTILITY","Smart glasses find clearer everyday roles.","If comfort, reliability and privacy improve, translation, navigation, capture and hands-free communication could become familiar uses. Adoption will vary by person and setting.","More natural interactions","Unnecessary screen checks","Social acceptance + privacy","Plausible development","NORMALITY ERA","The technology becomes more familiar.","TALK","SHARE","UNDERSTAND"],
- 2030:["ASSISTIVE AGENTS","AI assistants take on more defined tasks.","With explicit permissions, assistants could prepare bookings, summaries and comparisons. Actions with financial, personal or safety consequences should remain subject to clear confirmation.","Help with routine tasks","Switching between services","Permissions + reliable execution","Plausible development","AGENT ERA","You give the computer intentions, not just questions.","PLAN","DO","CONFIRM"],
- 2031:["SPATIAL CONTEXT","Digital information gains more spatial context.","As tracking and mapping improve, selected instructions or annotations could stay aligned with objects and places. Accuracy, lighting and supported environments will limit where this works well.","Context-aware guidance","Searching for instructions","Tracking + mapping reliability","Exploratory","SPATIAL ERA","The world gains a digital layer where useful.","POINT","ANCHOR","FOLLOW"],
- 2032:["CONTEXT-AWARE","Computing becomes more context-aware.","Multimodal systems could combine visual, audio and situational cues to offer help without a separate screen. Making this dependable without excessive sensing or interruptions will be difficult.","More contextual assistance","Switching between interfaces","Privacy + on-device processing","Exploratory","AMBIENT ERA","The computer fades into the background.","SEE","HEAR","KNOW"],
- 2033:["SPATIAL COLLABORATION","Remote collaboration becomes more spatial.","Some systems could let remote collaborators place annotations in a shared view or guide a task from another location. Latency, bandwidth, equipment and app compatibility will shape the experience.","Remote guidance","Travel for routine collaboration","Latency + interoperability","Exploratory","PRESENCE ERA","A video call could become a shared workspace.","JOIN","POINT","COLLABORATE"],
- 2034:["PERSONAL CONTEXT","Personal context becomes more useful — and more sensitive.","With clear consent and user-controlled retention, systems might retrieve selected notes, names or decisions. Reliable recall, bystander privacy and effective deletion controls remain hard problems.","Useful recall","Reconstructing selected details","Privacy + memory controls","Highly speculative","MEMORY ERA","Personal history could become searchable—with safeguards.","RECALL","CONNECT","FORGET"],
- 2035:["CONNECTED SERVICES","Services coordinate across apps.","If standards and permissions improve, assistants could coordinate travel, communication and work across services. Fragmented platforms, incompatible systems and vendor lock-in could slow progress.","Fewer manual hand-offs","Managing disconnected services","Interoperability + user control","Highly speculative","ORCHESTRATED ERA","You tell the system what matters; it coordinates the details.","INTEND","COORDINATE","ACT"],
- 2036:["THE QUIET COMPUTER","Computing becomes less visible, not absent.","In one optimistic scenario, glasses become one interface among several: useful when invited and easy to pause. Comfort, cost, accessibility, trust and battery life will shape how widely they are adopted.","More capability with less friction","Unnecessary context switching","Trust + energy + accessibility","Highly speculative","QUIET ERA","The best computer may be the one you barely notice.","ANTICIPATE","CONNECT","ACT"],
- };
- const $=id=>document.getElementById(id),range=$("fxRange");
- function updateYear(){
-   const d=years[+range.value];
-   $("fxYear").textContent=range.value;$("fxSceneYear").textContent=range.value;$("fxEra").textContent=d[8];
-   $("fxKicker").textContent=d[0];$("fxTitle").textContent=d[1];$("fxText").textContent=d[2];
-   $("fxGain").textContent=d[3];$("fxLoss").textContent=d[4];$("fxHard").textContent=d[5];
-   $("fxConfidence").textContent=d[6];const outlookWidths={"Current direction":"92%","Near-term possibility":"78%","Plausible development":"62%","Exploratory":"44%","Highly speculative":"26%"};$("fxConfidenceBar").style.width=outlookWidths[d[6]]||"44%";
-   $("fxCaption").textContent=d[9];$("fxTag1").textContent=d[10];$("fxTag2").textContent=d[11];$("fxTag3").textContent=d[12];
-   document.querySelectorAll(".fx-year-labels button").forEach(b=>b.classList.toggle("active",+b.dataset.year===+range.value));
-   const p=(+range.value-2026)/10;
-   document.querySelector(".fx-world-ring").style.transform="rotate("+(-12+p*28)+"deg)";
- }
- range.addEventListener("input",updateYear);document.querySelectorAll(".fx-year-labels button").forEach(b=>b.addEventListener("click",()=>{range.value=b.dataset.year;updateYear()}));updateYear();
- document.querySelectorAll(".fx-evolution-card").forEach(b=>b.addEventListener("click",()=>{
-   range.value=b.dataset.jumpYear;updateYear();
-   document.getElementById("timeline").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
- }));
-
- const stacks={
- optics:["01","OPTICS","The display must become bright, wide, light and natural enough that you stop thinking about the display."],
- ai:["02","AI","The system needs to understand images, speech, spatial context and intent — quickly enough to help without interrupting."],
- power:["03","POWER","All-day wear needs progress in batteries, chips, displays and thermal design, not one miracle component."],
- spatial:["04","SPATIAL","Persistent maps and reliable localisation turn the physical world from background into an interface."],
- agents:["05","AGENTS","The leap beyond answers is action. Agents can handle bounded tasks, but permissions and human approval matter."],
- trust:["06","TRUST","Privacy indicators, local inference, user-owned memory and a real off switch may determine adoption as much as hardware."]
- };
- document.querySelectorAll(".fx-stack-card").forEach(b=>b.addEventListener("click",()=>{
-   document.querySelectorAll(".fx-stack-card").forEach(x=>x.classList.remove("active"));b.classList.add("active");
-   const d=stacks[b.dataset.stack];$("fxStackNumber").textContent=d[0];$("fxStackTitle").textContent=d[1];$("fxStackText").textContent=d[2];
- }));
-
- const scenarios={
- language:["LANGUAGE","A conversation without the language barrier.","Look at a person speaking another language and hear or see a translation that preserves timing and eye contact. The goal is not perfect translation — it is less social friction.","01","TRANSLATE","LISTEN","TALK"],
- expertise:["EXPERTISE","An expert can meet you at the machine.","A technician sees a problem and receives verified guidance. A remote specialist can point at the same component and leave instructions anchored to the physical site.","02","GUIDE","POINT","FIX"],
- learning:["LEARNING","The world itself becomes the classroom.","History can become spatial. Biology can become visible. A language can be learned while walking through a city.","03","DISCOVER","SEE","LEARN"],
- memory:["MEMORY","Your past becomes useful — if you own it.","With explicit consent and strong local processing, the glasses could help retrieve names, places, decisions and the thread of a conversation.","04","RECALL","CONNECT","FORGET"],
- presence:["PRESENCE","Distance becomes a place, not a rectangle.","Remote collaborators can share spatial annotations, point at the same object and leave work around a real location.","05","JOIN","POINT","SHARE"]
- };
- document.querySelectorAll(".fx-scenario-list button").forEach(b=>b.addEventListener("click",()=>{
-   document.querySelectorAll(".fx-scenario-list button").forEach(x=>x.classList.remove("active"));b.classList.add("active");
-   const d=scenarios[b.dataset.scenario];$("fxScenarioKicker").textContent=d[0];$("fxScenarioTitle").textContent=d[1];$("fxScenarioText").textContent=d[2];$("fxScenarioIcon").textContent=d[3];$("fxScenarioTagA").textContent=d[4];$("fxScenarioTagB").textContent=d[5];$("fxScenarioTagC").textContent=d[6];
- }));
-
- const choice={
- human:["THE GOOD VERSION","Technology quietly amplifies agency.","It helps when invited, stays out of the way when not, and makes people more capable without making them more dependent.",["LOCAL BY DEFAULT","VISIBLE RECORDING","USER-OWNED MEMORY","EASY OFF SWITCH"]],
- attention:["THE WARNING","The same intelligence can become an attention trap.","Constant prompts, opaque data collection and systems optimised for engagement could turn a helpful layer into another machine competing for your attention.",["CLEAR DATA USE","NO DARK PATTERNS","USER CONTROL","HUMAN OVERRIDE"]]
- };
- document.querySelectorAll(".fx-choice-tabs button").forEach(b=>b.addEventListener("click",()=>{
-   document.querySelectorAll(".fx-choice-tabs button").forEach(x=>x.classList.remove("active"));b.classList.add("active");
-   const d=choice[b.dataset.choice];$("fxChoiceLabel").textContent=d[0];$("fxChoiceTitle").textContent=d[1];$("fxChoiceText").textContent=d[2];
-   document.querySelector(".fx-guardrails").innerHTML=d[3].map(x=>"<span>"+x+"</span>").join("");
- }));
-});
-</script>
-<style>
-.fx-hover-tip{position:fixed;z-index:10000;max-width:320px;padding:11px 14px;border-radius:12px;background:#173e4a;color:#fff;box-shadow:0 12px 35px rgba(20,55,65,.25);font:500 12px/1.5 Poppins,system-ui,sans-serif;pointer-events:none;opacity:0;transform:translateY(5px);transition:opacity .15s,transform .15s}
-.fx-hover-tip.show{opacity:1;transform:translateY(0)}
-.fx-hover-tip strong{display:block;margin-bottom:3px;color:#8fe5f4;font-size:9px;letter-spacing:.14em}
-[title]{cursor:help}
+@media(prefers-reduced-motion:reduce){.future-disc,.future-product-wrap,.feature,.future-glasses{transition:none!important}}
 </style>
 <script>
 document.addEventListener("DOMContentLoaded",function(){
- const tip=document.createElement("div");
- tip.className="fx-hover-tip";
- document.body.appendChild(tip);
- let active=null;
- document.querySelectorAll("[title]").forEach(el=>{
-   const message=el.getAttribute("title");
-   if(!message)return;
-   el.dataset.hoverInfo=message;
-   el.removeAttribute("title");
-   el.addEventListener("mouseenter",function(){
-     active=el;
-     tip.innerHTML="<strong>MORE CONTEXT</strong>"+message;
-     tip.classList.add("show");
-     place();
-   });
-   el.addEventListener("mouseleave",function(){tip.classList.remove("show");active=null});
-   el.addEventListener("focus",function(){
-     active=el;
-     tip.innerHTML="<strong>MORE CONTEXT</strong>"+message;
-     tip.classList.add("show");
-     place();
-   });
-   el.addEventListener("blur",function(){tip.classList.remove("show");active=null});
- });
- function place(){
-   if(!active)return;
-   const r=active.getBoundingClientRect(),w=Math.min(320,innerWidth-24);
-   let x=r.left,y=r.bottom+10;
-   if(x+w>innerWidth-12)x=innerWidth-w-12;
-   if(x<12)x=12;
-   if(y+tip.offsetHeight>innerHeight-12)y=r.top-tip.offsetHeight-10;
-   if(y<12)y=12;
-   tip.style.width=w+"px";
-   tip.style.left=x+"px";
-   tip.style.top=y+"px";
+ const range=document.getElementById("futureRange"),year=document.getElementById("futureYear"),subtitle=document.getElementById("futureSubtitle"),phase=document.getElementById("futurePhase"),feature=document.getElementById("futureFeature"),disc=document.getElementById("futureDisc"),progress=document.getElementById("futureProgress"),stage=document.getElementById("futureStage");
+ const featureGroups={camera:document.querySelector(".feature-camera"),display:document.querySelector(".feature-display"),sensors:document.querySelector(".feature-sensors"),spatial:document.querySelector(".feature-spatial"),ai:document.querySelector(".feature-ai"),light:document.querySelector(".feature-light")};
+ const stages=[
+ ["THE COMPANION","AI enters everyday eyewear","A familiar frame gains a camera, microphones and an always-ready assistant."],
+ ["MORE AWARE","The frame starts to understand context","Smarter sensing and better on-device processing make assistance more personal."],
+ ["GLANCEABLE","Information appears when needed","A discreet display adds short answers, prompts and navigation."],
+ ["THE INTERFACE","The display becomes part of the design","Optics become slimmer and more integrated into the everyday frame."],
+ ["PERSONAL SPATIAL","The world becomes the canvas","Early spatial awareness begins to anchor information to places and objects."],
+ ["SPATIAL","Digital layers find their place","Improved mapping and sensors make spatial experiences more stable."],
+ ["CONTEXTUAL","The glasses anticipate useful moments","AI, sensors and displays work together with more restraint."],
+ ["CONNECTED","The frame becomes a shared interface","Remote guidance and connected spatial experiences become more natural."],
+ ["ADAPTIVE","The glasses adapt to the wearer","More capable optics and personalised assistance work quietly together."],
+ ["AMBIENT","Technology recedes","The frame becomes lighter as more capability moves into efficient components."],
+ ["THE QUIET COMPUTER","The interface almost disappears","A mature vision: useful when invited, invisible when not."]
+ ];
+ function render(){
+  const y=Number(range.value),i=y-2026,d=stages[i];
+  year.textContent=y;subtitle.textContent=d[0];phase.textContent=d[0];feature.textContent=d[1];progress.textContent=String(i+1).padStart(2,"0")+" — 11";
+  const show={camera:y>=2026,ai:y>=2027,display:y>=2028,sensors:y>=2029,spatial:y>=2031,light:y>=2034};
+  Object.keys(show).forEach(k=>featureGroups[k].classList.toggle("is-visible",show[k]));
+  disc.style.transform="rotateX(72deg) rotateZ("+(-i*32.73)+"deg)";
+  const product=document.querySelector(".future-product-wrap");
+  product.style.transform="rotateY("+(Math.sin(i/10*Math.PI)*5)+"deg) translateY("+(Math.sin(i/10*Math.PI*2)*5)+"px)";
+  document.getElementById("futureGlasses").style.filter="drop-shadow(0 20px 22px rgba(30,65,82,"+(.10+i*.008)+"))";
+  stage.setAttribute("aria-label",y+": "+d[0]+". "+d[2]);
  }
- addEventListener("resize",place);
- addEventListener("scroll",place,{passive:true});
+ function setYear(v){range.value=Math.max(2026,Math.min(2036,Number(v)));render()}
+ range.addEventListener("input",render);
+ document.getElementById("yearBack").addEventListener("click",()=>setYear(Number(range.value)-1));
+ document.getElementById("yearForward").addEventListener("click",()=>setYear(Number(range.value)+1));
+ let wheelLock=false;
+ stage.addEventListener("wheel",e=>{
+  if(Math.abs(e.deltaY)<8||wheelLock)return;
+  e.preventDefault();setYear(Number(range.value)+(e.deltaY>0?1:-1));wheelLock=true;setTimeout(()=>wheelLock=false,180);
+ },{passive:false});
+ let startX=0;
+ stage.addEventListener("touchstart",e=>{startX=e.touches[0].clientX},{passive:true});
+ stage.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45)setYear(Number(range.value)+(dx<0?1:-1))},{passive:true});
+ render();
 });
 </script>
 <script src="cookie-consent.js" defer></script>
-
-<style>
-/* FUTURE PAGE CINEMATIC REDESIGN — scoped to this page */
-body.future-page {
-  --fx-ink:#edf8ff; --fx-muted:#9ab0c2; --fx-blue:#6be7ff; --fx-line:rgba(127,207,239,.2); --fx-bg:#050a14;
-  background:#050a14 !important; color:#edf8ff;
-}
-body.future-page .professional-footer {background:#050a14!important;color:#a8bac8;border-top:1px solid rgba(112,205,244,.16)}
-body.future-page .professional-footer a,body.future-page .professional-footer .logo a {color:#d9f4ff!important}
-body.future-page main.future-experience {overflow:visible;overflow-x:clip;scroll-snap-type:none;background:#050a14}
-body.future-page .fx-chapter {height:auto!important;min-height:0!important;overflow:visible!important;scroll-snap-align:none;padding:clamp(4rem,8vw,8rem) max(1.25rem,calc((100% - 1240px)/2));border-top:1px solid rgba(116,204,240,.12);background:linear-gradient(180deg,#07101d 0%,#050a14 100%)}
-body.future-page .fx-chapter h2,body.future-page .fx-chapter h3 {color:#f1f8ff}
-body.future-page .fx-overline {color:#66dff6;letter-spacing:.24em}
-body.future-page .fx-chapter p {color:#a7bacb}
-body.future-page .fx-cinematic-intro {
-  min-height:min(850px,calc(100svh - 64px));height:auto;position:relative;isolation:isolate;display:flex;align-items:center;overflow:hidden;
-  padding:clamp(5rem,9vw,9rem) max(1.5rem,calc((100% - 1240px)/2));background:#030712;
-}
-body.future-page .fx-intro-image {position:absolute;inset:0;z-index:-2;background-image:url('images/arglasses-reflection.webp');background-size:cover;background-position:center 48%;transform:scale(1.035);filter:saturate(.8) contrast(1.08)}
-body.future-page .fx-intro-shade {position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(2,7,17,.96) 0%,rgba(2,7,17,.78) 36%,rgba(2,7,17,.14) 75%,rgba(2,7,17,.28) 100%),linear-gradient(0deg,#050a14 0%,transparent 34%,rgba(2,7,17,.2) 100%)}
-body.future-page .fx-intro-copy {max-width:720px;position:relative;z-index:2;padding:3rem 0}
-body.future-page .fx-intro-copy h2 {font-size:clamp(4rem,10vw,9.5rem);line-height:.82;letter-spacing:-.09em;margin:1.4rem 0 1.7rem;color:#f5fbff}
-body.future-page .fx-intro-copy h2 i {font-style:normal;font-weight:300;color:#74e8ff;text-shadow:0 0 35px rgba(61,205,255,.32)}
-body.future-page .fx-intro-copy p {max-width:490px;font-size:clamp(1rem,1.6vw,1.25rem);line-height:1.75;color:#c0d0df;margin-bottom:2rem}
-body.future-page .fx-intro-cta {display:inline-flex;align-items:center;gap:2.5rem;padding:.95rem 1.25rem;border:1px solid rgba(118,225,255,.6);border-radius:3px;color:#eafaff;text-decoration:none;font-size:.7rem;font-weight:700;letter-spacing:.16em;background:rgba(13,39,59,.48);backdrop-filter:blur(12px);transition:.25s}
-body.future-page .fx-intro-cta:hover {background:#7aeaff;color:#04101b;box-shadow:0 0 35px rgba(89,220,255,.3)}
-body.future-page .fx-intro-cta span {font-size:1.2rem}
-body.future-page .fx-intro-index {position:absolute;right:max(1.5rem,calc((100% - 1240px)/2));top:12%;display:flex;flex-direction:column;gap:.5rem;align-items:flex-end;color:#9bb8ca;font-size:.58rem;letter-spacing:.18em}
-body.future-page .fx-intro-index b {font-size:1rem;color:#e8f8ff;letter-spacing:.1em}
-body.future-page .fx-intro-index i {width:1px;height:58px;background:linear-gradient(#69e5ff,transparent);margin:.4rem 0}
-body.future-page .fx-intro-scroll {position:absolute;bottom:2rem;left:max(1.5rem,calc((100% - 1240px)/2));font-size:.58rem;letter-spacing:.2em;color:#9bb8ca;display:flex;gap:1rem;align-items:center}
-body.future-page .fx-intro-scroll span {color:#70e5ff;font-size:1rem}
-body.future-page .fx-evolution-strip {display:grid;grid-template-columns:1.15fr repeat(4,minmax(0,1fr));gap:1px;padding:0 max(1.25rem,calc((100% - 1240px)/2));background:#142337;border-top:1px solid rgba(112,215,255,.2);border-bottom:1px solid rgba(112,215,255,.2)}
-body.future-page .fx-evolution-heading,body.future-page .fx-evolution-card {min-width:0;background:#081321;padding:1.4rem 1.15rem}
-body.future-page .fx-evolution-heading {display:flex;flex-direction:column;justify-content:center}
-body.future-page .fx-evolution-heading p {font-size:clamp(1.3rem,2vw,2rem);line-height:1.05;letter-spacing:-.06em;font-weight:700;color:#f1f8ff;margin:.8rem 0 0}
-body.future-page .fx-evolution-heading p i {font-style:normal;color:#65dff7}
-body.future-page .fx-evolution-card {border:0;text-align:left;color:#eaf7ff;cursor:pointer;transition:background .25s,transform .25s;position:relative}
-body.future-page .fx-evolution-card:hover,body.future-page .fx-evolution-card:focus-visible {background:#10283c;outline:1px solid #5de1ff;outline-offset:-1px}
-body.future-page .fx-evolution-card>span {font-size:.58rem;letter-spacing:.15em;color:#69dff7}
-body.future-page .fx-evolution-card strong,body.future-page .fx-evolution-card small {display:block}
-body.future-page .fx-evolution-card strong {font-size:.67rem;letter-spacing:.12em;margin:.45rem 0;color:#f2faff}
-body.future-page .fx-evolution-card small {font-size:.65rem;line-height:1.45;color:#8da7b9}
-body.future-page .fx-specimen {height:82px;display:flex;align-items:center;justify-content:center;position:relative;filter:drop-shadow(0 0 12px rgba(67,211,255,.22))}
-body.future-page .fx-specimen i {display:block;width:39px;height:29px;border:2px solid #b5edff;background:linear-gradient(145deg,rgba(86,221,255,.22),rgba(22,58,86,.08));position:relative}
-body.future-page .fx-specimen i:first-child {border-radius:12px 12px 15px 15px;transform:skewY(2deg)}
-body.future-page .fx-specimen i:nth-child(2) {border-radius:12px 12px 15px 15px;transform:skewY(-2deg)}
-body.future-page .fx-specimen b {position:absolute;width:15px;height:2px;background:#b5edff;top:39px;left:calc(50% - 7px);box-shadow:0 0 9px #60dfff}
-body.future-page .specimen-2029 i {width:43px;height:27px;border-radius:5px 5px 11px 11px;border-color:#8ceaff}
-body.future-page .specimen-2029 i:after {content:"";position:absolute;inset:4px;border-top:1px solid rgba(127,234,255,.7)}
-body.future-page .specimen-2032 i {width:44px;height:32px;border-radius:48% 48% 42% 42%;border-width:1px;background:linear-gradient(135deg,rgba(99,226,255,.35),rgba(11,33,55,.1))}
-body.future-page .specimen-2036 i {width:49px;height:26px;border:1px solid #b6f8ff;border-radius:5px 18px 18px 5px;background:linear-gradient(90deg,rgba(101,230,255,.32),rgba(12,30,50,.1))}
-body.future-page .fx-timeline {background:radial-gradient(ellipse at 12% 20%,rgba(22,103,148,.17),transparent 38%),#050a14}
-body.future-page .fx-section-head h2 {color:#f2faff}
-body.future-page .fx-timeline-grid {gap:clamp(1.5rem,4vw,4rem)}
-body.future-page .fx-timeline-visual {border:1px solid rgba(109,218,255,.3);box-shadow:0 22px 70px rgba(0,0,0,.4),inset 0 0 80px rgba(36,159,205,.12);background-color:#071526}
-body.future-page .fx-timeline-story {background:linear-gradient(145deg,rgba(15,34,53,.9),rgba(5,13,25,.96));border:1px solid rgba(115,210,244,.18);padding:clamp(1.5rem,3vw,2.5rem);border-radius:4px}
-body.future-page .fx-story-row>div {background:rgba(97,185,220,.07);border:1px solid rgba(111,209,241,.13);padding:.8rem}
-body.future-page .fx-story-row small,body.future-page .fx-confidence span {color:#7fdff5}
-body.future-page .fx-story-row b {color:#e7f7ff}
-body.future-page .fx-year-control {background:#0b1a2a;border:1px solid rgba(108,213,249,.25);color:#eaf8ff}
-body.future-page .fx-year-control input {accent-color:#6be7ff}
-body.future-page .fx-stack-card,body.future-page .fx-scenario-list button {background:#0a1726!important;border:1px solid rgba(112,205,244,.16)!important;color:#eaf7ff!important}
-body.future-page .fx-stack-card.active,body.future-page .fx-scenario-list button.active {background:#102c40!important;border-color:#61dfff!important;box-shadow:inset 3px 0 #61dfff}
-body.future-page .fx-stack-card small,body.future-page .fx-stack-card em,body.future-page .fx-scenario-list button small {color:#9db5c5}
-body.future-page .fx-stack-note,body.future-page .fx-scenario-stage,body.future-page .fx-day-visual,body.future-page .fx-choice-card {background-color:#081626;border:1px solid rgba(109,210,245,.18)}
-body.future-page .fx-stack-note p,body.future-page .fx-scenario-copy p,body.future-page .fx-day-copy p,body.future-page .fx-choice-copy p {color:#a8bdcc}
-body.future-page .fx-day {background:radial-gradient(ellipse at 85% 50%,rgba(29,104,150,.18),transparent 42%),#07101c}
-body.future-page .fx-day-ui {background:rgba(5,15,28,.86);border:1px solid rgba(109,221,255,.28);color:#e9f9ff;backdrop-filter:blur(12px)}
-body.future-page .fx-day-ui small,body.future-page .fx-day-ui span {color:#a7c0d0}
-body.future-page .fx-day-rule {border-color:rgba(114,203,237,.18)}
-body.future-page .fx-day-rule span {color:#6bdff7}
-body.future-page .fx-day-rule b {color:#effaff}
-body.future-page .fx-choice {background:radial-gradient(ellipse at 15% 50%,rgba(20,95,145,.16),transparent 45%),#050a14}
-body.future-page .fx-choice-tabs button {background:#0c1c2d;color:#b4cbd8;border-color:rgba(112,205,244,.2)}
-body.future-page .fx-choice-tabs button.active {background:#14364c;color:#eafaff;border-color:#68def7}
-body.future-page .fx-guardrails span {background:rgba(83,206,239,.09);border:1px solid rgba(100,215,247,.22);color:#aeeeff}
-body.future-page .fx-sources {background:#081321}
-body.future-page .fx-source-grid a {background:#0d2032;border:1px solid rgba(113,207,239,.16);color:#edf9ff}
-body.future-page .fx-source-grid a span {color:#9bb5c6}
-body.future-page .fx-final {background:radial-gradient(ellipse at 50% 55%,rgba(18,108,156,.2),transparent 55%),#030812;text-align:center}
-body.future-page .fx-final h2 {color:#f2fbff}
-body.future-page .fx-final h2 i {color:#70e6ff}
-body.future-page .fx-final p {color:#a8bdcc}
-body.future-page .fx-final strong {color:#7deaff}
-@media(max-width:900px) {
- body.future-page .fx-evolution-strip {grid-template-columns:repeat(2,minmax(0,1fr))}
- body.future-page .fx-evolution-heading {grid-column:1/-1;min-height:130px}
- body.future-page .fx-cinematic-intro {min-height:680px}
- body.future-page .fx-intro-copy h2 {font-size:clamp(3.8rem,12vw,7rem)}
-}
-@media(max-width:650px) {
- body.future-page .fx-cinematic-intro {min-height:calc(90svh - 56px);padding:5rem 1.25rem 5.5rem}
- body.future-page .fx-intro-image {background-position:58% center}
- body.future-page .fx-intro-shade {background:linear-gradient(90deg,rgba(2,7,17,.9),rgba(2,7,17,.46)),linear-gradient(0deg,#050a14 0%,transparent 55%)}
- body.future-page .fx-intro-copy h2 {font-size:clamp(3.4rem,15vw,5.4rem)}
- body.future-page .fx-intro-index {top:auto;bottom:4.4rem;right:1.25rem;font-size:.5rem}
- body.future-page .fx-intro-scroll {bottom:1.6rem;left:1.25rem}
- body.future-page .fx-evolution-strip {grid-template-columns:1fr 1fr;padding:0}
- body.future-page .fx-evolution-heading {padding:1.5rem 1rem}
- body.future-page .fx-evolution-card {padding:1rem .8rem}
- body.future-page .fx-specimen {height:70px}
- body.future-page .fx-evolution-card strong {font-size:.58rem}
- body.future-page .fx-evolution-card small {font-size:.6rem}
- body.future-page .fx-timeline-grid {grid-template-columns:minmax(0,1fr)!important}
- body.future-page .fx-timeline-visual {min-height:260px;height:36vh;max-height:360px}
- body.future-page .fx-story-row {grid-template-columns:1fr!important}
- body.future-page .fx-day {grid-template-columns:minmax(0,1fr)!important}
- body.future-page .fx-day-visual {height:42vh;min-height:290px}
- body.future-page .fx-day-copy {padding-top:1.5rem}
- body.future-page .fx-choice,body.future-page .fx-sources {grid-template-columns:minmax(0,1fr)!important}
- body.future-page .fx-source-grid {grid-template-columns:1fr 1fr}
-}
-@media(prefers-reduced-motion:no-preference) {
- body.future-page .fx-intro-image {animation:fxIntroDrift 24s ease-in-out infinite alternate}
- @keyframes fxIntroDrift {from{transform:scale(1.035) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-1.2%,.7%,0)}}
-}
-</style>
-</body>
-</html>
+</body></html>
