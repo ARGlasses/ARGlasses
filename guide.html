@@ -255,6 +255,11 @@
   .guide-page .guide-tiles { grid-template-columns: 1fr !important; padding-inline: 20px !important; }
 }
 
+/* Give the lead AR Glasses tile the full width of the first row. */
+.guide-page .guide-tiles > .guide-card:first-child {
+  grid-column: 1 / -1 !important;
+}
+
 /* Keep the Guide hero title simple and entirely white. */
 .guide-page .guide-hero-feature h1,
 .guide-page .guide-hero-feature h1 span {
