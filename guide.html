@@ -386,7 +386,7 @@ body.guide-page #navbar .hamburger span {
   <script>
     window.addEventListener("DOMContentLoaded", function () {
       const mount=document.getElementById("site-header");
-      fetch("./header.html?v=9").then(r=>r.text()).then(html=>{mount.innerHTML=html;if(typeof window.__initHeader==="function")window.__initHeader();});
+      fetch("./header.html?v=9").then(r=>r.text()).then(html=>{mount.innerHTML=html;const logoLink=mount.querySelector(".logo a");if(logoLink)logoLink.style.setProperty("color","#fff","important");if(typeof window.__initHeader==="function")window.__initHeader();});
     });
   </script>
   <script src="cookie-consent.js" defer></script>
