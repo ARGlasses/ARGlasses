@@ -50,6 +50,27 @@
 <main class="future-experience" id="top">
 <h1 class="visually-hidden">The Future of AR Glasses</h1>
 
+<section class="fx-cinematic-intro" aria-label="The evolution of AR glasses">
+  <div class="fx-intro-image" role="img" aria-label="A conceptual futuristic pair of augmented reality glasses"></div>
+  <div class="fx-intro-shade"></div>
+  <div class="fx-intro-copy">
+    <span class="fx-overline">A DECADE OF POSSIBILITY · 2026—2036</span>
+    <h2>THE NEXT<br><i>WAY OF SEEING.</i></h2>
+    <p>One idea. Ten years of evolution. From smart eyewear to a world that responds to you.</p>
+    <a class="fx-intro-cta" href="#timeline">ENTER THE FUTURE <span>↓</span></a>
+  </div>
+  <div class="fx-intro-index"><span>CONCEPT SERIES</span><b>001 / 010</b><i></i><span>HUMAN × MACHINE</span></div>
+  <div class="fx-intro-scroll">SCROLL TO EVOLVE <span>↓</span></div>
+</section>
+
+<section class="fx-evolution-strip" aria-label="Four imagined design milestones">
+  <div class="fx-evolution-heading"><span class="fx-overline">FORM FOLLOWS POSSIBILITY</span><p>THE FRAME CHANGES.<br><i>THE WORLD OPENS.</i></p></div>
+  <button class="fx-evolution-card" data-jump-year="2026" type="button"><span>01 / 2026</span><div class="fx-specimen specimen-2026"><i></i><i></i><b></b></div><strong>THE COMPANION</strong><small>Familiar eyewear. New intelligence.</small></button>
+  <button class="fx-evolution-card" data-jump-year="2029" type="button"><span>02 / 2029</span><div class="fx-specimen specimen-2029"><i></i><i></i><b></b></div><strong>THE INTERFACE</strong><small>Displays become part of the frame.</small></button>
+  <button class="fx-evolution-card" data-jump-year="2032" type="button"><span>03 / 2032</span><div class="fx-specimen specimen-2032"><i></i><i></i><b></b></div><strong>THE SPATIAL LENS</strong><small>Lightweight optics meet spatial context.</small></button>
+  <button class="fx-evolution-card" data-jump-year="2036" type="button"><span>04 / 2036</span><div class="fx-specimen specimen-2036"><i></i><i></i><b></b></div><strong>THE QUIET COMPUTER</strong><small>Technology recedes. Possibility expands.</small></button>
+</section>
+
 <section class="fx-chapter fx-timeline" id="timeline">
   <div class="fx-section-head fx-timeline-head">
     <div class="fx-timeline-heading"><span class="fx-overline">THE DECADE</span><h2>The future of AR</h2><p>Explore how glasses could evolve from 2026 to 2036.</p></div>
@@ -444,6 +465,10 @@ window.addEventListener("DOMContentLoaded",function(){
    document.querySelector(".fx-world-ring").style.transform="rotate("+(-12+p*28)+"deg)";
  }
  range.addEventListener("input",updateYear);document.querySelectorAll(".fx-year-labels button").forEach(b=>b.addEventListener("click",()=>{range.value=b.dataset.year;updateYear()}));updateYear();
+ document.querySelectorAll(".fx-evolution-card").forEach(b=>b.addEventListener("click",()=>{
+   range.value=b.dataset.jumpYear;updateYear();
+   document.getElementById("timeline").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+ }));
 
  const stacks={
  optics:["01","OPTICS","The display must become bright, wide, light and natural enough that you stop thinking about the display."],
@@ -530,5 +555,123 @@ document.addEventListener("DOMContentLoaded",function(){
 });
 </script>
 <script src="cookie-consent.js" defer></script>
+
+<style>
+/* FUTURE PAGE CINEMATIC REDESIGN — scoped to this page */
+body.future-page {
+  --fx-ink:#edf8ff; --fx-muted:#9ab0c2; --fx-blue:#6be7ff; --fx-line:rgba(127,207,239,.2); --fx-bg:#050a14;
+  background:#050a14 !important; color:#edf8ff;
+}
+body.future-page .professional-footer {background:#050a14!important;color:#a8bac8;border-top:1px solid rgba(112,205,244,.16)}
+body.future-page .professional-footer a,body.future-page .professional-footer .logo a {color:#d9f4ff!important}
+body.future-page main.future-experience {overflow:visible;overflow-x:clip;scroll-snap-type:none;background:#050a14}
+body.future-page .fx-chapter {height:auto!important;min-height:0!important;overflow:visible!important;scroll-snap-align:none;padding:clamp(4rem,8vw,8rem) max(1.25rem,calc((100% - 1240px)/2));border-top:1px solid rgba(116,204,240,.12);background:linear-gradient(180deg,#07101d 0%,#050a14 100%)}
+body.future-page .fx-chapter h2,body.future-page .fx-chapter h3 {color:#f1f8ff}
+body.future-page .fx-overline {color:#66dff6;letter-spacing:.24em}
+body.future-page .fx-chapter p {color:#a7bacb}
+body.future-page .fx-cinematic-intro {
+  min-height:min(850px,calc(100svh - 64px));height:auto;position:relative;isolation:isolate;display:flex;align-items:center;overflow:hidden;
+  padding:clamp(5rem,9vw,9rem) max(1.5rem,calc((100% - 1240px)/2));background:#030712;
+}
+body.future-page .fx-intro-image {position:absolute;inset:0;z-index:-2;background-image:url('images/arglasses-reflection.webp');background-size:cover;background-position:center 48%;transform:scale(1.035);filter:saturate(.8) contrast(1.08)}
+body.future-page .fx-intro-shade {position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(2,7,17,.96) 0%,rgba(2,7,17,.78) 36%,rgba(2,7,17,.14) 75%,rgba(2,7,17,.28) 100%),linear-gradient(0deg,#050a14 0%,transparent 34%,rgba(2,7,17,.2) 100%)}
+body.future-page .fx-intro-copy {max-width:720px;position:relative;z-index:2;padding:3rem 0}
+body.future-page .fx-intro-copy h2 {font-size:clamp(4rem,10vw,9.5rem);line-height:.82;letter-spacing:-.09em;margin:1.4rem 0 1.7rem;color:#f5fbff}
+body.future-page .fx-intro-copy h2 i {font-style:normal;font-weight:300;color:#74e8ff;text-shadow:0 0 35px rgba(61,205,255,.32)}
+body.future-page .fx-intro-copy p {max-width:490px;font-size:clamp(1rem,1.6vw,1.25rem);line-height:1.75;color:#c0d0df;margin-bottom:2rem}
+body.future-page .fx-intro-cta {display:inline-flex;align-items:center;gap:2.5rem;padding:.95rem 1.25rem;border:1px solid rgba(118,225,255,.6);border-radius:3px;color:#eafaff;text-decoration:none;font-size:.7rem;font-weight:700;letter-spacing:.16em;background:rgba(13,39,59,.48);backdrop-filter:blur(12px);transition:.25s}
+body.future-page .fx-intro-cta:hover {background:#7aeaff;color:#04101b;box-shadow:0 0 35px rgba(89,220,255,.3)}
+body.future-page .fx-intro-cta span {font-size:1.2rem}
+body.future-page .fx-intro-index {position:absolute;right:max(1.5rem,calc((100% - 1240px)/2));top:12%;display:flex;flex-direction:column;gap:.5rem;align-items:flex-end;color:#9bb8ca;font-size:.58rem;letter-spacing:.18em}
+body.future-page .fx-intro-index b {font-size:1rem;color:#e8f8ff;letter-spacing:.1em}
+body.future-page .fx-intro-index i {width:1px;height:58px;background:linear-gradient(#69e5ff,transparent);margin:.4rem 0}
+body.future-page .fx-intro-scroll {position:absolute;bottom:2rem;left:max(1.5rem,calc((100% - 1240px)/2));font-size:.58rem;letter-spacing:.2em;color:#9bb8ca;display:flex;gap:1rem;align-items:center}
+body.future-page .fx-intro-scroll span {color:#70e5ff;font-size:1rem}
+body.future-page .fx-evolution-strip {display:grid;grid-template-columns:1.15fr repeat(4,minmax(0,1fr));gap:1px;padding:0 max(1.25rem,calc((100% - 1240px)/2));background:#142337;border-top:1px solid rgba(112,215,255,.2);border-bottom:1px solid rgba(112,215,255,.2)}
+body.future-page .fx-evolution-heading,body.future-page .fx-evolution-card {min-width:0;background:#081321;padding:1.4rem 1.15rem}
+body.future-page .fx-evolution-heading {display:flex;flex-direction:column;justify-content:center}
+body.future-page .fx-evolution-heading p {font-size:clamp(1.3rem,2vw,2rem);line-height:1.05;letter-spacing:-.06em;font-weight:700;color:#f1f8ff;margin:.8rem 0 0}
+body.future-page .fx-evolution-heading p i {font-style:normal;color:#65dff7}
+body.future-page .fx-evolution-card {border:0;text-align:left;color:#eaf7ff;cursor:pointer;transition:background .25s,transform .25s;position:relative}
+body.future-page .fx-evolution-card:hover,body.future-page .fx-evolution-card:focus-visible {background:#10283c;outline:1px solid #5de1ff;outline-offset:-1px}
+body.future-page .fx-evolution-card>span {font-size:.58rem;letter-spacing:.15em;color:#69dff7}
+body.future-page .fx-evolution-card strong,body.future-page .fx-evolution-card small {display:block}
+body.future-page .fx-evolution-card strong {font-size:.67rem;letter-spacing:.12em;margin:.45rem 0;color:#f2faff}
+body.future-page .fx-evolution-card small {font-size:.65rem;line-height:1.45;color:#8da7b9}
+body.future-page .fx-specimen {height:82px;display:flex;align-items:center;justify-content:center;position:relative;filter:drop-shadow(0 0 12px rgba(67,211,255,.22))}
+body.future-page .fx-specimen i {display:block;width:39px;height:29px;border:2px solid #b5edff;background:linear-gradient(145deg,rgba(86,221,255,.22),rgba(22,58,86,.08));position:relative}
+body.future-page .fx-specimen i:first-child {border-radius:12px 12px 15px 15px;transform:skewY(2deg)}
+body.future-page .fx-specimen i:nth-child(2) {border-radius:12px 12px 15px 15px;transform:skewY(-2deg)}
+body.future-page .fx-specimen b {position:absolute;width:15px;height:2px;background:#b5edff;top:39px;left:calc(50% - 7px);box-shadow:0 0 9px #60dfff}
+body.future-page .specimen-2029 i {width:43px;height:27px;border-radius:5px 5px 11px 11px;border-color:#8ceaff}
+body.future-page .specimen-2029 i:after {content:"";position:absolute;inset:4px;border-top:1px solid rgba(127,234,255,.7)}
+body.future-page .specimen-2032 i {width:44px;height:32px;border-radius:48% 48% 42% 42%;border-width:1px;background:linear-gradient(135deg,rgba(99,226,255,.35),rgba(11,33,55,.1))}
+body.future-page .specimen-2036 i {width:49px;height:26px;border:1px solid #b6f8ff;border-radius:5px 18px 18px 5px;background:linear-gradient(90deg,rgba(101,230,255,.32),rgba(12,30,50,.1))}
+body.future-page .fx-timeline {background:radial-gradient(ellipse at 12% 20%,rgba(22,103,148,.17),transparent 38%),#050a14}
+body.future-page .fx-section-head h2 {color:#f2faff}
+body.future-page .fx-timeline-grid {gap:clamp(1.5rem,4vw,4rem)}
+body.future-page .fx-timeline-visual {border:1px solid rgba(109,218,255,.3);box-shadow:0 22px 70px rgba(0,0,0,.4),inset 0 0 80px rgba(36,159,205,.12);background-color:#071526}
+body.future-page .fx-timeline-story {background:linear-gradient(145deg,rgba(15,34,53,.9),rgba(5,13,25,.96));border:1px solid rgba(115,210,244,.18);padding:clamp(1.5rem,3vw,2.5rem);border-radius:4px}
+body.future-page .fx-story-row>div {background:rgba(97,185,220,.07);border:1px solid rgba(111,209,241,.13);padding:.8rem}
+body.future-page .fx-story-row small,body.future-page .fx-confidence span {color:#7fdff5}
+body.future-page .fx-story-row b {color:#e7f7ff}
+body.future-page .fx-year-control {background:#0b1a2a;border:1px solid rgba(108,213,249,.25);color:#eaf8ff}
+body.future-page .fx-year-control input {accent-color:#6be7ff}
+body.future-page .fx-stack-card,body.future-page .fx-scenario-list button {background:#0a1726!important;border:1px solid rgba(112,205,244,.16)!important;color:#eaf7ff!important}
+body.future-page .fx-stack-card.active,body.future-page .fx-scenario-list button.active {background:#102c40!important;border-color:#61dfff!important;box-shadow:inset 3px 0 #61dfff}
+body.future-page .fx-stack-card small,body.future-page .fx-stack-card em,body.future-page .fx-scenario-list button small {color:#9db5c5}
+body.future-page .fx-stack-note,body.future-page .fx-scenario-stage,body.future-page .fx-day-visual,body.future-page .fx-choice-card {background-color:#081626;border:1px solid rgba(109,210,245,.18)}
+body.future-page .fx-stack-note p,body.future-page .fx-scenario-copy p,body.future-page .fx-day-copy p,body.future-page .fx-choice-copy p {color:#a8bdcc}
+body.future-page .fx-day {background:radial-gradient(ellipse at 85% 50%,rgba(29,104,150,.18),transparent 42%),#07101c}
+body.future-page .fx-day-ui {background:rgba(5,15,28,.86);border:1px solid rgba(109,221,255,.28);color:#e9f9ff;backdrop-filter:blur(12px)}
+body.future-page .fx-day-ui small,body.future-page .fx-day-ui span {color:#a7c0d0}
+body.future-page .fx-day-rule {border-color:rgba(114,203,237,.18)}
+body.future-page .fx-day-rule span {color:#6bdff7}
+body.future-page .fx-day-rule b {color:#effaff}
+body.future-page .fx-choice {background:radial-gradient(ellipse at 15% 50%,rgba(20,95,145,.16),transparent 45%),#050a14}
+body.future-page .fx-choice-tabs button {background:#0c1c2d;color:#b4cbd8;border-color:rgba(112,205,244,.2)}
+body.future-page .fx-choice-tabs button.active {background:#14364c;color:#eafaff;border-color:#68def7}
+body.future-page .fx-guardrails span {background:rgba(83,206,239,.09);border:1px solid rgba(100,215,247,.22);color:#aeeeff}
+body.future-page .fx-sources {background:#081321}
+body.future-page .fx-source-grid a {background:#0d2032;border:1px solid rgba(113,207,239,.16);color:#edf9ff}
+body.future-page .fx-source-grid a span {color:#9bb5c6}
+body.future-page .fx-final {background:radial-gradient(ellipse at 50% 55%,rgba(18,108,156,.2),transparent 55%),#030812;text-align:center}
+body.future-page .fx-final h2 {color:#f2fbff}
+body.future-page .fx-final h2 i {color:#70e6ff}
+body.future-page .fx-final p {color:#a8bdcc}
+body.future-page .fx-final strong {color:#7deaff}
+@media(max-width:900px) {
+ body.future-page .fx-evolution-strip {grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.future-page .fx-evolution-heading {grid-column:1/-1;min-height:130px}
+ body.future-page .fx-cinematic-intro {min-height:680px}
+ body.future-page .fx-intro-copy h2 {font-size:clamp(3.8rem,12vw,7rem)}
+}
+@media(max-width:650px) {
+ body.future-page .fx-cinematic-intro {min-height:calc(90svh - 56px);padding:5rem 1.25rem 5.5rem}
+ body.future-page .fx-intro-image {background-position:58% center}
+ body.future-page .fx-intro-shade {background:linear-gradient(90deg,rgba(2,7,17,.9),rgba(2,7,17,.46)),linear-gradient(0deg,#050a14 0%,transparent 55%)}
+ body.future-page .fx-intro-copy h2 {font-size:clamp(3.4rem,15vw,5.4rem)}
+ body.future-page .fx-intro-index {top:auto;bottom:4.4rem;right:1.25rem;font-size:.5rem}
+ body.future-page .fx-intro-scroll {bottom:1.6rem;left:1.25rem}
+ body.future-page .fx-evolution-strip {grid-template-columns:1fr 1fr;padding:0}
+ body.future-page .fx-evolution-heading {padding:1.5rem 1rem}
+ body.future-page .fx-evolution-card {padding:1rem .8rem}
+ body.future-page .fx-specimen {height:70px}
+ body.future-page .fx-evolution-card strong {font-size:.58rem}
+ body.future-page .fx-evolution-card small {font-size:.6rem}
+ body.future-page .fx-timeline-grid {grid-template-columns:minmax(0,1fr)!important}
+ body.future-page .fx-timeline-visual {min-height:260px;height:36vh;max-height:360px}
+ body.future-page .fx-story-row {grid-template-columns:1fr!important}
+ body.future-page .fx-day {grid-template-columns:minmax(0,1fr)!important}
+ body.future-page .fx-day-visual {height:42vh;min-height:290px}
+ body.future-page .fx-day-copy {padding-top:1.5rem}
+ body.future-page .fx-choice,body.future-page .fx-sources {grid-template-columns:minmax(0,1fr)!important}
+ body.future-page .fx-source-grid {grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:no-preference) {
+ body.future-page .fx-intro-image {animation:fxIntroDrift 24s ease-in-out infinite alternate}
+ @keyframes fxIntroDrift {from{transform:scale(1.035) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-1.2%,.7%,0)}}
+}
+</style>
 </body>
 </html>
