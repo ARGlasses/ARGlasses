@@ -1,8 +1,24 @@
 /* === GLOBAL RESET === */
 * { box-sizing: border-box; }
 
-/* Keep native page scrollbars in the same light colour scheme as Sales. */
-html { color-scheme: light; }
+/* One explicit, light scrollbar treatment across the whole site. */
+html {
+  color-scheme: light !important;
+  scrollbar-color: #b8c1ca #ffffff !important;
+  scrollbar-width: auto;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar { width: 12px; }
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track { background: #ffffff !important; }
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+  background: #b8c1ca !important;
+  border: 3px solid #ffffff !important;
+  border-radius: 999px;
+}
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover { background: #929eaa !important; }
 
 html, body {
   margin: 0;
