@@ -231,3 +231,23 @@ body:has(#sales-top) .sales-side {
   background: #fff !important;
   background-color: #fff !important;
 }
+
+/* Final page-surface override. Keep only the map panel's intentional blue
+   cartographic canvas; every other Sales page surface is pure white. */
+html:has(body main#sales-top),
+html:has(body main#sales-top) body,
+html:has(body main#sales-top) body > main,
+html:has(body main#sales-top) body > footer,
+html:has(body main#sales-top) #sales-top,
+html:has(body main#sales-top) #sales-top > section,
+html:has(body main#sales-top) #sales-top > p,
+html:has(body main#sales-top) footer.professional-footer {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  --pico-background-color: #ffffff !important;
+  --pico-card-background-color: #ffffff !important;
+}
+html:has(body main#sales-top),
+html:has(body main#sales-top) body {
+  color-scheme: light;
+}
