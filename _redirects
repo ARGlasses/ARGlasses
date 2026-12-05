@@ -7,6 +7,8 @@ https://arglasses.com/*    https://www.arglasses.com/:splat    301!
 # Internally serve the existing HTML files at clean paths; redirect legacy .html URLs.
 /guide       /guide.html       200!
 /reviews       /       301!
+/reviews/      /       301!
+/reviews.html  /       301!
 /news        /news.html        200!
 /database       /       301!
 /database.html   /       301!
