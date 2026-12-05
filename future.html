@@ -96,8 +96,7 @@ window.addEventListener("DOMContentLoaded",function(){
    <div class="future-glint"></div>
    </div>
    <aside class="future-copy">
-    <span class="future-kicker">THE FUTURE OF AR GLASSES · 2026—2036</span>
-    <h1>The next era<br><i>of eyewear.</i></h1>
+    <h1>AR glasses, evolving.</h1>
     <div class="future-year-large" id="futureYear" aria-live="polite">2026</div>
     <h2 id="futureSubtitle">AI companion</h2>
     <div class="future-description" id="futureDescription">A familiar frame gains a camera, microphones and a helpful assistant.</div>
@@ -146,7 +145,15 @@ body.future-page .professional-footer{background:#fff!important}
 .future-glint{position:absolute;inset:12% 10%;pointer-events:none;background:linear-gradient(112deg,transparent 38%,rgba(255,255,255,.3) 49%,transparent 54%);opacity:.4;mix-blend-mode:screen}
 .feature{opacity:0;transform:scale(.72);transform-origin:center;transition:opacity .55s,transform .65s}
 .feature.is-visible{opacity:1;transform:scale(1)}
-.future-copy{align-self:center;max-width:460px;padding:2rem 0;position:relative;z-index:4}
+.future-copy{align-self:center;max-width:460px;padding:2rem 0;position:relative;z-index:4;font-family:Poppins,system-ui,sans-serif;font-size:1rem;line-height:1.45}
+.future-copy :is(h1,h1 i,h2,span,div,button){font-family:inherit;font-size:1rem!important;line-height:1.45;letter-spacing:normal}
+.future-copy h1{font-weight:600;margin:0 0 1rem;color:#193541}
+.future-copy h1 i{font-style:normal;font-weight:600;color:#193541}
+.future-copy .future-year-large{font-weight:600;letter-spacing:normal;color:#1c3b49}
+.future-copy h2{font-weight:600;margin:.6rem 0 .2rem;color:#294b59}
+.future-copy .future-description{font-weight:400;color:#71858e;min-height:2.9em}
+.future-copy .future-bottom{font-size:1rem!important;letter-spacing:normal;color:#81949d}
+.future-copy .year-arrow{font-size:1rem!important;font-weight:500}
 .future-kicker{font-size:.62rem;letter-spacing:.22em;font-weight:700;color:#48aeca}
 .future-copy h1{font-size:clamp(2.4rem,3.8vw,4.2rem);letter-spacing:-.065em;line-height:1.02;margin:.8rem 0 1.6rem;color:#193541;font-weight:600}
 .future-copy h1 i{font-style:normal;font-weight:300;color:#53b9d2}
@@ -190,17 +197,18 @@ document.addEventListener("DOMContentLoaded",function(){
  const range=document.getElementById("futureRange"),year=document.getElementById("futureYear"),subtitle=document.getElementById("futureSubtitle"),description=document.getElementById("futureDescription"),disc=document.getElementById("futureDisc"),progress=document.getElementById("futureProgress"),stage=document.getElementById("futureStage");
  const featureGroups={camera:document.querySelector(".feature-camera"),display:document.querySelector(".feature-display"),sensors:document.querySelector(".feature-sensors"),spatial:document.querySelector(".feature-spatial"),ai:document.querySelector(".feature-ai"),light:document.querySelector(".feature-light")};
  const stages=[
- ["AI companion","A camera and voice assistant bring useful help into everyday eyewear."],
- ["More aware","Smarter sensors help the glasses understand what is around you."],
- ["At a glance","A small display brings messages, answers and directions into view."],
- ["Built-in display","Lighter optics make the screen feel more natural in the frame."],
- ["Spatial awareness","The glasses begin to place digital information in your surroundings."],
- ["Spatial computing","Better mapping keeps digital objects steady in the real world."],
- ["Context aware","AI and sensors work together to offer help at the right moment."],
- ["Connected","Live sharing makes remote help and collaboration easier."],
- ["Adaptive","Personalised displays and assistance adjust to the wearer."],
- ["Ambient","Smaller components make the technology lighter and less noticeable."],
- ["The quiet computer","A useful everyday assistant, ready when you need it."]];
+ ["AI companion","Camera and voice AI."],
+ ["More aware","Understands your surroundings."],
+ ["At a glance","Messages and directions in view."],
+ ["Built-in display","A screen in the lens."],
+ ["Spatial awareness","Digital content meets the real world."],
+ ["Spatial computing","Stable, world-anchored experiences."],
+ ["Context aware","Help at the right moment."],
+ ["Connected","Share what you see."],
+ ["Adaptive","Personalised to the wearer."],
+ ["Ambient","Lighter, quieter technology."],
+ ["The quiet computer","A helpful everyday companion."]];
+
  function render(){
   const y=Number(range.value),i=y-2026,d=stages[i];
   year.textContent=y;subtitle.textContent=d[0];description.textContent=d[1];progress.textContent=String(i+1).padStart(2,"0")+" — 11";
