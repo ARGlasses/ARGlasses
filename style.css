@@ -1,6 +1,9 @@
 /* === GLOBAL RESET === */
 * { box-sizing: border-box; }
 
+/* Keep native page scrollbars in the same light colour scheme as Sales. */
+html { color-scheme: light; }
+
 html, body {
   margin: 0;
   padding: 0;
