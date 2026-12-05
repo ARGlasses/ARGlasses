@@ -63,3 +63,8 @@ https://arglasses.com/*    https://www.arglasses.com/:splat    301!
 # Retired duplicate pages now route to the homepage comparison experience.
 /compare.html    /    301!
 /discover.html   /    301!
+
+# Retired Future page redirects to the homepage.
+/future       /       301!
+/future/      /       301!
+/future.html  /       301!
