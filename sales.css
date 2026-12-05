@@ -251,3 +251,23 @@ html:has(body main#sales-top),
 html:has(body main#sales-top) body {
   color-scheme: light;
 }
+
+/* Sales-only header seam fix: the shared stylesheet adds a soft shadow to
+   #navbar, which reads as a grey line against the white page. Remove every
+   edge effect on this page only; preserve header positioning and navigation. */
+html body:has(main#sales-top) #navbar,
+html body:has(main#sales-top) nav#navbar,
+html body:has(main#sales-top) #navbar::before,
+html body:has(main#sales-top) #navbar::after {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-bottom: 0 !important;
+  outline: 0 !important;
+  filter: none !important;
+}
+html body:has(main#sales-top) #navbar .nav-inner {
+  box-shadow: none !important;
+  border: 0 !important;
+}
