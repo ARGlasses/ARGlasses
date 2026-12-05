@@ -64,7 +64,7 @@ nav a {
 nav.container-fluid.dark-nav a,
 nav.container-fluid.dark-nav strong,
 nav.container-fluid.dark-nav .icon { color: white !important; }
-nav.container-fluid.light-nav { background: white; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+nav.container-fluid.light-nav { background: #fff; box-shadow: none; border: 0; }
 nav.container-fluid.light-nav a,
 nav.container-fluid.light-nav strong,
 nav.container-fluid.light-nav .icon { color: #333 !important; }
@@ -73,7 +73,12 @@ nav.container-fluid.light-nav .icon { color: #333 !important; }
 /* Keep the shared header visually identical across every page. */
 body #navbar{
   background:#fff!important;
-  box-shadow:0 4px 10px rgba(0,0,0,.05)!important;
+  background-color:#fff!important;
+  box-shadow:none!important;
+  border:0!important;
+  border-bottom:0!important;
+  outline:0!important;
+  filter:none!important;
 }
 body #navbar a,
 body #navbar strong,
