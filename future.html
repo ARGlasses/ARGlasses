@@ -206,11 +206,11 @@ document.addEventListener("DOMContentLoaded",function(){
  function render(){
   const y=Number(range.value),i=y-2026,d=stages[i];
   year.textContent=y;subtitle.textContent=d[0];feature.textContent=d[1];description.textContent=d[2];progress.textContent=String(i+1).padStart(2,"0")+" — 11";
-  const show={camera:y>=2026,ai:y>=2027,display:y>=2028,sensors:y>=2029,spatial:y>=2031,light:y>=2034};
+  const show={camera:y<2034,ai:y>=2027&&y<2036,display:y>=2028,sensors:y>=2029,spatial:y>=2031,light:y>=2034};
   Object.keys(show).forEach(k=>featureGroups[k].classList.toggle("is-visible",show[k]));
   disc.style.transform="rotateY(72deg) rotateZ("+(-i*32.73)+"deg)";
   const product=document.querySelector(".future-product-wrap");
-  product.style.transform="perspective(1300px) rotateY("+(-17+Math.sin(i/10*Math.PI)*5)+"deg) rotateX("+(4+Math.sin(i/10*Math.PI*2)*2)+"deg)";
+  product.style.transform="perspective(1300px) rotateY("+(-17+i*3.4+Math.sin(i/10*Math.PI)*3)+"deg) rotateX("+(4+Math.sin(i/10*Math.PI*2)*2)+"deg)";
   document.getElementById("futureGlasses").style.filter="drop-shadow(0 20px 22px rgba(30,65,82,"+(.10+i*.008)+"))";
   stage.setAttribute("aria-label",y+": "+d[0]+". "+d[2]);
  }
