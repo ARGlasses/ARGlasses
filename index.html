@@ -1284,17 +1284,21 @@
   }
 </style>
 
-  <style id="homepage-native-scrollbar-clearance-v2">
-    /* The Windows/Chrome page scrollbar occupies a 17px gutter. Keep the fixed nav
-       entirely to its left so the browser's own top scrollbar button remains exposed. */
-    @media (min-width: 769px) {
-      html { scrollbar-gutter: stable; }
-      body.comparison-page #navbar {
-        left: 0 !important;
-        right: 17px !important;
-        width: auto !important;
-      }
+  <style id="site-scrollbar-consistency">
+    /* Use the browser's normal page gutter and a light, consistent scrollbar. */
+    html {
+      color-scheme: light;
+      scrollbar-gutter: auto;
+      scrollbar-color: #b8c1ca #fff;
     }
+    html::-webkit-scrollbar { width: 12px; }
+    html::-webkit-scrollbar-track { background: #fff; }
+    html::-webkit-scrollbar-thumb {
+      background: #b8c1ca;
+      border: 3px solid #fff;
+      border-radius: 999px;
+    }
+    html::-webkit-scrollbar-thumb:hover { background: #929eaa; }
   </style>
 </head>
 <body class="comparison-page">
