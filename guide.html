@@ -42,7 +42,7 @@
     .guide-section{padding:3.2rem 0;border-top:1px solid #e6ecef;scroll-margin-top:120px}
     .guide-section h2{font-size:clamp(1.65rem,3vw,2.35rem);margin:.25rem 0 .8rem}
     .guide-section-intro{max-width:800px;color:#53616c;line-height:1.75}
-    .guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.6rem}
+    .guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.6rem}\n    .guide-tiles{max-width:1180px;margin:0 auto;padding:1rem 1.25rem 3rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}\n    .guide-tiles .guide-card{margin:0;padding:1.5rem}
     .guide-card{border:1px solid #e0e8ed;border-radius:16px;padding:1.35rem;background:#fff;box-shadow:0 5px 20px rgba(0,0,0,.035)}
     .guide-card h3{font-size:1.05rem;margin:.1rem 0 .55rem}
     .guide-card p{font-size:.9rem;line-height:1.7;color:#4d5a64;margin:0}
@@ -67,7 +67,7 @@
     .guide-source{font-size:.75rem;color:#697781;margin-top:1rem}
     .guide-source a{color:#00679f}
     @media(max-width:900px){.guide-grid{grid-template-columns:1fr 1fr}}
-    @media(max-width:700px){.guide-shell{padding:0 1rem 1rem}.guide-nav{top:52px}.guide-grid,.decision-grid,.checklist{grid-template-columns:1fr}.guide-section{padding:2.5rem 0}.guide-hero{padding-bottom:2rem}}
+    @media(max-width:700px){.guide-shell{padding:0 1rem 1rem}.guide-grid,.decision-grid,.checklist,.guide-tiles{grid-template-columns:1fr}.guide-section{padding:2.5rem 0}.guide-hero{padding-bottom:2rem}}
   
 /* Shared editorial intro system: aligned with Reviews, News and Database. */
 .guide-page .guide-shell{max-width:1180px;padding:0 1.25rem 2rem}
@@ -280,60 +280,19 @@
       </div>
     </section>
 
-    <nav class="guide-nav" aria-label="Guide sections">
-      <a href="#choose">Choose your type</a>
-      <a href="#key-specs">What matters</a>
-      <a href="#compatibility">Compatibility</a>
-      <a href="#buying">Before you buy</a>
-    </nav>
-
-    <section id="choose" class="guide-section">
-      <p class="guide-eyebrow">01 / PICK YOUR PURPOSE</p>
-      <h2>Three types. Three very different experiences.</h2>
-      <p class="guide-section-intro">Start with what you want the glasses to do. The category matters more than the marketing label.</p>
-      <div class="guide-grid">
-        <article class="guide-card"><h3>Wearable display</h3><p>A private, large virtual screen for films, gaming or work. Usually connects to a phone, laptop or handheld. <strong>Prioritise image quality, comfort and video compatibility.</strong></p><a href="/">Compare display glasses →</a></article>
-        <article class="guide-card"><h3>AI smart glasses</h3><p>Everyday eyewear for hands-free calls, photos, audio and voice assistants. Many have no screen. <strong>Prioritise battery, camera/audio quality, phone support and privacy.</strong></p><a href="/">Explore AI glasses →</a></article>
-        <article class="guide-card"><h3>Spatial / optical AR</h3><p>Digital content designed to interact with or sit within your view of the real world. Often more specialised and software-dependent. <strong>Check tracking, field of view and what extra hardware is needed.</strong></p><a href="/">Explore spatial systems →</a></article>
-      </div>
+    <section class="guide-tiles" aria-label="AR glasses buying guide">
+      <article class="guide-card"><h3>Wearable display</h3><p>A private virtual screen for films, gaming or work. Usually connects to a phone, laptop or handheld. Prioritise image quality, comfort and video compatibility.</p><a href="/">Compare display glasses →</a></article>
+      <article class="guide-card"><h3>AI smart glasses</h3><p>Everyday eyewear for hands-free calls, photos, audio and voice assistants. Many have no screen. Check battery, camera and audio quality, phone support and privacy.</p><a href="/">Explore AI glasses →</a></article>
+      <article class="guide-card"><h3>Spatial / optical AR</h3><p>Digital content layered into or interacting with the real world. Check tracking, field of view, software support and any extra hardware required.</p><a href="/">Explore spatial systems →</a></article>
+      <article class="guide-card"><h3>Image &amp; optics</h3><p>Resolution, field of view, brightness and refresh rate shape the picture. Specs aren't always measured alike—clarity, comfort and usable image size matter too.</p></article>
+      <article class="guide-card"><h3>Tracking</h3><p><strong>3DoF</strong> tracks head rotation and can stabilise a virtual screen. <strong>6DoF</strong> also tracks movement through space for richer spatial experiences. Some features need an accessory or app.</p></article>
+      <article class="guide-card"><h3>Comfort &amp; everyday use</h3><p>Fit, weight balance, heat, battery life, prescription support and sound leakage can matter more over time than headline specifications.</p></article>
+      <article class="guide-card"><h3>Device compatibility</h3><p>A USB-C socket alone may not be enough. Your phone, laptop or handheld often needs video output such as DisplayPort Alt Mode, or a compatible adapter. Check the exact device model.</p></article>
+      <article class="guide-card"><h3>Apps &amp; accessories</h3><p>Confirm operating-system and app support, prescription inserts, what's included in the box, and whether spatial features need a companion device.</p></article>
+      <article class="guide-card"><h3>Before you buy</h3><p>Choose your main use, confirm compatibility, check fit and returns, understand battery and privacy features, and verify warranty and regional support.</p></article>
+      <article class="guide-card"><h3>Compare with confidence</h3><p>Use manufacturer information for the final compatibility and specification check. Our comparison is a useful starting point, not a substitute for checking the exact model.</p><a href="/">Compare products and specifications →</a></article>
     </section>
 
-    <section id="key-specs" class="guide-section">
-      <p class="guide-eyebrow">02 / THE SPECS THAT MATTER</p>
-      <h2>Ignore the spec-sheet noise. Check these first.</h2>
-      <div class="guide-grid">
-        <article class="guide-card"><h3>Image &amp; optics</h3><p>Resolution, field of view (FOV), brightness and refresh rate shape the picture. Numbers aren't always measured alike—comfort, clarity and usable image size matter too.</p></article>
-        <article class="guide-card"><h3>Tracking</h3><p><strong>3DoF</strong> tracks head rotation and can stabilise a virtual screen. <strong>6DoF</strong> also tracks movement through space, enabling richer spatial experiences. You may need an accessory or app.</p></article>
-        <article class="guide-card"><h3>Comfort &amp; daily use</h3><p>Fit, weight balance, heat, battery life, prescription support and sound leakage can make more difference over time than headline specs.</p></article>
-      </div>
-      <div class="guide-note"><strong>Quick rule:</strong> choose by your main use, then compare the few specs that directly affect it. A higher number alone doesn't guarantee a better experience.</div>
-    </section>
-
-    <section id="compatibility" class="guide-section">
-      <p class="guide-eyebrow">03 / CHECK BEFORE CONNECTING</p>
-      <h2>Make sure your devices actually work together.</h2>
-      <p class="guide-section-intro">For display glasses, a USB-C socket alone is not enough. Your phone, laptop or handheld must support video output—often DisplayPort Alt Mode—or use a compatible adapter. Check the exact device model and required accessories.</p>
-      <div class="guide-note"><strong>Also confirm:</strong> operating-system and app support, prescription insert availability, what's included in the box, and whether spatial features need a companion device.</div>
-    </section>
-
-    <section id="buying" class="guide-section">
-      <p class="guide-eyebrow">04 / YOUR SHORT BUYING CHECKLIST</p>
-      <h2>Five checks before you spend.</h2>
-      <ul class="checklist">
-        <li>Choose your main use: screen, AI/audio or spatial AR.</li>
-        <li>Confirm compatibility with your exact phone, PC or console.</li>
-        <li>Check fit, comfort, prescription options and return policy.</li>
-        <li>Understand battery life, privacy features and extra accessories.</li>
-        <li>Verify current specs, warranty and regional feature support with the manufacturer.</li>
-      </ul>
-      <div class="guide-cta">
-        <h2>Ready to compare?</h2>
-        <p>Browse the database to filter models and compare the specifications that matter.</p>
-        <a class="guide-button" href="/">Browse specifications →</a>
-        <a class="guide-button" href="index.html">Compare products →</a>
-      </div>
-      <p class="guide-source">Use manufacturer information for the final compatibility and specification check. The ARGlasses database is a comparison starting point, not a substitute for checking the exact model.</p>
-    </section>
   <footer class="container professional-footer">
     <div class="footer-content">
       <div class="footer-brand"><div class="footer-logo-group"><strong class="logo"><a href="index.html" style="display:flex;align-items:center;gap:0;color:#000 !important;text-decoration:none;"><img src="images/logo96x96.webp" alt="AR Glasses Logo" width="40" height="40" style="height:32px;width:auto;" />AR glasses</a></strong></div><p>Change how you see the world</p></div>
