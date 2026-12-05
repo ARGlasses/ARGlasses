@@ -42,7 +42,7 @@
   }
 }
 </script>
-  <link rel="preload" as="fetch" href="./header.html?v=8" crossorigin="anonymous">
+  <link rel="preload" as="fetch" href="./header.html?v=9" crossorigin="anonymous">
 </head>
 <body class="future-page">
 <div id="site-header"></div>
@@ -399,7 +399,7 @@
 <script>
 window.addEventListener("DOMContentLoaded",function(){
  const mount=document.getElementById("site-header");
- fetch("./header.html?v=8").then(r=>r.text()).then(html=>{
+ fetch("./header.html?v=9").then(r=>r.text()).then(html=>{
    mount.innerHTML=html;
    const futureMenu=mount.querySelector('a[href="future.html"]');
    const futureList=futureMenu&&futureMenu.closest(".dropdown")&&futureMenu.closest(".dropdown").querySelector(".dropdown-menu");
