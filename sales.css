@@ -214,3 +214,20 @@ body:has(#sales-top) footer.professional-footer{width:min(1160px,calc(100% - 2.5
     padding-right: 1rem !important;
   }
 }
+
+/* Sales page canvas: override shared/Pico theme surfaces so the page stays
+   consistently white below the white fixed header, without changing the map. */
+html:has(body #sales-top),
+body:has(#sales-top) {
+  background: #fff !important;
+  background-color: #fff !important;
+  --pico-background-color: #fff;
+  --pico-card-background-color: #fff;
+}
+body:has(#sales-top) main#sales-top,
+body:has(#sales-top) footer.professional-footer,
+body:has(#sales-top) .sales-intro,
+body:has(#sales-top) .sales-side {
+  background: #fff !important;
+  background-color: #fff !important;
+}
