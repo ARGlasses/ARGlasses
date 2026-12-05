@@ -232,6 +232,28 @@
  background:radial-gradient(ellipse at 30% 34%,rgba(0,238,255,.52),transparent 46%),radial-gradient(ellipse at 74% 48%,rgba(145,83,255,.5),transparent 45%),radial-gradient(ellipse at 50% 82%,rgba(255,61,174,.38),transparent 48%)!important
 }
 
+
+/* Final layout: paired tiles with generous white gutters around and between them. */
+.guide-page .guide-tiles {
+  box-sizing: border-box !important;
+  width: min(100%, 1260px) !important;
+  margin: 0 auto !important;
+  padding: 1rem clamp(24px, 5vw, 72px) 4rem !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  column-gap: clamp(24px, 3vw, 40px) !important;
+  row-gap: clamp(24px, 3vw, 36px) !important;
+}
+.guide-page .guide-tiles > .guide-card {
+  min-width: 0;
+  margin: 0 !important;
+  padding: clamp(1.4rem, 2.5vw, 2rem) !important;
+  border-radius: 16px;
+  background: #fff;
+}
+@media (max-width: 640px) {
+  .guide-page .guide-tiles { grid-template-columns: 1fr !important; padding-inline: 20px !important; }
+}
 </style>
   <script src="./header.js?v=6" defer></script>
 <script type="application/ld+json">
