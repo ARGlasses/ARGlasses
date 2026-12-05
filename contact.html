@@ -24,6 +24,23 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css?v=9" />
+    <style>
+      html, body.contact-page,
+      body.contact-page main,
+      body.contact-page main.container,
+      body.contact-page main section,
+      body.contact-page form {
+        background: #fff !important;
+        background-color: #fff !important;
+      }
+      body.contact-page {
+        color: #111;
+      }
+      body.contact-page input,
+      body.contact-page textarea {
+        background-color: #fff !important;
+      }
+    </style>
     <link rel="icon" href="images/logo40x40.webp" type="image/webp" />
   
 <script type="application/ld+json">
@@ -43,7 +60,7 @@
   <link rel="preload" as="fetch" href="./header.html?v=9" crossorigin="anonymous">
 </head>
 
-  <body>
+  <body class="contact-page">
     <!-- Shared header mount (populated by header.html) -->
     <div id="site-header"></div>
 
