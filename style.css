@@ -1660,3 +1660,6 @@ html body a.shop-all-btn:focus {
     opacity: 1 !important;
   }
 }
+
+/* Keep the footer tagline the same grey across every page. */
+.professional-footer .footer-brand > p { color: #666 !important; }
