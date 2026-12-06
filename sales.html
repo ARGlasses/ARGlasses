@@ -42,7 +42,7 @@
   }
 }
 </script>
-  <link rel="preload" as="fetch" href="./header.html?v=9" crossorigin="anonymous">
+  <link rel="preload" as="fetch" href="./header.html?v=10" crossorigin="anonymous">
 </head>
 <body>
   <div id="site-header"></div>
@@ -102,7 +102,7 @@
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       const mount = document.getElementById("site-header");
-      fetch("./header.html?v=9")
+      fetch("./header.html?v=10")
         .then(r => r.text())
         .then(html => {
           mount.innerHTML = html;
