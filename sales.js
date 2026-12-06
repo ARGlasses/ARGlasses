@@ -1,6 +1,8 @@
-// Directional annual shipment scenario for technology-equipped eyewear only.
-// Categories are grouped by primary product function to avoid double-counting.
-const YEARS=[
+// Directional monthly timeline of annualised shipments for technology-equipped eyewear.
+// Commercial see-through smart glasses were on sale by November 2011 (Epson Moverio BT-100).
+// Historical values before 2024 are illustrative back-casts; 2024–2035 values are scenario anchors.
+const ANCHORS=[
+ {year:2011,values:[.005,.001,0,.01,.01,.002]},
  {year:2024,values:[2.1,1.1,.15,.75,.30,.08]},
  {year:2025,values:[4.4,2.3,.35,1.0,.38,.15]},
  {year:2026,values:[7.5,4.0,.8,1.3,.5,.35]},
@@ -22,39 +24,39 @@ const TYPES=[
  {name:"Enterprise assisted-reality",detail:"Hands-free work instructions, remote support and industrial overlays.",color:"#46a88a"},
  {name:"AR glasses",detail:"True optical see-through AR with spatially anchored digital objects and interactive real-world overlays.",color:"#087f68"}
 ];
+const START_YEAR=2011,START_MONTH=10,END_YEAR=2035,END_MONTH=11;
+const MONTHS=(END_YEAR-START_YEAR)*12+(END_MONTH-START_MONTH)+1;
 let index=0,clock=null;
 const $=id=>document.getElementById(id);
+function monthFrame(i){
+ const absolute=START_YEAR*12+START_MONTH+i,year=Math.floor(absolute/12),month=absolute%12;
+ let left=ANCHORS[0],right=ANCHORS[ANCHORS.length-1];
+ for(let n=0;n<ANCHORS.length-1;n++){if(year+month/12>=ANCHORS[n].year&&year+month/12<=ANCHORS[n+1].year){left=ANCHORS[n];right=ANCHORS[n+1];break;}}
+ const t=((year+month/12)-left.year)/(right.year-left.year||1);
+ return {year,month,values:left.values.map((v,k)=>v+(right.values[k]-v)*t)};
+}
 function draw(){
- const frame=YEARS[index],total=frame.values.reduce((a,b)=>a+b,0);
- const sorted=TYPES.map((type,i)=>({...type,value:frame.values[i],i})).sort((a,b)=>b.value-a.value);
- const node=$("salesChart");
- const max=Math.max(...YEARS.flatMap(y=>y.values))*1.12;
+ const frame=monthFrame(index),total=frame.values.reduce((a,b)=>a+b,0);
+ const sorted=TYPES.map((type,i)=>({...type,value:frame.values[i]})).sort((a,b)=>b.value-a.value);
+ const node=$("salesChart"),max=Math.max(...ANCHORS.flatMap(y=>y.values))*1.12;
  const rowHeight=Math.max(36,(node.clientHeight-40)/6);
- node.innerHTML=sorted.map((item,rank)=>'<div class="tech-bar-row" style="height:'+rowHeight+'px;transform:translateY('+(rank*(rowHeight+8))+'px);--bar-colour:'+item.color+'"><div class="tech-bar-label"><b>'+item.name+'</b><small>'+item.detail+'</small></div><div class="tech-bar-track"><i style="width:'+(item.value/max*100)+'%"></i></div><strong>'+item.value.toFixed(1)+'M</strong></div>').join("");
- $("chartDate").textContent="ANNUAL SHIPMENTS · "+frame.year;
- $("yearText").textContent=frame.year;
- $("periodValue").textContent=frame.year;
+ node.innerHTML=sorted.map((item,rank)=>'<div class="tech-bar-row" style="height:'+rowHeight+'px;transform:translateY('+(rank*(rowHeight+8))+'px);--bar-colour:'+item.color+'"><div class="tech-bar-label"><b>'+item.name+'</b><small>'+item.detail+'</small></div><div class="tech-bar-track"><i style="width:'+(item.value/max*100)+'%"></i></div><strong>'+item.value.toFixed(2)+'M</strong></div>').join("");
+ const date=new Date(frame.year,frame.month).toLocaleString("en-GB",{month:"short",year:"numeric"});
+ $("chartDate").textContent="ANNUALISED SHIPMENTS · "+date.toUpperCase();
+ $("yearText").textContent=date;
+ $("periodValue").textContent=date;
  $("timeSlider").value=index;
- $("regionValue").textContent=total.toFixed(1)+"M";
- const ar=frame.values[5],share=ar/total*100;
- $("regionBars").innerHTML='<div class="bar-row"><span>AR SHARE</span><i><b style="width:'+share+'%;background:#087f68"></b></i><b>'+share.toFixed(0)+'%</b></div><div class="bar-row"><span>AI + SMART</span><i><b style="width:'+((frame.values[0]+frame.values[1])/total*100)+'%;background:#7185d8"></b></i><b>'+((frame.values[0]+frame.values[1])/total*100).toFixed(0)+'%</b></div>';
- $("insight").textContent="AR glasses rise from "+YEARS[0].values[5].toFixed(1)+"M to "+ar.toFixed(1)+"M annual shipments in this scenario. "+(ar===Math.max(...frame.values)?"AR glasses are the top-selling category this year.":"Bars reorder by category sales each year.");
+ $("regionValue").textContent=total.toFixed(2)+"M";
+ const ar=frame.values[5],share=total?ar/total*100:0;
+ $("regionBars").innerHTML='<div class="bar-row"><span>AR SHARE</span><i><b style="width:'+share+'%;background:#087f68"></b></i><b>'+share.toFixed(0)+'%</b></div><div class="bar-row"><span>AI + SMART</span><i><b style="width:'+(total?(frame.values[0]+frame.values[1])/total*100:0)+'%;background:#7185d8"></b></i><b>'+(total?(frame.values[0]+frame.values[1])/total*100:0).toFixed(0)+'%</b></div>';
+ $("insight").textContent="AR glasses rise from the early market to "+ar.toFixed(2)+"M annualised shipments in this scenario. "+(ar===Math.max(...frame.values)?"AR glasses are the top-selling category at this point.":"Bars reorder by category sales each month.");
  $("regionName").textContent="GLOBAL TOTAL";
- $("regionLabel").textContent="MODELLED ANNUAL SHIPMENTS";
+ $("regionLabel").textContent="MODELLED ANNUALISED SHIPMENTS";
 }
 function startAnimation(){
  if(clock)clearInterval(clock);
- clock=setInterval(()=>{
-  if(index>=YEARS.length-1){clearInterval(clock);clock=null;return;}
-  index++;
-  draw();
- },1400);
+ clock=setInterval(()=>{if(index>=MONTHS-1){clearInterval(clock);clock=null;return;}index++;draw();},70);
 }
-$("timeSlider").addEventListener("input",e=>{
- index=Number(e.target.value);
- draw();
- if(clock){clearInterval(clock);clock=null;startAnimation();}
-});
+$("timeSlider").addEventListener("input",e=>{index=Number(e.target.value);draw();if(clock){clearInterval(clock);clock=null;startAnimation();}});
 window.addEventListener("resize",draw);
-draw();
-startAnimation();
+draw();startAnimation();
