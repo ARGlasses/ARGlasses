@@ -7,23 +7,22 @@ function totalAt(i){const year=2024+Math.floor(i/12),month=i%12,tot={s:0,a:0,r:0
 function draw(){
  const node=$("salesChart");if(!node)return;
  const w=Math.max(320,node.clientWidth||720),h=Math.max(250,node.clientHeight||420);
- const totals=totalAt(index),year=2024+Math.floor(index/12),month=index%12;
+ const year=2024+Math.floor(index/12),month=index%12;
  const vals=Object.keys(DATA).map(y=>{const yr=+y,progress=yr<year?1:yr===year?(month+1)/12:0;return {year:yr,s:DATA[yr].s*progress,a:DATA[yr].a*progress,r:DATA[yr].r*progress};});
- const max=Math.max(...vals.map(v=>v.s+v.a+v.r),1)*1.1,left=56,right=12,top=22,bottom=38,iw=w-left-right,ih=h-top-bottom;
- const band=iw/7,bw=band*.62,scale=ih/max;
+ const max=Math.max(...Object.values(DATA).map(v=>v.s+v.a+v.r),1)*1.08,left=48,right=40,top=14,bottom=12,iw=w-left-right,ih=h-top-bottom;
+ const row=ih/7,bh=Math.min(row*.58,28),scale=iw/max;
  let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" role="presentation">';
- for(let t=0;t<=5;t++){const v=max*t/5,y=top+ih-v*scale;svg+='<line x1="'+left+'" y1="'+y+'" x2="'+(w-right)+'" y2="'+y+'" stroke="#dce9ed" stroke-dasharray="3 4"/><text x="'+(left-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="10" fill="#6c858d">'+v.toFixed(0)+'M</text>';}
- vals.forEach((v,i)=>{let x=left+i*band+(band-bw)/2,base=top+ih;["s","a","r"].forEach(k=>{const ht=v[k]*scale;base-=ht;svg+='<rect x="'+x+'" y="'+base+'" width="'+bw+'" height="'+Math.max(0,ht)+'" rx="2" fill="'+COLORS[k]+'" opacity="'+(v.year===year?1:.78)+'"/>';});svg+='<text x="'+(x+bw/2)+'" y="'+(h-12)+'" text-anchor="middle" font-size="11" fill="#526c74">'+v.year+'</text>';});
- svg+='<line x1="'+(left+(year-2024)*band+band/2)+'" y1="'+top+'" x2="'+(left+(year-2024)*band+band/2)+'" y2="'+(top+ih)+'" stroke="#004f88" stroke-dasharray="4 4" opacity=".6"/>';
+ for(let t=0;t<=5;t++){const v=max*t/5,x=left+v*scale;svg+='<line x1="'+x+'" y1="'+top+'" x2="'+x+'" y2="'+(h-bottom)+'" stroke="#dce9ed" stroke-dasharray="3 4"/><text x="'+x+'" y="'+(h-1)+'" text-anchor="middle" font-size="10" fill="#6c858d">'+v.toFixed(0)+'M</text>';}
+ vals.forEach((v,i)=>{const y=top+i*row+(row-bh)/2;svg+='<text x="'+(left-9)+'" y="'+(y+bh*.68)+'" text-anchor="end" font-size="11" font-weight="'+(v.year===year?700:400)+'" fill="'+(v.year===year?"#004f88":"#526c74")+'">'+v.year+'</text>';let x=left;["s","a","r"].forEach(k=>{const bw=v[k]*scale;svg+='<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,bw)+'" height="'+bh+'" rx="3" fill="'+COLORS[k]+'" opacity="'+(v.year===year?1:.78)+'"/>';x+=bw;});if(x>left+2)svg+='<text x="'+(x+6)+'" y="'+(y+bh*.68)+'" font-size="10" fill="#526c74">'+(v.s+v.a+v.r).toFixed(1)+'M</text>';});
  svg+='</svg>';node.innerHTML=svg;
- $("chartDate").textContent=MONTHS[month]+" "+year;$("yearText").textContent=year;$("periodValue").textContent=MONTHS[month].slice(0,3)+" "+year;$("timeSlider").value=index;
- const sum=totals.s+totals.a+totals.r;$("regionValue").textContent=sum.toFixed(1)+"M";
+ const totals=totalAt(index);$("chartDate").textContent=MONTHS[month]+" "+year;$("yearText").textContent=year;$("periodValue").textContent=MONTHS[month].slice(0,3)+" "+year;$("timeSlider").value=index;
+ $("regionValue").textContent=(totals.s+totals.a+totals.r).toFixed(1)+"M";
  const rows=[["DISPLAY-LESS",totals.s,COLORS.s],["AI* / MODELLED",totals.a,COLORS.a],["OST / AR",totals.r,COLORS.r]],mx=Math.max(...rows.map(r=>r[1]),.01);
  $("regionBars").innerHTML=rows.map(r=>'<div class="bar-row"><span>'+r[0]+'</span><i><b style="width:'+Math.max(2,r[1]/mx*100)+'%;background:'+r[2]+'"></b></i><b>'+r[1].toFixed(1)+'M</b></div>').join("");
  $("insight").textContent="Cumulative modelled shipment volume through "+MONTHS[month].toLowerCase()+" "+year+". Forecast years between published benchmark points are interpolated; category definitions overlap and are not additive.";
 }
 function pause(){if(clock)clearInterval(clock);clock=null;playing=false;$("playChart").textContent="▶ Play";$("playChart").setAttribute("aria-label","Play chart animation");}
-function play(){if(clock)clearInterval(clock);clock=setInterval(()=>{index=index>=83?0:index+1;draw();},750);playing=true;$("playChart").textContent="Ⅱ Pause";$("playChart").setAttribute("aria-label","Pause chart animation");}
+function play(){if(clock)clearInterval(clock);clock=setInterval(()=>{index=index>=83?0:index+1;draw();},180);playing=true;$("playChart").textContent="Ⅱ Pause";$("playChart").setAttribute("aria-label","Pause chart animation");}
 $("playChart").addEventListener("click",()=>playing?pause():play());
 $("timeSlider").addEventListener("input",e=>{index=Number(e.target.value);draw();});
 window.addEventListener("resize",draw);draw();play();
