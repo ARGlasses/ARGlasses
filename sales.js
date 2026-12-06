@@ -27,6 +27,32 @@ const START_YEAR=2011,START_MONTH=10,END_YEAR=2035,END_MONTH=11;
 const MONTHS=(END_YEAR-START_YEAR)*12+(END_MONTH-START_MONTH)+1;
 let index=0,clock=null,sliderRevealTimer=null;
 const $=id=>document.getElementById(id);
+const barRows=new Map();
+function createBarRows(){
+ const node=$("salesChart");
+ node.innerHTML="";
+ TYPES.forEach(type=>{
+  const row=document.createElement("div");
+  row.className="tech-bar-row";
+  row.setAttribute("role","listitem");
+  row.style.setProperty("--bar-colour",type.color);
+  const label=document.createElement("div");
+  label.className="tech-bar-label";
+  const name=document.createElement("b");
+  name.textContent=type.name;
+  const detail=document.createElement("small");
+  detail.textContent=type.detail;
+  label.append(name,detail);
+  const track=document.createElement("div");
+  track.className="tech-bar-track";
+  const fill=document.createElement("i");
+  track.append(fill);
+  const value=document.createElement("strong");
+  row.append(label,track,value);
+  node.append(row);
+  barRows.set(type.name,{row,fill,value});
+ });
+}
 function monthFrame(i){
  const absolute=START_YEAR*12+START_MONTH+i,year=Math.floor(absolute/12),month=absolute%12;
  const point=year+month/12;
@@ -41,7 +67,14 @@ function draw(){
  const sorted=TYPES.map((type,i)=>({...type,value:frame.values[i]})).sort((a,b)=>b.value-a.value);
  const node=$("salesChart"),max=Math.max(...ANCHORS.flatMap(y=>y.values))*1.12;
  const rowHeight=Math.max(36,(node.clientHeight-40)/6);
- node.innerHTML=sorted.map((item,rank)=>'<div class="tech-bar-row" style="height:'+rowHeight+'px;transform:translateY('+(rank*(rowHeight+8))+'px);--bar-colour:'+item.color+'"><div class="tech-bar-label"><b>'+item.name+'</b><small>'+item.detail+'</small></div><div class="tech-bar-track"><i style="width:'+(item.value/max*100)+'%"></i></div><strong>'+item.value.toFixed(2)+'M</strong></div>').join("");
+ sorted.forEach((item,rank)=>{
+  const parts=barRows.get(item.name);
+  parts.row.style.height=rowHeight+"px";
+  parts.row.style.transform="translate3d(0,"+(rank*(rowHeight+8))+"px,0)";
+  parts.row.style.zIndex=String(TYPES.length-rank);
+  parts.fill.style.width=(item.value/max*100)+"%";
+  parts.value.textContent=item.value.toFixed(2)+"M";
+ });
  const yearLabel=String(frame.year);
  $("chartDate").textContent="ANNUALISED SHIPMENTS · "+yearLabel;
  $("yearText").textContent=yearLabel;
@@ -52,8 +85,8 @@ function draw(){
 }
 function startAnimation(){
  if(clock)clearInterval(clock);
- clock=setInterval(()=>{if(index>=MONTHS-1){clearInterval(clock);clock=null;return;}index++;draw();},70);
+ clock=setInterval(()=>{if(index>=MONTHS-1){clearInterval(clock);clock=null;return;}index++;draw();},95);
 }
 $("timeSlider").addEventListener("input",e=>{index=Number(e.target.value);draw();if(clock){clearInterval(clock);clock=null;startAnimation();}});
 window.addEventListener("resize",draw);
-draw();startAnimation();
+createBarRows();draw();startAnimation();
