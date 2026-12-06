@@ -1,63 +1,29 @@
-import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm";
-
-const GLOBAL={2024:{s:2.7,a:2.1,r:.55},2025:{s:9.6,a:8.7,r:.6},2026:{s:13.6,a:15,r:3.0},2027:{s:16.2,a:20,r:4.23},2028:{s:19.3,a:25,r:5.97},2029:{s:22.9,a:30,r:8.43},2030:{s:27.3,a:35,r:12.2}};
+const DATA={2024:{s:2.7,a:2.1,r:.55},2025:{s:9.6,a:8.7,r:.6},2026:{s:13.6,a:15,r:3},2027:{s:16.2,a:20,r:4.23},2028:{s:19.3,a:25,r:5.97},2029:{s:22.9,a:30,r:8.43},2030:{s:27.3,a:35,r:12.2}};
 const COLORS={s:"#20d9ff",a:"#c66cff",r:"#42f5a7"};
-const NAMES={s:"DISPLAY-LESS GLASSES",a:"AI GLASSES / MODELLED",r:"OST DISPLAY / AR"};
-const months=["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"];
-const $=s=>document.querySelector(s);
-let monthIndex=0,timer=null,playing=true;
-const fmt=v=>v.toFixed(1)+"M";
-const annual=Object.keys(GLOBAL).map(Number);
-const shipment=(year,key)=>GLOBAL[year][key];
-function monthlyValue(year,key){
- const start=GLOBAL[year][key],end=GLOBAL[Math.min(2030,year+1)][key];
- return year===2030?start:start+(end-start)*((monthIndex%12)/11);
-}
-function totalsAt(index){
- let totals={s:0,a:0,r:0};
- const y=2024+Math.floor(index/12),m=index%12;
- for(let year=2024;year<y;year++)for(const k of Object.keys(totals))totals[k]+=GLOBAL[year][k];
- for(const k of Object.keys(totals))totals[k]+=GLOBAL[y][k]*(m+1)/12;
- return totals;
-}
+const MONTHS=["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"];
+let index=0,playing=false,clock=null;
+const $=id=>document.getElementById(id);
+function totalAt(i){const year=2024+Math.floor(i/12),month=i%12,tot={s:0,a:0,r:0};for(let y=2024;y<year;y++)Object.keys(tot).forEach(k=>tot[k]+=DATA[y][k]);Object.keys(tot).forEach(k=>tot[k]+=DATA[year][k]*(month+1)/12);return tot;}
 function draw(){
- const node=$("#salesChart"),w=node.clientWidth,h=node.clientHeight;
- if(!w||!h)return;
- const currentYear=2024+Math.floor(monthIndex/12),currentMonth=monthIndex%12;
- const allYears=annual.map(year=>{
-  const completed=year<currentYear,active=year===currentYear;
-  const factor=completed?1:active?(currentMonth+1)/12:0;
-  return {year,s:GLOBAL[year].s*factor,a:GLOBAL[year].a*factor,r:GLOBAL[year].r*factor,shown:factor>0};
- });
- const max=d3.max(allYears,d=>d.s+d.a+d.r)||1;
- const margin={top:22,right:14,bottom:37,left:58};
- const iw=w-margin.left-margin.right,ih=h-margin.top-margin.bottom;
- const svg=d3.select(node).selectAll("svg").data([null]).join("svg").attr("viewBox",`0 0 ${w} ${h}`).attr("role","presentation");
- svg.selectAll("*").remove();
- const g=svg.append("g").attr("transform",`translate(${margin.left},${margin.top})`);
- const x=d3.scaleBand().domain(annual).range([0,iw]).padding(.24);
- const y=d3.scaleLinear().domain([0,max*1.08]).nice(5).range([ih,0]);
- g.append("g").attr("class","chart-grid").call(d3.axisLeft(y).ticks(5).tickSize(-iw).tickFormat(d=>d+"M"));
- g.append("g").attr("class","chart-yaxis").call(d3.axisLeft(y).ticks(5).tickFormat(d=>d+"M"));
- g.append("g").attr("class","chart-xaxis").attr("transform",`translate(0,${ih})`).call(d3.axisBottom(x).tickFormat(d=>d));
- const stack=d3.stack().keys(["s","a","r"])(allYears);
- g.selectAll(".series").data(stack).join("g").attr("class",d=>"series series-"+d.key).attr("fill",d=>COLORS[d.key])
-  .selectAll("rect").data(d=>d.map((v,i)=>({...v,data:allYears[i]}))).join("rect")
-  .attr("x",d=>x(d.data.year)).attr("width",x.bandwidth()).attr("y",d=>y(d[1])).attr("height",d=>Math.max(0,y(d[0])-y(d[1]))).attr("rx",2)
-  .attr("opacity",d=>d.data.year===currentYear?1:.78);
- g.append("line").attr("class","current-line").attr("x1",x(currentYear)+x.bandwidth()/2).attr("x2",x(currentYear)+x.bandwidth()/2).attr("y1",0).attr("y2",ih);
- const total=totalsAt(monthIndex),yearTotal=total.s+total.a+total.r;
- $("#yearText").textContent=currentYear;$("#chartDate").textContent=months[currentMonth]+" "+currentYear;$("#periodValue").textContent=months[currentMonth].slice(0,3)+" "+currentYear;
- $("#regionValue").textContent=fmt(yearTotal);
- const rows=[["DISPLAY-LESS",total.s,COLORS.s],["AI* / MODELLED",total.a,COLORS.a],["OST / AR",total.r,COLORS.r]],mx=Math.max(...rows.map(r=>r[1]),.1);
- $("#regionBars").innerHTML=rows.map(r=>'<div class="bar-row"><span>'+r[0]+'</span><i><b style="width:'+Math.max(2,r[1]/mx*100)+'%;background:'+r[2]+'"></b></i><b>'+fmt(r[1])+'</b></div>').join("");
- $("#insight").textContent="Cumulative modelled shipment volume through "+months[currentMonth].toLowerCase()+" "+currentYear+". Annual totals are interpolated between benchmark years for the monthly animation.";
- $("#timeSlider").value=monthIndex;
+ const node=$("salesChart");if(!node)return;
+ const w=Math.max(320,node.clientWidth||720),h=Math.max(250,node.clientHeight||420);
+ const totals=totalAt(index),year=2024+Math.floor(index/12),month=index%12;
+ const vals=Object.keys(DATA).map(y=>{const yr=+y,progress=yr<year?1:yr===year?(month+1)/12:0;return {year:yr,s:DATA[yr].s*progress,a:DATA[yr].a*progress,r:DATA[yr].r*progress};});
+ const max=Math.max(...vals.map(v=>v.s+v.a+v.r),1)*1.1,left=56,right=12,top=22,bottom=38,iw=w-left-right,ih=h-top-bottom;
+ const band=iw/7,bw=band*.62,scale=ih/max;
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" role="presentation">';
+ for(let t=0;t<=5;t++){const v=max*t/5,y=top+ih-v*scale;svg+='<line x1="'+left+'" y1="'+y+'" x2="'+(w-right)+'" y2="'+y+'" stroke="#dce9ed" stroke-dasharray="3 4"/><text x="'+(left-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="10" fill="#6c858d">'+v.toFixed(0)+'M</text>';}
+ vals.forEach((v,i)=>{let x=left+i*band+(band-bw)/2,base=top+ih;["s","a","r"].forEach(k=>{const ht=v[k]*scale;base-=ht;svg+='<rect x="'+x+'" y="'+base+'" width="'+bw+'" height="'+Math.max(0,ht)+'" rx="2" fill="'+COLORS[k]+'" opacity="'+(v.year===year?1:.78)+'"/>';});svg+='<text x="'+(x+bw/2)+'" y="'+(h-12)+'" text-anchor="middle" font-size="11" fill="#526c74">'+v.year+'</text>';});
+ svg+='<line x1="'+(left+(year-2024)*band+band/2)+'" y1="'+top+'" x2="'+(left+(year-2024)*band+band/2)+'" y2="'+(top+ih)+'" stroke="#004f88" stroke-dasharray="4 4" opacity=".6"/>';
+ svg+='</svg>';node.innerHTML=svg;
+ $("chartDate").textContent=MONTHS[month]+" "+year;$("yearText").textContent=year;$("periodValue").textContent=MONTHS[month].slice(0,3)+" "+year;$("timeSlider").value=index;
+ const sum=totals.s+totals.a+totals.r;$("regionValue").textContent=sum.toFixed(1)+"M";
+ const rows=[["DISPLAY-LESS",totals.s,COLORS.s],["AI* / MODELLED",totals.a,COLORS.a],["OST / AR",totals.r,COLORS.r]],mx=Math.max(...rows.map(r=>r[1]),.01);
+ $("regionBars").innerHTML=rows.map(r=>'<div class="bar-row"><span>'+r[0]+'</span><i><b style="width:'+Math.max(2,r[1]/mx*100)+'%;background:'+r[2]+'"></b></i><b>'+r[1].toFixed(1)+'M</b></div>').join("");
+ $("insight").textContent="Cumulative modelled shipment volume through "+MONTHS[month].toLowerCase()+" "+year+". Forecast years between published benchmark points are interpolated; category definitions overlap and are not additive.";
 }
-function step(){if(monthIndex>=83){monthIndex=0;}else monthIndex++;draw();}
-function play(){if(timer)clearInterval(timer);timer=setInterval(step,650);playing=true;$("#playChart").textContent="Ⅱ Pause";$("#playChart").setAttribute("aria-label","Pause chart animation");}
-function pause(){if(timer)clearInterval(timer);timer=null;playing=false;$("#playChart").textContent="▶ Play";$("#playChart").setAttribute("aria-label","Play chart animation");}
-$("#playChart").addEventListener("click",()=>playing?pause():play());
-$("#timeSlider").addEventListener("input",e=>{monthIndex=+e.target.value;draw();});
-window.addEventListener("resize",draw);
-draw();play();
+function pause(){if(clock)clearInterval(clock);clock=null;playing=false;$("playChart").textContent="▶ Play";$("playChart").setAttribute("aria-label","Play chart animation");}
+function play(){if(clock)clearInterval(clock);clock=setInterval(()=>{index=index>=83?0:index+1;draw();},750);playing=true;$("playChart").textContent="Ⅱ Pause";$("playChart").setAttribute("aria-label","Pause chart animation");}
+$("playChart").addEventListener("click",()=>playing?pause():play());
+$("timeSlider").addEventListener("input",e=>{index=Number(e.target.value);draw();});
+window.addEventListener("resize",draw);draw();play();
