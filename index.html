@@ -2240,7 +2240,20 @@
             logo.classList.add('logo-intro-spin');
           }
         }
-        // Also spin the header logo when a comparison panel's Clear selection button is used.
+        // Spin the homepage header logo once when the homepage finishes loading or refreshing.
+  window.addEventListener('load', () => {
+    if (window.matchMedia('(min-width: 769px)').matches &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const logo = document.querySelector('#navbar .logo img');
+      if (logo) {
+        logo.classList.remove('logo-intro-spin');
+        void logo.offsetWidth;
+        logo.classList.add('logo-intro-spin');
+      }
+    }
+  }, { once: true });
+
+  // Also spin the header logo when a comparison panel's Clear selection button is used.
         document.addEventListener('click', event => {
           const clearSelectionButton = event.target.closest('button');
           if (clearSelectionButton && clearSelectionButton.textContent.trim().toLowerCase() === 'clear selection') {
