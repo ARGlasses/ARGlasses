@@ -329,3 +329,16 @@ html body:has(main#sales-top) #navbar .nav-inner {
  .tech-bar-track{height:12px}
  .tech-bar-row>strong{font-size:.61rem}
 }
+
+
+/* Keep the shipment unit attached to its number as values gain digits. */
+.tech-bar-row{grid-template-columns:minmax(145px,220px) minmax(60px,1fr) 58px}
+.tech-bar-row>strong{white-space:nowrap;min-width:58px}
+@media(max-width:900px){
+  .tech-bar-row{grid-template-columns:minmax(115px,170px) minmax(35px,1fr) 54px}
+  .tech-bar-row>strong{min-width:54px}
+}
+@media(max-width:600px){
+  .tech-bar-row{grid-template-columns:minmax(108px,42%) minmax(24px,1fr) 50px}
+  .tech-bar-row>strong{min-width:50px}
+}
