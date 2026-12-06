@@ -17,11 +17,11 @@ const ANCHORS=[
  {year:2035,values:[19.0,11.5,2.4,10.3,3.5]}
 ];
 const TYPES=[
- {name:"AR Glasses",detail:"Spatial AR overlays.",color:"#087f68"},
- {name:"AI Glasses with a Display",detail:"AI information at a glance.",color:"#a66bd1"},
- {name:"Personal Display Glasses",detail:"Private virtual screens.",color:"#e0a34b"},
- {name:"AI Smart Glasses (No Display)",detail:"Camera, voice and AI.",color:"#7185d8"},
- {name:"Enterprise and Assisted-Reality Glasses",detail:"Hands-free work guidance.",color:"#46a88a"}
+ {name:"AR Glasses",detail:"Spatial AR.",color:"#087f68"},
+ {name:"AI Glasses with a Display",detail:"AI display.",color:"#a66bd1"},
+ {name:"Personal Display Glasses",detail:"Virtual screens.",color:"#e0a34b"},
+ {name:"AI Smart Glasses (No Display)",detail:"Camera + voice AI.",color:"#7185d8"},
+ {name:"Enterprise and Assisted-Reality Glasses",detail:"Work assistance.",color:"#46a88a"}
 ];
 const START_YEAR=2011,START_MONTH=10,END_YEAR=2035,END_MONTH=11;
 const MONTHS=(END_YEAR-START_YEAR)*12+(END_MONTH-START_MONTH)+1;
