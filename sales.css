@@ -366,6 +366,7 @@ html body:has(main#sales-top) #navbar .nav-inner {
 .chart-panel .sales-year-counter b{font-size:1.05rem;line-height:1;color:#244b59;font-variant-numeric:tabular-nums}
 
 
-/* Keep the timeline slider hidden until the final animated bar transition settles. */
-.chart-controls .year-control input{visibility:hidden;opacity:0;pointer-events:none;transition:opacity .2s ease}
-.chart-controls.is-ready .year-control input{visibility:visible;opacity:1;pointer-events:auto}
+/* Hide the entire year-control box until the final animated bar transition settles. */
+.chart-controls{visibility:hidden;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.chart-controls.is-ready{visibility:visible;opacity:1;pointer-events:auto}
+.chart-controls .year-control input{transition:opacity .2s ease}
