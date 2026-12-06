@@ -1,33 +1,54 @@
-const DATA={2024:{s:2.7,a:2.1,r:.55},2025:{s:9.6,a:8.7,r:.6},2026:{s:13.6,a:15,r:3},2027:{s:16.2,a:20,r:4.23},2028:{s:19.3,a:25,r:5.97},2029:{s:22.9,a:30,r:8.43},2030:{s:27.3,a:35,r:12.2}};
-const COLORS={s:"#20d9ff",a:"#c66cff",r:"#42f5a7"};
-const MONTHS=["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"];
+// Directional annual shipment scenario for technology-equipped eyewear only.
+// Categories are grouped by primary product function to avoid double-counting.
+const YEARS=[
+ {year:2024,values:[2.1,1.1,.15,.75,.30,.08]},
+ {year:2025,values:[4.4,2.3,.35,1.0,.38,.15]},
+ {year:2026,values:[7.5,4.0,.8,1.3,.5,.35]},
+ {year:2027,values:[8.8,5.1,1.6,1.5,.7,.75]},
+ {year:2028,values:[9.0,5.8,3.0,1.7,.95,1.5]},
+ {year:2029,values:[8.5,6.0,5.2,1.8,1.3,2.8]},
+ {year:2030,values:[7.5,5.8,8.0,1.9,1.8,4.8]}
+];
+const TYPES=[
+ {name:"Audio-first smart glasses",detail:"Speakers, microphones and phone-connected features; no display.",color:"#28b7d5"},
+ {name:"Camera + AI smart glasses",detail:"Cameras, voice assistants and AI features; no display.",color:"#7185d8"},
+ {name:"AI glasses with a display",detail:"In-lens or compact HUD information with AI assistance.",color:"#a66bd1"},
+ {name:"Personal display glasses",detail:"Private virtual screens for media, gaming and work.",color:"#e0a34b"},
+ {name:"Enterprise assisted-reality",detail:"Hands-free work instructions, remote support and industrial overlays.",color:"#46a88a"},
+ {name:"Optical see-through AR",detail:"Spatially anchored digital objects and interactive real-world overlays.",color:"#087f68"}
+];
 let index=0,clock=null;
 const $=id=>document.getElementById(id);
-function totalAt(i){const year=2024+Math.floor(i/12),month=i%12,tot={s:0,a:0,r:0};for(let y=2024;y<year;y++)Object.keys(tot).forEach(k=>tot[k]+=DATA[y][k]);Object.keys(tot).forEach(k=>tot[k]+=DATA[year][k]*(month+1)/12);return tot;}
 function draw(){
- const node=$("salesChart");if(!node)return;
- const w=Math.max(320,node.clientWidth||720),h=Math.max(250,node.clientHeight||420);
- const year=2024+Math.floor(index/12),month=index%12;
- const vals=Object.keys(DATA).map(y=>{const yr=+y,progress=yr<year?1:yr===year?(month+1)/12:0;return {year:yr,s:DATA[yr].s*progress,a:DATA[yr].a*progress,r:DATA[yr].r*progress};});
- const max=Math.max(...Object.values(DATA).map(v=>v.s+v.a+v.r),1)*1.08,left=48,right=40,top=14,bottom=12,iw=w-left-right,ih=h-top-bottom;
- const row=ih/7,bh=Math.min(row*.58,28),scale=iw/max;
- let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" role="presentation">';
- for(let t=0;t<=5;t++){const v=max*t/5,x=left+v*scale;svg+='<line x1="'+x+'" y1="'+top+'" x2="'+x+'" y2="'+(h-bottom)+'" stroke="#dce9ed" stroke-dasharray="3 4"/><text x="'+x+'" y="'+(h-1)+'" text-anchor="middle" font-size="10" fill="#6c858d">'+v.toFixed(0)+'M</text>';}
- vals.forEach((v,i)=>{const y=top+i*row+(row-bh)/2;svg+='<text x="'+(left-9)+'" y="'+(y+bh*.68)+'" text-anchor="end" font-size="11" font-weight="'+(v.year===year?700:400)+'" fill="'+(v.year===year?"#004f88":"#526c74")+'">'+v.year+'</text>';let x=left;["s","a","r"].forEach(k=>{const bw=v[k]*scale;svg+='<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,bw)+'" height="'+bh+'" rx="3" fill="'+COLORS[k]+'" opacity="'+(v.year===year?1:.78)+'"/>';x+=bw;});if(x>left+2)svg+='<text x="'+(x+6)+'" y="'+(y+bh*.68)+'" font-size="10" fill="#526c74">'+(v.s+v.a+v.r).toFixed(1)+'M</text>';});
- svg+='</svg>';node.innerHTML=svg;
- const totals=totalAt(index);$("chartDate").textContent=MONTHS[month]+" "+year;$("yearText").textContent=year;$("periodValue").textContent=MONTHS[month].slice(0,3)+" "+year;$("timeSlider").value=index;
- $("regionValue").textContent=(totals.s+totals.a+totals.r).toFixed(1)+"M";
- const rows=[["DISPLAY-LESS",totals.s,COLORS.s],["AI* / MODELLED",totals.a,COLORS.a],["OST / AR",totals.r,COLORS.r]],mx=Math.max(...rows.map(r=>r[1]),.01);
- $("regionBars").innerHTML=rows.map(r=>'<div class="bar-row"><span>'+r[0]+'</span><i><b style="width:'+Math.max(2,r[1]/mx*100)+'%;background:'+r[2]+'"></b></i><b>'+r[1].toFixed(1)+'M</b></div>').join("");
- $("insight").textContent="Cumulative modelled shipment volume through "+MONTHS[month].toLowerCase()+" "+year+". Forecast years between published benchmark points are interpolated; category definitions overlap and are not additive.";
+ const frame=YEARS[index],total=frame.values.reduce((a,b)=>a+b,0);
+ const sorted=TYPES.map((type,i)=>({...type,value:frame.values[i],i})).sort((a,b)=>b.value-a.value);
+ const node=$("salesChart");
+ const max=Math.max(...YEARS.flatMap(y=>y.values))*1.12;
+ node.innerHTML=sorted.map((item,rank)=>'<div class="tech-bar-row" style="--rank:'+rank+';--bar-colour:'+item.color+'"><div class="tech-bar-label"><b>'+item.name+'</b><small>'+item.detail+'</small></div><div class="tech-bar-track"><i style="width:'+(item.value/max*100)+'%"></i></div><strong>'+item.value.toFixed(1)+'M</strong></div>').join("");
+ $("chartDate").textContent="ANNUAL SHIPMENTS · "+frame.year;
+ $("yearText").textContent=frame.year;
+ $("periodValue").textContent=frame.year;
+ $("timeSlider").value=index;
+ $("regionValue").textContent=total.toFixed(1)+"M";
+ const ar=frame.values[5],share=ar/total*100;
+ $("regionBars").innerHTML='<div class="bar-row"><span>AR SHARE</span><i><b style="width:'+share+'%;background:#087f68"></b></i><b>'+share.toFixed(0)+'%</b></div><div class="bar-row"><span>AI + SMART</span><i><b style="width:'+((frame.values[0]+frame.values[1])/total*100)+'%;background:#7185d8"></b></i><b>'+((frame.values[0]+frame.values[1])/total*100).toFixed(0)+'%</b></div>';
+ $("insight").textContent="Optical see-through AR rises from "+YEARS[0].values[5].toFixed(1)+"M to "+ar.toFixed(1)+"M annual shipments in this scenario. Bars reorder by category sales each year.";
+ $("regionName").textContent="GLOBAL TOTAL";
+ $("regionLabel").textContent="MODELLED ANNUAL SHIPMENTS";
 }
 function startAnimation(){
  if(clock)clearInterval(clock);
  clock=setInterval(()=>{
-  if(index>=83){clearInterval(clock);clock=null;return;}
+  if(index>=YEARS.length-1){clearInterval(clock);clock=null;return;}
   index++;
   draw();
- },180);
+ },1400);
 }
-$("timeSlider").addEventListener("input",e=>{index=Number(e.target.value);draw();});
-window.addEventListener("resize",draw);draw();startAnimation();
+$("timeSlider").addEventListener("input",e=>{
+ index=Number(e.target.value);
+ draw();
+ if(clock){clearInterval(clock);clock=null;startAnimation();}
+});
+window.addEventListener("resize",draw);
+draw();
+startAnimation();
