@@ -43,10 +43,10 @@ function draw(){
  const node=$("salesChart"),max=Math.max(...ANCHORS.flatMap(y=>y.values))*1.12;
  const rowHeight=Math.max(36,(node.clientHeight-40)/6);
  node.innerHTML=sorted.map((item,rank)=>'<div class="tech-bar-row" style="height:'+rowHeight+'px;transform:translateY('+(rank*(rowHeight+8))+'px);--bar-colour:'+item.color+'"><div class="tech-bar-label"><b>'+item.name+'</b><small>'+item.detail+'</small></div><div class="tech-bar-track"><i style="width:'+(item.value/max*100)+'%"></i></div><strong>'+item.value.toFixed(2)+'M</strong></div>').join("");
- const date=new Date(frame.year,frame.month).toLocaleString("en-GB",{month:"short",year:"numeric"});
- $("chartDate").textContent="ANNUALISED SHIPMENTS · "+date.toUpperCase();
- $("yearText").textContent=date;
- $("periodValue").textContent=date;
+ const yearLabel=String(frame.year);
+ $("chartDate").textContent="ANNUALISED SHIPMENTS · "+yearLabel;
+ $("yearText").textContent=yearLabel;
+ $("periodValue").textContent=yearLabel;
  $("timeSlider").value=index;
  $("regionValue").textContent=total.toFixed(2)+"M";
  const ar=frame.values[5],share=total?ar/total*100:0;
