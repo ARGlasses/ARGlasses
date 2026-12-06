@@ -144,7 +144,7 @@
 <div class="footer-bottom"><small>&copy; 2026 ARglasses.com • All rights reserved</small></div>
 </footer>
 <script>
-window.addEventListener("DOMContentLoaded",function(){const mount=document.getElementById("site-header");fetch("./header.html?v=12").then(r=>r.text()).then(html=>{mount.innerHTML=html;const logoLink=mount.querySelector("[data-brand-home]");if(logoLink){logoLink.style.setProperty("color","#fff","important");logoLink.addEventListener("click",function(event){if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;event.preventDefault();const logo=logoLink.querySelector("img");if(logo){logo.classList.remove("logo-intro-spin");void logo.offsetWidth;logo.classList.add("logo-intro-spin");}window.setTimeout(function(){window.location.assign(logoLink.href);},850);});}if(typeof window.__initHeader==="function")window.__initHeader();});});
+window.addEventListener("DOMContentLoaded",function(){const mount=document.getElementById("site-header");fetch("./header.html?v=12").then(r=>r.text()).then(html=>{mount.innerHTML=html;const logoLink=mount.querySelector("[data-brand-home]");if(logoLink){logoLink.style.setProperty("color","#fff","important");}if(typeof window.__initHeader==="function")window.__initHeader();});});
 </script>
 <script src="./products-data.js"></script>
   <script src="./database.js" defer></script>
