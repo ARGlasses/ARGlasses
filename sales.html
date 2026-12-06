@@ -59,20 +59,19 @@
       </div>
     </section>
 
-    <section class="sales-dashboard" aria-label="Interactive global sales map">
-      <div class="sales-map-panel">
-        <div class="map-title"><b id="metricTitle">SMART GLASSES / COUNTRY VIEW</b><span id="mapStatus">LOADING WORLD BOUNDARIES…</span></div>
-        <div id="worldMap" class="real-map" role="img" aria-label="Interactive world country sales map"></div>
-        <div id="mapTip" class="map-tip" hidden></div>
+    <section class="sales-dashboard chart-dashboard" aria-label="Animated cumulative global glasses sales bar chart">
+      <div class="sales-map-panel chart-panel">
+        <div class="map-title"><b>CUMULATIVE GLOBAL GLASSES SHIPMENTS</b><span id="chartDate">JANUARY 2024</span></div>
+        <div id="salesChart" class="sales-chart" role="img" aria-label="Stacked bar chart showing cumulative shipments of display-less smart glasses, modelled AI glasses, and optical see-through glasses over time"></div>
+        <div class="chart-legend"><span><i style="background:#20d9ff"></i>DISPLAY-LESS</span><span><i style="background:#c66cff"></i>AI* / MODELLED</span><span><i style="background:#42f5a7"></i>OST DISPLAY / AR</span></div>
       </div>
-
-      <aside class="sales-side">
-        <h2 id="regionName">WORLD</h2>
-        <strong class="hero-number" id="regionValue">13.6M</strong>
-        <small id="regionLabel">SMART GLASSES SHIPMENTS / YEAR</small>
+      <aside class="sales-side chart-side">
+        <h2 id="regionName">GLOBAL TOTAL</h2>
+        <strong class="hero-number" id="regionValue">0.0M</strong>
+        <small id="regionLabel">CUMULATIVE SHIPMENTS TO DATE</small>
         <div class="region-bars" id="regionBars"></div>
-        <p class="insight" id="insight">Move across the map to inspect individual countries. Country values are directional modelled estimates.</p>
-
+        <div class="side-kpi"><span>ANIMATION PERIOD</span><b id="periodValue">JAN 2024</b><small>Monthly progression across 2024–2030</small></div>
+        <p class="insight" id="insight">Press play to watch cumulative shipments grow over time.</p>
       </aside>
     </section>
 
