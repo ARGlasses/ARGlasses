@@ -37,7 +37,7 @@ function monthFrame(i){
  return {year,month,values:left.values.map((v,k)=>v+(right.values[k]-v)*t)};
 }
 function draw(){
- const frame=monthFrame(index),total=frame.values.reduce((a,b)=>a+b,0);
+ const frame=monthFrame(index);
  const sorted=TYPES.map((type,i)=>({...type,value:frame.values[i]})).sort((a,b)=>b.value-a.value);
  const node=$("salesChart"),max=Math.max(...ANCHORS.flatMap(y=>y.values))*1.12;
  const rowHeight=Math.max(36,(node.clientHeight-40)/6);
@@ -47,9 +47,7 @@ function draw(){
  $("yearText").textContent=yearLabel;
  $("periodValue").textContent=yearLabel;
  $("timeSlider").value=index;
- const ar=frame.values[0],share=total?ar/total*100:0;
- $("regionBars").innerHTML='<div class="bar-row"><span>AR SHARE</span><i><b style="width:'+share+'%;background:#087f68"></b></i><b>'+share.toFixed(0)+'%</b></div><div class="bar-row"><span>AI + SMART</span><i><b style="width:'+(total?(frame.values[1]+frame.values[3])/total*100:0)+'%;background:#7185d8"></b></i><b>'+(total?(frame.values[0]+frame.values[1])/total*100:0).toFixed(0)+'%</b></div>';
- $("insight").textContent="AR glasses rise from the early market to "+ar.toFixed(2)+"M annualised shipments in this scenario. "+(ar===Math.max(...frame.values)?"AR glasses are the top-selling category at this point.":"Bars reorder by category sales each month.");
+
 }
 function startAnimation(){
  if(clock)clearInterval(clock);
