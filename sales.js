@@ -24,7 +24,8 @@ function draw(){
  const sorted=TYPES.map((type,i)=>({...type,value:frame.values[i],i})).sort((a,b)=>b.value-a.value);
  const node=$("salesChart");
  const max=Math.max(...YEARS.flatMap(y=>y.values))*1.12;
- node.innerHTML=sorted.map((item,rank)=>'<div class="tech-bar-row" style="--rank:'+rank+';--bar-colour:'+item.color+'"><div class="tech-bar-label"><b>'+item.name+'</b><small>'+item.detail+'</small></div><div class="tech-bar-track"><i style="width:'+(item.value/max*100)+'%"></i></div><strong>'+item.value.toFixed(1)+'M</strong></div>').join("");
+ const rowHeight=Math.max(36,(node.clientHeight-40)/6);
+ node.innerHTML=sorted.map((item,rank)=>'<div class="tech-bar-row" style="height:'+rowHeight+'px;transform:translateY('+(rank*(rowHeight+8))+'px);--bar-colour:'+item.color+'"><div class="tech-bar-label"><b>'+item.name+'</b><small>'+item.detail+'</small></div><div class="tech-bar-track"><i style="width:'+(item.value/max*100)+'%"></i></div><strong>'+item.value.toFixed(1)+'M</strong></div>').join("");
  $("chartDate").textContent="ANNUAL SHIPMENTS · "+frame.year;
  $("yearText").textContent=frame.year;
  $("periodValue").textContent=frame.year;
