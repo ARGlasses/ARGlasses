@@ -85,7 +85,7 @@ function draw(){
 }
 function startAnimation(){
  if(clock)clearInterval(clock);
- clock=setInterval(()=>{if(index>=MONTHS-1){clearInterval(clock);clock=null;return;}index++;draw();},190);
+ clock=setInterval(()=>{if(index>=MONTHS-1){clearInterval(clock);clock=null;return;}index++;draw();},152);
 }
 $("timeSlider").addEventListener("input",e=>{index=Number(e.target.value);draw();if(clock){clearInterval(clock);clock=null;startAnimation();}});
 window.addEventListener("resize",draw);
