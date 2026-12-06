@@ -303,7 +303,7 @@ html body:has(main#sales-top) #navbar .nav-inner {
 .chart-panel{background:#f7fafc!important;min-height:530px}
 .chart-panel:before{display:none}
 .tech-bars{position:absolute;inset:55px 24px 55px;display:flex;flex-direction:column;justify-content:space-around;gap:8px;overflow:visible}
-.tech-bar-row{position:absolute;left:0;right:0;top:0;height:calc((100% - 40px)/6);display:grid;grid-template-columns:minmax(145px,220px) minmax(80px,1fr) 43px;align-items:center;gap:12px;transform:translateY(calc(var(--rank) * (100% + 8px)));transition:transform .9s cubic-bezier(.2,.75,.25,1)}
+.tech-bar-row{position:absolute;left:0;right:0;top:0;display:grid;grid-template-columns:minmax(145px,220px) minmax(80px,1fr) 43px;align-items:center;gap:12px;transition:transform .9s cubic-bezier(.2,.75,.25,1)}
 .tech-bar-label{display:grid;gap:3px;min-width:0}
 .tech-bar-label b{font-size:.72rem;color:#244b59;line-height:1.2}
 .tech-bar-label small{font-size:.53rem;color:#84969c;line-height:1.25}
