@@ -1663,3 +1663,6 @@ html body a.shop-all-btn:focus {
 
 /* Keep the footer tagline the same grey across every page. */
 .professional-footer .footer-brand > p { color: #666 !important; }
+
+/* Standard brand wordmark colour on every page; Guide applies its own white treatment. */
+#navbar .logo a[data-brand-home] { color: #333 !important; }
