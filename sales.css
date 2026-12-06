@@ -494,8 +494,8 @@ html body:has(main#sales-top) #navbar .nav-inner {
     justify-self: end;
   }
   .tech-bars {
-    inset-left: 8px;
-    inset-right: 8px;
+    left: 8px;
+    right: 8px;
   }
   .tech-bar-row {
     grid-template-columns: minmax(0, 39%) minmax(0, 1fr) 44px;
@@ -517,7 +517,7 @@ html body:has(main#sales-top) #navbar .nav-inner {
     min-height: 430px;
   }
   .tech-bars {
-    inset-top: 44px;
-    inset-bottom: 43px;
+    top: 44px;
+    bottom: 43px;
   }
 }
