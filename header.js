@@ -75,6 +75,15 @@
     });
   }
 
+  // Non-home pages only navigate home from the brand link; the logo animation is reserved for homepage load/refresh.
+  document.addEventListener('click', (e) => {
+    const brandLink = e.target.closest('#navbar .logo a[data-brand-home]');
+    const currentPath = location.pathname.replace(/\\/+$/, '') || '/';
+    if (brandLink && currentPath !== '/' && currentPath !== '/index.html') {
+      e.stopImmediatePropagation();
+    }
+  }, { capture: true, passive: false });
+
   // ---------- Event wiring (click only) ----------
   function bindEvents() {
     if (window.__headerEventsBound) return;
