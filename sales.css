@@ -376,3 +376,7 @@ html body:has(main#sales-top) #navbar .nav-inner {
 .chart-panel .sales-year-counter{left:24px;right:auto;justify-content:flex-start}
 @media(max-width:900px){.chart-panel .sales-year-counter{left:14px}}
 @media(max-width:600px){.chart-panel .sales-year-counter{left:10px}}
+
+
+/* Raise the year counter one visual line while keeping its category-label alignment. */
+.chart-panel .sales-year-counter{bottom:75px}
