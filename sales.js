@@ -23,7 +23,7 @@ const TYPES=[
  {name:"AI Smart Glasses",color:"#7185d8"},
  {name:"Enterprise Glasses",color:"#46a88a"}
 ];
-const START_YEAR=2011,START_MONTH=10,END_YEAR=2035,END_MONTH=11;
+const START_YEAR=2020,START_MONTH=0,END_YEAR=2035,END_MONTH=11;
 const MONTHS=(END_YEAR-START_YEAR)*12+(END_MONTH-START_MONTH)+1;
 let index=0,clock=null,sliderRevealTimer=null;
 const $=id=>document.getElementById(id);
