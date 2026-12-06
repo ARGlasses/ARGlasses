@@ -370,3 +370,9 @@ html body:has(main#sales-top) #navbar .nav-inner {
 .chart-controls{visibility:hidden;opacity:0;pointer-events:none;transition:opacity .25s ease}
 .chart-controls.is-ready{visibility:visible;opacity:1;pointer-events:auto}
 .chart-controls .year-control input{transition:opacity .2s ease}
+
+
+/* Align the animated year counter with the left edge of the glasses-category labels. */
+.chart-panel .sales-year-counter{left:24px;right:auto;justify-content:flex-start}
+@media(max-width:900px){.chart-panel .sales-year-counter{left:14px}}
+@media(max-width:600px){.chart-panel .sales-year-counter{left:10px}}
