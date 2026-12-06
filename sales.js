@@ -25,7 +25,7 @@ const TYPES=[
 ];
 const START_YEAR=2011,START_MONTH=10,END_YEAR=2035,END_MONTH=11;
 const MONTHS=(END_YEAR-START_YEAR)*12+(END_MONTH-START_MONTH)+1;
-let index=0,clock=null;
+let index=0,clock=null,sliderRevealTimer=null;
 const $=id=>document.getElementById(id);
 function monthFrame(i){
  const absolute=START_YEAR*12+START_MONTH+i,year=Math.floor(absolute/12),month=absolute%12;
@@ -47,6 +47,7 @@ function draw(){
  $("yearText").textContent=yearLabel;
  $("periodValue").textContent=yearLabel;
  $("timeSlider").value=index;
+ if(index===MONTHS-1&&!sliderRevealTimer){sliderRevealTimer=setTimeout(()=>$("sliderControls").classList.add("is-ready"),1200);}
 
 }
 function startAnimation(){
