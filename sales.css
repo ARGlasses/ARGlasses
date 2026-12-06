@@ -271,3 +271,24 @@ html body:has(main#sales-top) #navbar .nav-inner {
   box-shadow: none !important;
   border: 0 !important;
 }
+
+/* Animated cumulative sales chart replacing the country map. */
+.chart-dashboard{grid-template-columns:minmax(0,1fr) 270px}
+.chart-panel{background:#f6fbfd;min-height:510px}
+.sales-chart{position:absolute;inset:40px 12px 55px;width:auto;height:auto}
+.sales-chart svg{width:100%;height:100%;display:block;overflow:visible}
+.chart-grid path{display:none}.chart-grid line{stroke:#dce9ed;stroke-dasharray:3 4}
+.chart-grid text,.chart-yaxis text,.chart-xaxis text{font-family:Poppins,sans-serif;font-size:10px;fill:#6c858d}
+.chart-yaxis path,.chart-xaxis path,.chart-yaxis line,.chart-xaxis line{stroke:#b9cdd3}
+.current-line{stroke:#004f88;stroke-width:1.5;stroke-dasharray:4 4;opacity:.6}
+.chart-legend{position:absolute;left:17px;right:17px;bottom:14px;display:flex;gap:15px;flex-wrap:wrap;font-size:8px;letter-spacing:.08em;color:#58747c}
+.chart-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.chart-controls{gap:12px}
+.chart-controls button{border:1px solid #bdd2d8;border-radius:9px;background:#fff;color:#004f88;font-weight:600;padding:.6rem .9rem;cursor:pointer}
+.chart-controls button:hover{background:#edf7fa}
+.chart-side{min-height:510px}
+.chart-side .hero-number{font-size:2.6rem}
+@media(min-width:901px){.chart-dashboard{grid-template-columns:minmax(0,1fr) 250px}.chart-panel,.chart-side{height:530px;min-height:530px}}
+@media(max-width:900px){.chart-panel{min-height:420px}.chart-side{min-height:0}.sales-chart{inset:38px 8px 52px}.chart-legend{gap:8px;font-size:7px}}
+@media(max-width:600px){.chart-panel{min-height:365px}.chart-controls{display:flex;flex-wrap:wrap}.chart-legend{left:10px;right:10px}}
+@media(prefers-reduced-motion:reduce){.chart-controls button{transition:none}}
