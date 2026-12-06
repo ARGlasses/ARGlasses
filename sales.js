@@ -17,11 +17,11 @@ const ANCHORS=[
  {year:2035,values:[19.0,11.5,2.4,10.3,3.5]}
 ];
 const TYPES=[
- {name:"AR Glasses",detail:"Spatial AR.",color:"#087f68"},
- {name:"AI Glasses with a Display",detail:"AI display.",color:"#a66bd1"},
- {name:"Personal Display Glasses",detail:"Virtual screens.",color:"#e0a34b"},
- {name:"AI Smart Glasses",detail:"Camera + voice AI.",color:"#7185d8"},
- {name:"Enterprise Glasses",detail:"Work assistance.",color:"#46a88a"}
+ {name:"AR Glasses",color:"#087f68"},
+ {name:"AI Glasses with a Display",color:"#a66bd1"},
+ {name:"Personal Display Glasses",color:"#e0a34b"},
+ {name:"AI Smart Glasses",color:"#7185d8"},
+ {name:"Enterprise Glasses",color:"#46a88a"}
 ];
 const START_YEAR=2011,START_MONTH=10,END_YEAR=2035,END_MONTH=11;
 const MONTHS=(END_YEAR-START_YEAR)*12+(END_MONTH-START_MONTH)+1;
@@ -40,9 +40,7 @@ function createBarRows(){
   label.className="tech-bar-label";
   const name=document.createElement("b");
   name.textContent=type.name;
-  const detail=document.createElement("small");
-  detail.textContent=type.detail;
-  label.append(name,detail);
+  label.append(name);
   const track=document.createElement("div");
   track.className="tech-bar-track";
   const fill=document.createElement("i");
