@@ -342,3 +342,7 @@ html body:has(main#sales-top) #navbar .nav-inner {
   .tech-bar-row{grid-template-columns:minmax(108px,42%) minmax(24px,1fr) 50px}
   .tech-bar-row>strong{min-width:50px}
 }
+
+
+/* Category descriptors are intentionally brief and stay on one line. */
+.tech-bar-label small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
