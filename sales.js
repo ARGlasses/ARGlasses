@@ -30,9 +30,11 @@ let index=0,clock=null;
 const $=id=>document.getElementById(id);
 function monthFrame(i){
  const absolute=START_YEAR*12+START_MONTH+i,year=Math.floor(absolute/12),month=absolute%12;
+ const point=year+month/12;
+ const anchorPoint=a=>a.year+(a.year===START_YEAR?START_MONTH:11)/12;
  let left=ANCHORS[0],right=ANCHORS[ANCHORS.length-1];
- for(let n=0;n<ANCHORS.length-1;n++){if(year+month/12>=ANCHORS[n].year&&year+month/12<=ANCHORS[n+1].year){left=ANCHORS[n];right=ANCHORS[n+1];break;}}
- const t=((year+month/12)-left.year)/(right.year-left.year||1);
+ for(let n=0;n<ANCHORS.length-1;n++){if(point>=anchorPoint(ANCHORS[n])&&point<=anchorPoint(ANCHORS[n+1])){left=ANCHORS[n];right=ANCHORS[n+1];break;}}
+ const t=(point-anchorPoint(left))/(anchorPoint(right)-anchorPoint(left)||1);
  return {year,month,values:left.values.map((v,k)=>v+(right.values[k]-v)*t)};
 }
 function draw(){
