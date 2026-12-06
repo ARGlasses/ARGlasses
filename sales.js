@@ -74,7 +74,6 @@ function draw(){
   parts.value.textContent=item.value.toFixed(2)+"M";
  });
  const yearLabel=String(frame.year);
- $("chartDate").textContent="ANNUALISED SHIPMENTS · "+yearLabel;
  $("yearText").textContent=yearLabel;
  $("periodValue").textContent=yearLabel;
  $("timeSlider").value=index;
