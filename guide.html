@@ -414,7 +414,7 @@ body.guide-page #navbar .hamburger span {
   ]
 }
 </script>
-  <link rel="preload" as="fetch" href="./header.html?v=11" crossorigin="anonymous">
+  <link rel="preload" as="fetch" href="./header.html?v=12" crossorigin="anonymous">
 </head>
 <body class="guide-page">
   <div id="site-header"></div>
@@ -450,7 +450,7 @@ body.guide-page #navbar .hamburger span {
   <script>
     window.addEventListener("DOMContentLoaded", function () {
       const mount=document.getElementById("site-header");
-      fetch("./header.html?v=11").then(r=>r.text()).then(html=>{mount.innerHTML=html;const logoLink=mount.querySelector(".logo a");if(logoLink)logoLink.style.setProperty("color","#fff","important");if(typeof window.__initHeader==="function")window.__initHeader();});
+      fetch("./header.html?v=12").then(r=>r.text()).then(html=>{mount.innerHTML=html;const logoLink=mount.querySelector(".logo a");if(logoLink)logoLink.style.setProperty("color","#fff","important");if(typeof window.__initHeader==="function")window.__initHeader();});
     });
   </script>
   <script src="cookie-consent.js" defer></script>
