@@ -346,3 +346,9 @@ html body:has(main#sales-top) #navbar .nav-inner {
 
 /* Category descriptors are intentionally brief and stay on one line. */
 .tech-bar-label small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+
+/* Keep the year counter directly beneath the chart/dashboard, not in the side column. */
+.sales-year-counter{display:flex;align-items:baseline;justify-content:center;gap:.65rem;margin:1rem auto 0;padding:.7rem 1rem;border-top:1px solid #e7edf0;color:#71838a}
+.sales-year-counter span{font-size:.68rem;letter-spacing:.12em;font-weight:600}
+.sales-year-counter b{font-size:1.35rem;line-height:1;color:#244b59;font-variant-numeric:tabular-nums}
