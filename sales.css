@@ -352,3 +352,9 @@ html body:has(main#sales-top) #navbar .nav-inner {
 .sales-year-counter{display:flex;align-items:baseline;justify-content:center;gap:.65rem;margin:1rem auto 0;padding:.7rem 1rem;border-top:1px solid #e7edf0;color:#71838a}
 .sales-year-counter span{font-size:.68rem;letter-spacing:.12em;font-weight:600}
 .sales-year-counter b{font-size:1.35rem;line-height:1;color:#244b59;font-variant-numeric:tabular-nums}
+
+
+/* Remove the right-hand summary panel and give the sales visual the full dashboard width. */
+.chart-dashboard{grid-template-columns:minmax(0,1fr)!important}
+.chart-dashboard>.chart-panel{width:100%;grid-column:1/-1}
+@media(min-width:901px){.chart-dashboard>.chart-panel{height:530px;min-height:530px}}
