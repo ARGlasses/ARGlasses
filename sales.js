@@ -1,7 +1,7 @@
 const DATA={2024:{s:2.7,a:2.1,r:.55},2025:{s:9.6,a:8.7,r:.6},2026:{s:13.6,a:15,r:3},2027:{s:16.2,a:20,r:4.23},2028:{s:19.3,a:25,r:5.97},2029:{s:22.9,a:30,r:8.43},2030:{s:27.3,a:35,r:12.2}};
 const COLORS={s:"#20d9ff",a:"#c66cff",r:"#42f5a7"};
 const MONTHS=["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"];
-let index=0,playing=false,clock=null;
+let index=0,clock=null;
 const $=id=>document.getElementById(id);
 function totalAt(i){const year=2024+Math.floor(i/12),month=i%12,tot={s:0,a:0,r:0};for(let y=2024;y<year;y++)Object.keys(tot).forEach(k=>tot[k]+=DATA[y][k]);Object.keys(tot).forEach(k=>tot[k]+=DATA[year][k]*(month+1)/12);return tot;}
 function draw(){
@@ -21,8 +21,13 @@ function draw(){
  $("regionBars").innerHTML=rows.map(r=>'<div class="bar-row"><span>'+r[0]+'</span><i><b style="width:'+Math.max(2,r[1]/mx*100)+'%;background:'+r[2]+'"></b></i><b>'+r[1].toFixed(1)+'M</b></div>').join("");
  $("insight").textContent="Cumulative modelled shipment volume through "+MONTHS[month].toLowerCase()+" "+year+". Forecast years between published benchmark points are interpolated; category definitions overlap and are not additive.";
 }
-function pause(){if(clock)clearInterval(clock);clock=null;playing=false;$("playChart").textContent="▶ Play";$("playChart").setAttribute("aria-label","Play chart animation");}
-function play(){if(clock)clearInterval(clock);clock=setInterval(()=>{index=index>=83?0:index+1;draw();},180);playing=true;$("playChart").textContent="Ⅱ Pause";$("playChart").setAttribute("aria-label","Pause chart animation");}
-$("playChart").addEventListener("click",()=>playing?pause():play());
+function startAnimation(){
+ if(clock)clearInterval(clock);
+ clock=setInterval(()=>{
+  if(index>=83){clearInterval(clock);clock=null;return;}
+  index++;
+  draw();
+ },180);
+}
 $("timeSlider").addEventListener("input",e=>{index=Number(e.target.value);draw();});
-window.addEventListener("resize",draw);draw();play();
+window.addEventListener("resize",draw);draw();startAnimation();
