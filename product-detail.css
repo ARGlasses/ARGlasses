@@ -865,3 +865,17 @@ html body .product-viewport .rail > .story > picture > img.bg {
     line-height: 1.3 !important;
   }
 }
+
+
+/* PDP canvas: pure white background across every product detail view. */
+.product-detail-backdrop {
+  background: #fff !important;
+}
+.product-detail-layer,
+.product-detail-visual,
+.product-detail-content {
+  background-color: #fff !important;
+}
+.product-detail-spec-section {
+  background: #fff !important;
+}
