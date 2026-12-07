@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@700&display=swap');
+
 /* === GLOBAL RESET === */
 * { box-sizing: border-box; }
 
@@ -1726,5 +1728,8 @@ body:not(.guide-page) #navbar .logo a { color: #000 !important; }
   line-height: 1.4 !important;
 }
 
-/* Make the AR Glasses wordmark bold in every site header. */
-#navbar .logo a { font-weight: 700 !important; }
+/* Use DM Sans for the AR Glasses wordmark in every site header. */
+#navbar .logo a {
+  font-family: 'DM Sans', sans-serif !important;
+  font-weight: 700 !important;
+}
