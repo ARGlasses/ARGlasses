@@ -1728,3 +1728,7 @@ body:not(.guide-page) #navbar .logo a { color: #1f1f1f !important; }
 
 /* Set the AR Glasses wordmark to medium weight in every site header. */
 #navbar .logo a { font-weight: 500 !important; }
+
+
+/* Match the footer AR Glasses wordmark to the header's medium weight. */
+.professional-footer .footer-logo-group h4 { font-weight: 500 !important; }
