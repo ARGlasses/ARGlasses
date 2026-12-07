@@ -336,6 +336,10 @@
     }
 
     function finishClose() {
+      // Remove gallery controls before the detail layer becomes inactive.
+      const thumbnailTray = layer.querySelector(".product-detail-thumbnails");
+      thumbnailTray.hidden = true;
+      thumbnailTray.replaceChildren();
       layer.classList.remove("is-active", "is-closing");
       layer.setAttribute("aria-hidden", "true");
       if (morphImage) morphImage.remove();
@@ -357,6 +361,11 @@
       if (!layer.classList.contains("is-active") || closing) return;
       closing = true;
       hideImageZoom();
+      // Hide and clear thumbnails as soon as close is requested; they must
+      // never remain visible when the catalogue is revealed underneath.
+      const thumbnailTray = layer.querySelector(".product-detail-thumbnails");
+      thumbnailTray.hidden = true;
+      thumbnailTray.replaceChildren();
       if (closeTimer) window.clearTimeout(closeTimer);
       layer.classList.add("is-closing");
 
