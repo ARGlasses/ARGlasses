@@ -772,9 +772,14 @@ html body .product-viewport .rail > .story > picture > img.bg {
   transition: none !important;
 }
 .product-viewport.product-detail-revealing > .rail > .story.product-detail-return-target {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: none !important;
+}
+.product-viewport.product-detail-revealing > .rail > .story.product-detail-return-target-visible {
   opacity: 1 !important;
   pointer-events: auto !important;
-  transition: none !important;
+  transition: opacity .36s ease !important;
 }
 .product-viewport.product-detail-revealing > .arrow,
 .product-viewport.product-detail-revealing > .dots,
@@ -798,8 +803,12 @@ html body .product-viewport .rail > .story > picture > img.bg {
   transition: opacity .46s ease !important;
 }
 .product-viewport.product-detail-revealing-rest > .rail > .story.product-detail-return-target {
-  opacity: 1 !important;
+  opacity: 0 !important;
   transition: none !important;
+}
+.product-viewport.product-detail-revealing-rest > .rail > .story.product-detail-return-target-visible {
+  opacity: 1 !important;
+  transition: opacity .36s ease !important;
 }
 @media (prefers-reduced-motion: reduce) {
   .product-viewport.product-detail-revealing-rest > .rail > .story,
