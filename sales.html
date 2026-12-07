@@ -42,7 +42,7 @@
   }
 }
 </script>
-  <link rel="preload" as="fetch" href="./header.html?v=13" crossorigin="anonymous">
+  <link rel="preload" as="fetch" href="./header.html?v=14" crossorigin="anonymous">
 </head>
 <body>
   <div id="site-header"></div>
@@ -93,10 +93,10 @@
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       const mount = document.getElementById("site-header");
-      fetch("./header.html?v=13")
+      fetch("./header.html?v=14")
         .then(r => r.text())
         .then(html => {
-          mount.innerHTML = html;const logoLink=mount.querySelector("[data-brand-home]");if(logoLink){logoLink.style.setProperty("color","#333","important");}
+          mount.innerHTML = html;const logoLink=mount.querySelector("[data-brand-home]");if(logoLink){logoLink.style.setProperty("color","#000","important");}
           if (typeof window.__initHeader === "function") {
             try { window.__initHeader(); } catch (_) {}
           }
