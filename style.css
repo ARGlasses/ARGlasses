@@ -1725,3 +1725,6 @@ body:not(.guide-page) #navbar .logo a { color: #000 !important; }
   font-weight: 700 !important;
   line-height: 1.4 !important;
 }
+
+/* Make the AR Glasses wordmark bold in every site header. */
+#navbar .logo a { font-weight: 700 !important; }
