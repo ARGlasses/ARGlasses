@@ -323,7 +323,7 @@
       if (closing || layer.classList.contains("is-active")) return;
       if (revealTimer) window.clearTimeout(revealTimer);
       revealTimer = 0;
-      gallery.classList.remove("product-detail-revealing");
+      gallery.classList.remove("product-detail-revealing", "product-detail-revealing-rest");
       gallery.querySelectorAll(".product-detail-return-target").forEach(card => {
         card.classList.remove("product-detail-return-target");
       });
@@ -393,17 +393,21 @@
       zoomLens = null;
       gallery.classList.add("suppress-card-hover");
       suppressCardHoverUntilInput = true;
-      // Reveal the card the image has just returned to before fading in the
-      // rest of the carousel, so the landing feels visually anchored.
+      // Keep the catalogue hidden throughout the image's return animation.
+      // Once the image has landed, reveal its own card first, then fade in
+      // every other card and the gallery controls exactly once.
       const returnTarget = selectedCard && selectedCard.isConnected ? selectedCard : null;
       if (returnTarget) returnTarget.classList.add("product-detail-return-target");
       gallery.classList.add("product-detail-revealing");
       gallery.classList.remove("product-detail-open");
       revealTimer = window.setTimeout(() => {
-        gallery.classList.remove("product-detail-revealing");
-        if (returnTarget) returnTarget.classList.remove("product-detail-return-target");
-        revealTimer = 0;
-      }, reducedMotion.matches ? 80 : 760);
+        gallery.classList.add("product-detail-revealing-rest");
+        revealTimer = window.setTimeout(() => {
+          gallery.classList.remove("product-detail-revealing", "product-detail-revealing-rest");
+          if (returnTarget) returnTarget.classList.remove("product-detail-return-target");
+          revealTimer = 0;
+        }, reducedMotion.matches ? 40 : 560);
+      }, reducedMotion.matches ? 0 : 180);
       document.body.style.overflow = previousBodyOverflow;
       closing = false;
       if (selectedImage && selectedImage.isConnected) selectedImage.focus({ preventScroll: true });
@@ -444,7 +448,8 @@
       // when the transition image is removed at the end of the animation.
       gallery.classList.add("suppress-card-hover");
       suppressCardHoverUntilInput = true;
-      gallery.classList.remove("product-detail-open");
+      // Keep product-detail-open in place until finishClose(), so no cards
+      // flash into view behind the returning transition image.
 
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
