@@ -149,14 +149,9 @@
     if (wantsCompare && matches.length >= 2) {
       const a = matches[0], b = matches[1];
       const lines = [
-        productName(a) + ' vs ' + productName(b),
-        'Price: ' + (clean(a.priceText) || 'Not listed') + ' | ' + (clean(b.priceText) || 'Not listed'),
-        'Weight: ' + (clean(a.weight) || 'Not listed') + ' | ' + (clean(b.weight) || 'Not listed'),
-        'Display: ' + (clean(a.display) || 'Not listed') + ' | ' + (clean(b.display) || 'Not listed'),
-        'Resolution: ' + (clean(a.resolution) || 'Not listed') + ' | ' + (clean(b.resolution) || 'Not listed'),
-        'Tracking: ' + (clean(a.tracking) || 'Not listed') + ' | ' + (clean(b.tracking) || 'Not listed'),
-        'Compatibility: ' + (clean(a.compatibility) || 'Not listed') + ' | ' + (clean(b.compatibility) || 'Not listed'),
-        'Tell me what matters most (gaming, films, work, camera or portability) and I can narrow down the choice.'
+        productName(a) + ': ' + (clean(a.priceText) || 'Price not listed') + '; ' + (clean(a.weight) || 'weight not listed') + '.',
+        productName(b) + ': ' + (clean(b.priceText) || 'Price not listed') + '; ' + (clean(b.weight) || 'weight not listed') + '.',
+        'Quick comparison: ' + (clean(a.display) || 'Display details unavailable') + ' vs ' + (clean(b.display) || 'display details unavailable') + '.'
       ];
       return { text: lines.join('\n'), links: [a, b].filter(p => p.source).map(p => ({ label: 'Source: ' + productName(p), url: p.source })) };
     }
@@ -180,7 +175,7 @@
     input.focus();
     if (!messages.childElementCount) {
       addMessage('Hi! Ask me about AR glasses, product specs or comparisons.', 'bot');
-      addSuggestions(['Compare XREAL One and VITURE', 'Which glasses are lightest?', 'Show me glasses for gaming']);
+      addSuggestions(['What does XREAL One cost?', 'Does Ray-Ban Meta Gen 2 work with iPhone?', 'Compare XREAL One and VITURE Beast']);
     }
   }
   function close() {
