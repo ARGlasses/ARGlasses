@@ -422,6 +422,11 @@
       // after layout settles rather than reusing the (possibly hovered/scaled)
       // rectangle captured when the image was first clicked.
       document.body.style.overflow = previousBodyOverflow;
+      // Disable the hovered-card image scale before measuring the return target.
+      // Otherwise the underlying card can snap back to its hover transform
+      // when the transition image is removed at the end of the animation.
+      gallery.classList.add("suppress-card-hover");
+      suppressCardHoverUntilInput = true;
       gallery.classList.remove("product-detail-open");
 
       requestAnimationFrame(() => {
