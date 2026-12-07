@@ -1717,9 +1717,11 @@ body:not(.guide-page) #navbar .logo a { color: #000 !important; }
 }
 
 
-/* Match footer policy-link text to the “Site Terms and Policies” heading. */
+/* Match footer policy links to the “Site Terms and Policies” heading. */
 .professional-footer .footer-links a,
 .professional-footer .footer-links a:visited {
-  font-size: 1.25rem !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
   line-height: 1.4 !important;
 }
