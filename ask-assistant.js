@@ -191,7 +191,7 @@
       selected.sort((a,b) => score(b)-score(a) || (Number(b.year)||0)-(Number(a.year)||0));
       selected = selected.slice(0, 6);
       mode = 'advanced';
-      label = 'a shortlist with advanced display and spatial features';
+      label = /\\b(newest|latest|most recent)\\b/.test(q) ? 'the newest products with advanced features' : 'a shortlist with advanced display and spatial features';
     } else {
       const brands = [...new Set(products.map(p => p.brand).filter(Boolean))];
       const brand = brands.find(name => {
@@ -265,7 +265,7 @@
     input.focus();
     if (!messages.childElementCount) {
       addMessage('Hi! Ask me about AR glasses, product specs or comparisons.', 'bot');
-      addSuggestions(['Show me glasses by type', 'Show me Meta products', 'Show me the newest and most advanced glasses']);
+      addSuggestions(['Show me display glasses', 'Show me Meta products', 'Show me the newest and most advanced glasses']);
     }
   }
   function close() {
