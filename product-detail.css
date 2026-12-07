@@ -794,21 +794,29 @@ html body .product-viewport .rail > .story > picture > img.bg {
   pointer-events: auto !important;
   transition: opacity .48s ease var(--pdp-reveal-delay, 0ms) !important;
 }
-/* Keep all gutter controls hidden until every product image has faded in. */
-.product-viewport.product-detail-revealing-rest > .arrow,
-.product-viewport.product-detail-revealing-rest > .dots,
-.product-viewport.product-detail-revealing-rest > #comparison-preview,
-.product-viewport.product-detail-revealing-rest > .gallery-topline,
-.product-viewport.product-detail-revealing-rest > .manufacturer-filter {
+/* Gutter UI is explicitly gated until the complete card stagger has finished.
+   Higher specificity beats the homepage .is-carousel-ready visibility rules. */
+.product-viewport.product-detail-revealing.product-detail-revealing-rest > .arrow,
+.product-viewport.product-detail-revealing.product-detail-revealing-rest > .dots,
+.product-viewport.product-detail-revealing.product-detail-revealing-rest > #comparison-preview,
+.product-viewport.product-detail-revealing.product-detail-revealing-rest > .gallery-topline,
+.product-viewport.product-detail-revealing.product-detail-revealing-rest > .manufacturer-filter,
+.product-viewport.product-detail-revealing.product-detail-revealing-controls > .arrow,
+.product-viewport.product-detail-revealing.product-detail-revealing-controls > .dots,
+.product-viewport.product-detail-revealing.product-detail-revealing-controls > #comparison-preview,
+.product-viewport.product-detail-revealing.product-detail-revealing-controls > .gallery-topline,
+.product-viewport.product-detail-revealing.product-detail-revealing-controls > .manufacturer-filter {
+  visibility: hidden !important;
   opacity: 0 !important;
   pointer-events: none !important;
   transition: none !important;
 }
-.product-viewport.product-detail-revealing-controls > .arrow,
-.product-viewport.product-detail-revealing-controls > .dots,
-.product-viewport.product-detail-revealing-controls > #comparison-preview,
-.product-viewport.product-detail-revealing-controls > .gallery-topline,
-.product-viewport.product-detail-revealing-controls > .manufacturer-filter {
+.product-viewport.product-detail-revealing.product-detail-revealing-controls > .arrow,
+.product-viewport.product-detail-revealing.product-detail-revealing-controls > .dots,
+.product-viewport.product-detail-revealing.product-detail-revealing-controls > #comparison-preview,
+.product-viewport.product-detail-revealing.product-detail-revealing-controls > .gallery-topline,
+.product-viewport.product-detail-revealing.product-detail-revealing-controls > .manufacturer-filter {
+  visibility: visible !important;
   opacity: 1 !important;
   pointer-events: auto !important;
   transition: opacity .46s ease !important;
@@ -831,7 +839,11 @@ html body .product-viewport .rail > .story > picture > img.bg {
   .product-viewport.product-detail-revealing-controls > .dots,
   .product-viewport.product-detail-revealing-controls > #comparison-preview,
   .product-viewport.product-detail-revealing-controls > .gallery-topline,
-  .product-viewport.product-detail-revealing-controls > .manufacturer-filter {
+  .product-viewport.product-detail-revealing.product-detail-revealing-controls > .manufacturer-filter,
+  .product-viewport.product-detail-revealing.product-detail-revealing-controls > .arrow,
+  .product-viewport.product-detail-revealing.product-detail-revealing-controls > .dots,
+  .product-viewport.product-detail-revealing.product-detail-revealing-controls > #comparison-preview,
+  .product-viewport.product-detail-revealing.product-detail-revealing-controls > .gallery-topline {
     transition-duration: .01ms !important;
   }
 }
