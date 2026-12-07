@@ -148,6 +148,7 @@
       "rayneo-x2": ["https://www.rayneo.com/cdn/shop/products/Untitleddesign_6.jpg?v=1774235512&width=800", "https://pronetkrakow.com.pl/1305-large_default/rayneo-x2-ai-ar-glasses.jpg"],
       "viture-luma-pro": ["https://static4.megadron.pl/hpeciai/3c8b0540f1a82f0fc54c6eb238433448/pol_pl_Okulary-VITURE-XR-Luma-Pro-32569_4.webp", "https://unboundxr.fr/media/catalog/product/cache/00b36ac9b7793203443e8a5a49fd8f5f/v/i/viture_tumbp6_01.jpg"],
       "viture-pro-2": ["https://www.viture.com/_next/image?q=90&url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0762%2F8760%2F7065%2Ffiles%2FCl_N6P_BK_01.jpg%3Fv%3D1732280187&w=3840", "https://cdn.shopify.com/s/files/1/0760/5262/7713/files/viture-pro-2-usb-c-connector.webp?v=1789542790"],
+      "vuzix-shield": ["https://assets-eu-01.kc-usercontent.com/8ff24b0e-57a3-0157-62d1-fa4ac9734eb5/96925aec-84e8-473b-befd-3964e46ac431/test-vuzix-shield-bifocal-smart-glasses.jpg?auto=format&lossless=true&q=90&w=828"],
     };
 
     function renderDetails(card) {
