@@ -66,8 +66,9 @@
   window.__initNewsHeader = initNewsHeader;
   window.addEventListener('header:ready', initNewsHeader);
 
-  // Load the free ARGlasses product assistant on every page using the shared header.
-  if (!document.querySelector('script[data-arg-assistant]')) {
+  // The product assistant is intentionally homepage-only; do not load it on news/article pages.
+  const isHomepage = location.pathname === '/' || location.pathname === '/index.html';
+  if (isHomepage && !document.querySelector('script[data-arg-assistant]')) {
     const assistantScript = document.createElement('script');
     assistantScript.src = '/ask-assistant.js?v=1';
     assistantScript.defer = true;
