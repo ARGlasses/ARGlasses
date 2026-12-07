@@ -973,3 +973,27 @@ html body .product-viewport .rail > .story > picture > img.bg {
 @media (min-width: 701px) {
   .product-detail-thumbnails { top: 80vh; }
 }
+
+
+/* Desktop PDP gallery: stack selectable thumbnails in a slim rail left of the main image. */
+@media (min-width: 701px) {
+  .product-detail-thumbnails {
+    left: 1vw;
+    top: 18vh;
+    width: 96px;
+    max-width: 96px;
+    max-height: 64vh;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 4px 4px 8px;
+  }
+  .product-detail-thumbnail {
+    flex: 0 0 76px;
+    width: 88px;
+    height: 76px;
+  }
+}
