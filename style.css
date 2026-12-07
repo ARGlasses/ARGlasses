@@ -1726,5 +1726,5 @@ body:not(.guide-page) #navbar .logo a { color: #1f1f1f !important; }
   line-height: 1.4 !important;
 }
 
-/* Keep the AR Glasses wordmark regular-weight in every site header. */
-#navbar .logo a { font-weight: 400 !important; }
+/* Set the AR Glasses wordmark to medium weight in every site header. */
+#navbar .logo a { font-weight: 500 !important; }
