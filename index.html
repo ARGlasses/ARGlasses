@@ -2116,6 +2116,8 @@
         window.addEventListener("arglasses:clear-gallery-selection", function () {
           selected = [];
           try { sessionStorage.removeItem(storageKey); } catch (_) {}
+          dialog.hidden = true;
+          dialog.classList.remove("is-open");
           save();
         });
         clearButton.addEventListener("click", function () {
@@ -2245,16 +2247,11 @@
           manufacturerOptions.hidden = true;
           manufacturerTrigger.setAttribute('aria-expanded', 'false');
           refreshVisibleProducts();
-          // Return to the exact original homepage start card (Snap Specs 2026).
-          requestAnimationFrame(() => requestAnimationFrame(() => {
-            const homeCard = originals.find(card => card.dataset.productId === 'snap-specs-2026') || originals[0];
-            if (homeCard) {
-              active = originals.indexOf(homeCard);
-              centerOn(homeCard, false);
-              updateUI();
-            }
-          }));
-          manufacturerTrigger.focus();
+          // Clear any Compare Models picks and close the next-steps prompt.
+          window.dispatchEvent(new Event("arglasses:clear-gallery-selection"));
+          // Return to a genuinely fresh homepage: reset scroll, filters, picks,
+          // comparison URL state and any transient panels with a full reload.
+          window.location.assign(window.location.pathname);
         });
         manufacturerNames.forEach(name => {
           const option = document.createElement('label');
