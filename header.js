@@ -187,8 +187,9 @@
     window.addEventListener('DOMContentLoaded', init);
   }
 
-  // Load the free ARGlasses product assistant on every page using the shared header.
-  if (!document.querySelector('script[data-arg-assistant]')) {
+  // Load the free ARGlasses product assistant on the homepage only.
+  const isHomepage = location.pathname === '/' || location.pathname === '/index.html';
+  if (isHomepage && !document.querySelector('script[data-arg-assistant]')) {
     const assistantScript = document.createElement('script');
     assistantScript.src = '/ask-assistant.js?v=4';
     assistantScript.defer = true;
