@@ -501,31 +501,12 @@
           restoreRevealTransitions = null;
         }
 
-        gutterControls.forEach(({element}) => {
-          element.style.setProperty("visibility", "visible", "important");
-          element.style.setProperty("opacity", "0");
-          element.style.setProperty("transition", "none");
-        });
-        const controlAnimations = gutterControls.map(({element}) => {
-          element.style.removeProperty("opacity");
-          element.style.removeProperty("transition");
-          return element.animate(
-            [{ opacity: 0 }, { opacity: 1 }],
-            { duration: reduced ? 1 : 160, easing: "ease-out", fill: "both" }
-          );
-        });
-        revealAnimations = controlAnimations;
-        Promise.all(controlAnimations.map(animation => animation.finished.catch(() => undefined))).then(() => {
-          if (revealAnimations !== controlAnimations) return;
-          controlAnimations.forEach(animation => {
-            try { animation.cancel(); } catch (_) {}
-          });
-          revealAnimations = [];
-          if (restoreRevealControls) {
-            restoreRevealControls();
-            restoreRevealControls = null;
-          }
-        });
+        // Reveal the gutter controls immediately on the frame after the
+        // final product-card animation completes; no additional fade or delay.
+        if (restoreRevealControls) {
+          restoreRevealControls();
+          restoreRevealControls = null;
+        }
       });
     }
 
