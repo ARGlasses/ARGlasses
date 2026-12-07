@@ -255,6 +255,12 @@
   function close() {
     panel.classList.remove('open');
     launch.setAttribute('aria-expanded', 'false');
+    messages.replaceChildren();
+    input.value = '';
+    const send = panel.querySelector('#arg-assistant-send');
+    send.disabled = false;
+    send.textContent = 'Send';
+    clearTimeout(autoCloseTimer);
     launch.focus();
   }
   let autoCloseTimer = null;
