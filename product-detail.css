@@ -794,10 +794,21 @@ html body .product-viewport .rail > .story > picture > img.bg {
   pointer-events: auto !important;
   transition: opacity .48s ease var(--pdp-reveal-delay, 0ms) !important;
 }
+/* Keep all gutter controls hidden until every product image has faded in. */
 .product-viewport.product-detail-revealing-rest > .arrow,
 .product-viewport.product-detail-revealing-rest > .dots,
 .product-viewport.product-detail-revealing-rest > #comparison-preview,
-.product-viewport.product-detail-revealing-rest > .gallery-topline {
+.product-viewport.product-detail-revealing-rest > .gallery-topline,
+.product-viewport.product-detail-revealing-rest > .manufacturer-filter {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: none !important;
+}
+.product-viewport.product-detail-revealing-controls > .arrow,
+.product-viewport.product-detail-revealing-controls > .dots,
+.product-viewport.product-detail-revealing-controls > #comparison-preview,
+.product-viewport.product-detail-revealing-controls > .gallery-topline,
+.product-viewport.product-detail-revealing-controls > .manufacturer-filter {
   opacity: 1 !important;
   pointer-events: auto !important;
   transition: opacity .46s ease !important;
@@ -815,7 +826,12 @@ html body .product-viewport .rail > .story > picture > img.bg {
   .product-viewport.product-detail-revealing-rest > .arrow,
   .product-viewport.product-detail-revealing-rest > .dots,
   .product-viewport.product-detail-revealing-rest > #comparison-preview,
-  .product-viewport.product-detail-revealing-rest > .gallery-topline {
+  .product-viewport.product-detail-revealing-rest > .gallery-topline,
+  .product-viewport.product-detail-revealing-controls > .arrow,
+  .product-viewport.product-detail-revealing-controls > .dots,
+  .product-viewport.product-detail-revealing-controls > #comparison-preview,
+  .product-viewport.product-detail-revealing-controls > .gallery-topline,
+  .product-viewport.product-detail-revealing-controls > .manufacturer-filter {
     transition-duration: .01ms !important;
   }
 }
