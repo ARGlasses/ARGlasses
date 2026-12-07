@@ -69,6 +69,7 @@
     let closing = false;
     let closeTimer = 0;
     let revealTimer = 0;
+    let openRevealTimer = 0;
     let imageSettleTimer = 0;
     let originImageRect = null;
     let previousBodyOverflow = "";
@@ -323,7 +324,21 @@
       if (closing || layer.classList.contains("is-active")) return;
       if (revealTimer) window.clearTimeout(revealTimer);
       revealTimer = 0;
-      gallery.classList.remove("product-detail-revealing", "product-detail-revealing-rest");
+      if (openRevealTimer) window.clearTimeout(openRevealTimer);
+      openRevealTimer = 0;
+      gallery.classList.remove("product-detail-revealing", "product-detail-revealing-rest", "product-detail-opening");
+      gallery.querySelectorAll(".product-detail-open-target").forEach(card => card.classList.remove("product-detail-open-target"));
+      const openingCards = Array.from(rail.querySelectorAll(":scope > .story"));
+      const openingIndex = openingCards.indexOf(card);
+      openingCards.forEach((item, index) => {
+        item.style.removeProperty("--pdp-open-delay");
+        if (index === openingIndex) return;
+        // Fade the nearest neighbours first, then each successive pair outwards.
+        const distance = Math.abs(index - openingIndex);
+        item.style.setProperty("--pdp-open-delay", (reducedMotion.matches ? 0 : (distance - 1) * 115) + "ms");
+      });
+      card.classList.add("product-detail-open-target");
+      gallery.classList.add("product-detail-opening");
       gallery.querySelectorAll(".product-detail-return-target").forEach(card => {
         card.classList.remove("product-detail-return-target", "product-detail-return-target-visible");
       });
@@ -358,7 +373,6 @@
       morphImage.addEventListener("pointermove", updateImageZoom);
       morphImage.addEventListener("pointerleave", hideImageZoom);
 
-      gallery.classList.add("product-detail-open");
       previousBodyOverflow = document.body.style.overflow;
       document.body.style.overflow = "hidden";
       layer.setAttribute("aria-hidden", "false");
@@ -367,12 +381,21 @@
       content.scrollLeft = 0;
 
       requestAnimationFrame(() => {
+        gallery.classList.add("product-detail-open");
         requestAnimationFrame(() => {
           // Reassert the top position after the new product's layout has
           // been painted, avoiding restoration of the previous product's scroll.
           content.scrollTop = 0;
           content.scrollLeft = 0;
           if (morphImage) setImageRect(morphImage, targetImageRect());
+          // The opening cascade ends after the outermost cards have faded away.
+          const outerDistance = openingCards.reduce((max, item, index) => Math.max(max, Math.abs(index - openingIndex)), 0);
+          openRevealTimer = window.setTimeout(() => {
+            gallery.classList.remove("product-detail-opening");
+            gallery.querySelectorAll(".rail > .story").forEach(item => item.style.removeProperty("--pdp-open-delay"));
+            card.classList.remove("product-detail-open-target");
+            openRevealTimer = 0;
+          }, reducedMotion.matches ? 60 : 650 + Math.max(0, outerDistance - 1) * 115);
           // Reveal the information column only after the image has completed its travel.
           imageSettleTimer = window.setTimeout(() => {
             layer.classList.add("is-image-settled");
