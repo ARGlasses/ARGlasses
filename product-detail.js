@@ -429,17 +429,17 @@
         gallery.classList.add("product-detail-revealing-rest");
         const fadeDuration = reducedMotion.matches ? 40 : 480;
         revealTimer = window.setTimeout(() => {
-          // All product cards have finished fading in. Only now reveal the
-          // gutter controls, navigation arrows and filter/reset controls.
-          gallery.classList.remove("product-detail-revealing", "product-detail-revealing-rest");
+          // Keep the reveal gate active while gutter controls fade in. This
+          // prevents the carousel-ready rules from exposing them prematurely.
+          gallery.classList.remove("product-detail-revealing-rest");
           gallery.classList.add("product-detail-revealing-controls");
           if (returnTarget) returnTarget.classList.remove("product-detail-return-target", "product-detail-return-target-visible");
           cards.forEach(card => card.style.removeProperty("--pdp-reveal-delay"));
           revealTimer = window.setTimeout(() => {
-            gallery.classList.remove("product-detail-revealing-controls");
+            gallery.classList.remove("product-detail-revealing", "product-detail-revealing-controls");
             revealTimer = 0;
           }, reducedMotion.matches ? 60 : 520);
-        }, fadeDuration + maxRevealDelay + 40);
+        }, fadeDuration + maxRevealDelay + 160);
       }, reducedMotion.matches ? 0 : 180);
       document.body.style.overflow = previousBodyOverflow;
       closing = false;
