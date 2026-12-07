@@ -760,8 +760,8 @@ html body .product-viewport .rail > .story > picture > img.bg {
   transition: none !important;
 }
 
-/* On PDP close, show the card receiving the returning image first.
-   The remaining carousel cards fade in a fraction later. */
+/* PDP close reveal: hold the catalogue until the return image has landed,
+   show its own card immediately, then fade in the rest exactly once. */
 .product-viewport.product-detail-revealing > .rail {
   opacity: 1 !important;
   transition: none !important;
@@ -769,11 +769,46 @@ html body .product-viewport .rail > .story > picture > img.bg {
 .product-viewport.product-detail-revealing > .rail > .story {
   opacity: 0 !important;
   pointer-events: none !important;
-  transition: opacity .42s ease .20s !important;
+  transition: none !important;
 }
 .product-viewport.product-detail-revealing > .rail > .story.product-detail-return-target {
   opacity: 1 !important;
+  pointer-events: auto !important;
   transition: none !important;
+}
+.product-viewport.product-detail-revealing > .arrow,
+.product-viewport.product-detail-revealing > .dots,
+.product-viewport.product-detail-revealing > #comparison-preview,
+.product-viewport.product-detail-revealing > .gallery-topline {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: none !important;
+}
+.product-viewport.product-detail-revealing-rest > .rail > .story {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transition: opacity .46s ease !important;
+}
+.product-viewport.product-detail-revealing-rest > .arrow,
+.product-viewport.product-detail-revealing-rest > .dots,
+.product-viewport.product-detail-revealing-rest > #comparison-preview,
+.product-viewport.product-detail-revealing-rest > .gallery-topline {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transition: opacity .46s ease !important;
+}
+.product-viewport.product-detail-revealing-rest > .rail > .story.product-detail-return-target {
+  opacity: 1 !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-viewport.product-detail-revealing-rest > .rail > .story,
+  .product-viewport.product-detail-revealing-rest > .arrow,
+  .product-viewport.product-detail-revealing-rest > .dots,
+  .product-viewport.product-detail-revealing-rest > #comparison-preview,
+  .product-viewport.product-detail-revealing-rest > .gallery-topline {
+    transition-duration: .01ms !important;
+  }
 }
 
 /* Mobile regression fix: the product image remains part of the swipeable gallery,
