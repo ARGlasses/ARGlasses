@@ -967,3 +967,9 @@ html body .product-viewport .rail > .story > picture > img.bg {
   pointer-events: none !important;
   transition: opacity 90ms ease-out, visibility 0s linear !important;
 }
+
+
+/* Keep the thumbnail row snug beneath the desktop product image. */
+@media (min-width: 701px) {
+  .product-detail-thumbnails { top: 80vh; }
+}
