@@ -185,6 +185,12 @@
       tray.hidden = false;
       const original = card.querySelector("img.bg");
       const choices = [{ src: original.currentSrc || original.src, alt: original.alt || heading.textContent + " main product photo", main: true }, ...urls.map((src, i) => ({ src, alt: heading.textContent + " additional product photo " + (i + 1), main: false }))];
+      // Hover is a temporary preview; only click changes the committed selection.
+      let selectedSrc = choices[0].src;
+      const showImage = src => {
+        if (morphImage) morphImage.src = src;
+        if (zoomLens) zoomLens.style.backgroundImage = 'url("' + src + '")';
+      };
       choices.forEach((choice, index) => {
         const button = document.createElement("button");
         button.type = "button";
@@ -196,11 +202,17 @@
         thumb.alt = choice.alt;
         thumb.loading = "lazy";
         button.appendChild(thumb);
+        button.addEventListener("pointerenter", event => {
+          if (event.pointerType === "mouse" || event.pointerType === "pen") showImage(choice.src);
+        });
+        button.addEventListener("pointerleave", event => {
+          if (event.pointerType === "mouse" || event.pointerType === "pen") showImage(selectedSrc);
+        });
         button.addEventListener("click", () => {
-          if (morphImage) morphImage.src = choice.src;
+          selectedSrc = choice.src;
+          showImage(selectedSrc);
           tray.querySelectorAll("button").forEach(item => item.setAttribute("aria-pressed", "false"));
           button.setAttribute("aria-pressed", "true");
-          if (zoomLens) zoomLens.style.backgroundImage = 'url("' + choice.src + '")';
         });
         tray.appendChild(button);
       });
