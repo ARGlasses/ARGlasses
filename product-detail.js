@@ -492,7 +492,7 @@
           restoreRevealControls();
           restoreRevealControls = null;
         }
-      }, finalCardDelay + (reduced ? 0 : 25));
+      }, Math.max(0, finalCardDelay - (reduced ? 0 : 230)));
 
       // Removing the PDP state and starting animations happen in the same
       // task, so the browser never paints the unanimated catalogue in between.
