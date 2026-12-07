@@ -138,15 +138,15 @@
       "vuzix-m400": ["https://mma.prnewswire.com/media/1392828/Vuzix_Corporation_M400.jpg?p=twitter"],
       "vuzix-blade-2": ["https://www.altis.com.tr/wp-content/uploads/2022/12/blade2-10.webp", "https://matts-digital.com/240-large_default/vuzix-blade-2.jpg"],
       "epson-moverio-bt-45cs": ["https://iprsoftwaremedia.com/108/files/20237/64dd05a33d63320691b59e2f_Moverio_BT-45CS_Product_07/Moverio_BT-45CS_Product_07_c877130c-c540-49cf-a5ac-e64fe5a8a71c-prv.jpg"],
-      "realwear-navigator-z1": ["https://www.sourcesecurity.com/img/news/920/realwear-introduces-next-gen-intrinsically-safe-wearable-for-frontline-workers-to-harness-safety-ai-thermal-vision-and-5g-innovation-920x533.jpg"],
+      "realwear-navigator-z1": ["https://www.sourcesecurity.com/img/news/920/realwear-introduces-next-gen-intrinsically-safe-wearable-for-frontline-workers-to-harness-safety-ai-thermal-vision-and-5g-innovation-920x533.jpg", "https://www.rugged-experts.com/media/catalog/product/cache/42ee5419a3dc6b72dddffd92afdedd6a/r/e/realwear_navigator_z1_7_1.png"],
       "apple-vision-pro": ["https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/apple-vision-pro-m5.png", "https://rebro-store.ru/upload/iblock/244/4s5q68otkls1uol5a7dad07nzz640jeb.jpg"],
-      "viture-beast": ["https://dl.lnwfile.com/it8jb7.webp"],
-      "viture-luma-cyber": ["https://cdn.shopify.com/s/files/1/0024/9803/5810/files/890768-Product-0-I-639093139208111694.jpg?v=1773717185"],
+      "viture-beast": ["https://dl.lnwfile.com/it8jb7.webp", "https://cdn.shopify.com/s/files/1/0762/8760/7065/files/R6_19_aa54ec49-46ec-4a92-a115-9fd3381f5e5e.jpg?v=1754188686"],
+      "viture-luma-cyber": ["https://cdn.shopify.com/s/files/1/0024/9803/5810/files/890768-Product-0-I-639093139208111694.jpg?v=1773717185", "https://bigmag.ua/image/cache/catalog/image/Product/Smart%20glasses/VITURE%20x%20Cyberpunk%202077%20Luma%20Cyber%20XR%20Glasses/1-2000x2000.jpg"],
       "viture-luma": ["https://shop.viture.com/cdn/shop/files/P6C_10.jpg?v=1754122996"],
-      "even-g1": ["https://ifdalivestorage.blob.core.windows.net/user-uploads/1141323/680098/aa8ee79a-4283-43a2-b5ed-88e4191681f7/er_web_desktop_-_model_1000.png"],
+      "even-g1": ["https://ifdalivestorage.blob.core.windows.net/user-uploads/1141323/680098/aa8ee79a-4283-43a2-b5ed-88e4191681f7/er_web_desktop_-_model_1000.png", "https://aitooltesting.com/_astro/even-realities-g1.DQ-t1LY5_ZsSq1J.webp"],
       "vive-eagle": ["https://myhtcstore.vive.com/media/catalog/product/cache/c0ccb1ce4a3eb7021046f367f29b30ff/e/a/eae_l6_black_clearlens_2.png"]
       "rayneo-x2": ["https://www.rayneo.com/cdn/shop/products/Untitleddesign_6.jpg?v=1774235512&width=800", "https://pronetkrakow.com.pl/1305-large_default/rayneo-x2-ai-ar-glasses.jpg"],
-      "viture-luma-pro": ["https://static4.megadron.pl/hpeciai/3c8b0540f1a82f0fc54c6eb238433448/pol_pl_Okulary-VITURE-XR-Luma-Pro-32569_4.webp"],
+      "viture-luma-pro": ["https://static4.megadron.pl/hpeciai/3c8b0540f1a82f0fc54c6eb238433448/pol_pl_Okulary-VITURE-XR-Luma-Pro-32569_4.webp", "https://unboundxr.fr/media/catalog/product/cache/00b36ac9b7793203443e8a5a49fd8f5f/v/i/viture_tumbp6_01.jpg"],
       "viture-pro-2": ["https://www.viture.com/_next/image?q=90&url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0762%2F8760%2F7065%2Ffiles%2FCl_N6P_BK_01.jpg%3Fv%3D1732280187&w=3840"],
     };
 
