@@ -460,3 +460,11 @@ body.news-article .professional-footer .footer-links a:hover,
 body.news-article .professional-footer .footer-links a:focus-visible {
   color: #444 !important;
 }
+
+
+/* Keep News footers' AR Glasses wordmark identical to the site header. */
+body.news-hub .professional-footer .footer-logo-group h4,
+body.news-article .professional-footer .footer-logo-group h4 {
+  color: #1f1f1f !important;
+  font-weight: 500 !important;
+}
