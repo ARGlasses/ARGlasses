@@ -1682,3 +1682,13 @@ body:not(.guide-page) #navbar .logo a { color: #333 !important; }
   transform: translateX(-50%);
   pointer-events: none;
 }
+
+/* Keep the Contact and policy links grey in every shared footer. */
+.professional-footer .footer-links a,
+.professional-footer .footer-links a:visited {
+  color: #666 !important;
+}
+.professional-footer .footer-links a:hover,
+.professional-footer .footer-links a:focus-visible {
+  color: #444 !important;
+}
