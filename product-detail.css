@@ -953,3 +953,17 @@ html body .product-viewport .rail > .story > picture > img.bg {
     padding: 3px;
   }
 }
+
+
+/* Hide the thumbnail strip immediately when the PDP close animation starts. */
+.product-detail-thumbnails {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 90ms ease-out, visibility 0s linear;
+}
+.product-detail-layer.is-closing .product-detail-thumbnails {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 90ms ease-out, visibility 0s linear !important;
+}
