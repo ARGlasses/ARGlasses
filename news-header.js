@@ -65,4 +65,13 @@
 
   window.__initNewsHeader = initNewsHeader;
   window.addEventListener('header:ready', initNewsHeader);
+
+  // Load the free ARGlasses product assistant on every page using the shared header.
+  if (!document.querySelector('script[data-arg-assistant]')) {
+    const assistantScript = document.createElement('script');
+    assistantScript.src = '/ask-assistant.js?v=1';
+    assistantScript.defer = true;
+    assistantScript.dataset.argAssistant = '1';
+    document.head.appendChild(assistantScript);
+  }
 })();
