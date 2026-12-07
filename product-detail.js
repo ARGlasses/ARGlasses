@@ -285,7 +285,7 @@
       const left = window.innerWidth >= 1100 ? window.innerWidth * .045 : window.innerWidth * .025;
       const top = window.innerHeight * .14;
       const width = window.innerWidth >= 1100 ? window.innerWidth * .38 : window.innerWidth * .34;
-      return { left, top: window.innerHeight * .16, width, height: window.innerHeight * .66 };
+      return { left, top: window.innerHeight * .16, width, height: window.innerHeight * .64 };
     }
 
     function openDetails(card) {
