@@ -129,7 +129,7 @@
         fetch("./header.html?v=14")
           .then(r => r.text())
           .then(html => {
-            mount.innerHTML = html;const logoLink=mount.querySelector("[data-brand-home]");if(logoLink){logoLink.style.setProperty("color","#000","important");}
+            mount.innerHTML = html;const logoLink=mount.querySelector("[data-brand-home]");if(logoLink){logoLink.style.setProperty("color","#1f1f1f","important");}
 
             // Primary init from header.js (if present and loaded)
             if (typeof window.__initHeader === "function") {
