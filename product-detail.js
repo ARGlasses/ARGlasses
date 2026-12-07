@@ -325,7 +325,7 @@
       revealTimer = 0;
       gallery.classList.remove("product-detail-revealing", "product-detail-revealing-rest");
       gallery.querySelectorAll(".product-detail-return-target").forEach(card => {
-        card.classList.remove("product-detail-return-target");
+        card.classList.remove("product-detail-return-target", "product-detail-return-target-visible");
       });
       gallery.querySelectorAll(".rail > .story").forEach(card => {
         card.style.removeProperty("--pdp-reveal-delay");
@@ -415,13 +415,22 @@
       });
       if (returnTarget) returnTarget.classList.add("product-detail-return-target");
       gallery.classList.add("product-detail-revealing");
+      // Start the restored card at zero opacity, then animate it in on the
+      // next paint so its product image fades just like the surrounding cards.
+      if (returnTarget) {
+        requestAnimationFrame(() => {
+          if (returnTarget.isConnected && gallery.classList.contains("product-detail-revealing")) {
+            returnTarget.classList.add("product-detail-return-target-visible");
+          }
+        });
+      }
       gallery.classList.remove("product-detail-open");
       revealTimer = window.setTimeout(() => {
         gallery.classList.add("product-detail-revealing-rest");
         const fadeDuration = reducedMotion.matches ? 40 : 480;
         revealTimer = window.setTimeout(() => {
           gallery.classList.remove("product-detail-revealing", "product-detail-revealing-rest");
-          if (returnTarget) returnTarget.classList.remove("product-detail-return-target");
+          if (returnTarget) returnTarget.classList.remove("product-detail-return-target", "product-detail-return-target-visible");
           cards.forEach(card => card.style.removeProperty("--pdp-reveal-delay"));
           revealTimer = 0;
         }, fadeDuration + maxRevealDelay + 40);
