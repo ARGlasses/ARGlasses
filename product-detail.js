@@ -68,6 +68,7 @@
     let zoomLens = null;
     let closing = false;
     let closeTimer = 0;
+    let imageSettleTimer = 0;
     let originImageRect = null;
     let previousBodyOverflow = "";
     let suppressCardHoverUntilInput = false;
@@ -309,6 +310,9 @@
       selectedImage = image;
       renderDetails(card);
       renderImageChoices(card);
+      layer.classList.remove("is-image-settled");
+      if (imageSettleTimer) window.clearTimeout(imageSettleTimer);
+      imageSettleTimer = 0;
 
       morphImage = document.createElement("img");
       morphImage.className = "product-detail-morph-image";
@@ -343,6 +347,11 @@
           content.scrollTop = 0;
           content.scrollLeft = 0;
           if (morphImage) setImageRect(morphImage, targetImageRect());
+          // Reveal the information column only after the image has completed its travel.
+          imageSettleTimer = window.setTimeout(() => {
+            layer.classList.add("is-image-settled");
+            imageSettleTimer = 0;
+          }, reducedMotion.matches ? 60 : 980);
           window.setTimeout(() => closeButton.focus({ preventScroll: true }), motionTime() * .55);
         });
       });
@@ -373,6 +382,9 @@
     function closeDetails() {
       if (!layer.classList.contains("is-active") || closing) return;
       closing = true;
+      if (imageSettleTimer) window.clearTimeout(imageSettleTimer);
+      imageSettleTimer = 0;
+      layer.classList.remove("is-image-settled");
       hideImageZoom();
       // Hide and clear thumbnails as soon as close is requested; they must
       // never remain visible when the catalogue is revealed underneath.
@@ -463,6 +475,7 @@
     });
     window.addEventListener("pagehide", () => {
       if (closeTimer) window.clearTimeout(closeTimer);
+      if (imageSettleTimer) window.clearTimeout(imageSettleTimer);
       document.body.style.overflow = "";
     });
   };
