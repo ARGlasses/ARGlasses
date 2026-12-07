@@ -412,7 +412,7 @@
 
       // The catalogue fades back in beneath the returning image. The image's
       // final fade reveals the same-sized card artwork instead of a late jump.
-      closeTimer = window.setTimeout(finishClose, reducedMotion.matches ? 60 : 980);
+      closeTimer = window.setTimeout(finishClose, reducedMotion.matches ? 60 : 1360);
     }
 
     rail.addEventListener("click", event => {
