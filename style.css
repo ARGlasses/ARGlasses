@@ -1665,7 +1665,7 @@ html body a.shop-all-btn:focus {
 .professional-footer .footer-brand > p { color: #666 !important; }
 
 /* Standard header wordmark colour on every page; Guide keeps its dedicated white treatment. */
-body:not(.guide-page) #navbar .logo a { color: #333 !important; }
+body:not(.guide-page) #navbar .logo a { color: #000 !important; }
 
 /* Full-viewport separator above every shared site footer. */
 .professional-footer {
