@@ -84,9 +84,10 @@
   scrollbar-width: thin;
   scrollbar-color: rgba(255,255,255,.22) transparent;
 }
-.product-detail-layer.is-active .product-detail-content {
+.product-detail-layer.is-active.is-image-settled .product-detail-content {
   opacity: 1;
   transform: translateY(0);
+  transition: opacity .55s ease, transform .55s cubic-bezier(.2,.7,.2,1);
 }
 .product-detail-close {
   position: absolute;
