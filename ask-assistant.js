@@ -26,7 +26,7 @@
   ].join('\n');
   const style = document.createElement('style');
   style.id = 'arg-assistant-styles';
-  style.textContent = css;
+  style.textContent = css + '\n#products .rail .product-card.arg-assistant-filter-hidden{display:none!important;visibility:hidden!important;pointer-events:none!important}#products .rail.arg-assistant-filter-active .product-card:not(.arg-assistant-filter-hidden){flex-shrink:0!important}';
   (document.head || document.documentElement).appendChild(style);
 
   function loadProducts() {
@@ -147,87 +147,72 @@
 
   let activeCarouselFilter = null;
   function applyCarouselFilter(query, products) {
-    const q = query.toLowerCase();
+    const q = query.toLowerCase().replace(/[^a-z0-9+ ]/g, ' ').replace(/\s+/g, ' ').trim();
     const rail = document.querySelector('#products .rail');
     if (!rail) return null;
-    const cards = [...rail.querySelectorAll('.story[id^="product-"]')];
+    const cards = [...rail.querySelectorAll('.product-card[data-product-id]')];
     if (!cards.length) return null;
-    const byId = new Map(products.map(p => [String(p.id), p]));
-    const normalise = value => String(value || '').toLowerCase();
-    const reset = /clear (the )?(filters?|filtering)|show (me )?(all|everything)|reset (the )?filters?/.test(q);
+    const reset = /\b(clear|remove|reset)\b.*\b(filters?|filtering)\b|\b(show|display)\s+(me\s+)?(all|everything)\b|\ball products\b/.test(q);
     if (reset) {
-      cards.forEach(card => { card.style.display = ''; card.style.order = ''; });
+      cards.forEach(card => { card.classList.remove('arg-assistant-filter-hidden'); card.style.removeProperty('order'); });
+      rail.classList.remove('arg-assistant-filter-active');
       activeCarouselFilter = null;
-      rail.scrollTo({left: 0, behavior: 'smooth'});
-      return {text: 'All products are back in the carousel.'};
+      rail.scrollTo({left:0,behavior:'smooth'});
+      return {text:'All products are showing again. Your carousel is reset.'};
     }
-
-    let selected = products.slice();
-    let label = '';
-    let mode = 'filter';
-    const categoryRules = [
-      {terms: /\b(display|screen|monitor|micro[- ]?oled)\b/, value: 'display', label: 'display glasses'},
-      {terms: /\b(ai|smart glasses|camera glasses|everyday glasses)\b/, value: 'ai', label: 'AI smart glasses'},
-      {terms: /\b(spatial|true ar|6dof|6 dof)\b/, value: 'spatial', label: 'spatial AR glasses'},
-      {terms: /\b(enterprise|industrial|workplace|field work)\b/, value: 'enterprise', label: 'enterprise glasses'}
-    ];
-    const categoryRule = categoryRules.find(rule => rule.terms.test(q));
-    if (categoryRule) {
-      selected = selected.filter(p => p.category === categoryRule.value);
-      label = categoryRule.label;
-    } else if (/\b(newest|latest|most recent|recently released)\b/.test(q)) {
-      selected.sort((a,b) => (Number(b.year)||0) - (Number(a.year)||0));
-      mode = 'newest';
-      label = 'the newest products';
-    } else if (/\b(most advanced|advanced|best technology|cutting[- ]edge|top[- ]end)\b/.test(q)) {
+    let selected = [], label = '', mode = 'filter';
+    const has = pattern => pattern.test(q);
+    if (has(/\b(ar glasses|augmented reality glasses|true ar glasses)\b/)) {
+      selected = products.filter(p => p.category === 'spatial'); label = 'AR glasses';
+    } else if (has(/\b(display glasses|screen glasses|personal display glasses)\b/)) {
+      selected = products.filter(p => p.category === 'display'); label = 'display glasses';
+    } else if (has(/\b(ai glasses|smart glasses|camera glasses|everyday ai glasses)\b/)) {
+      selected = products.filter(p => p.category === 'ai'); label = 'AI smart glasses';
+    } else if (has(/\b(enterprise|industrial|workplace|field work)\b/)) {
+      selected = products.filter(p => p.category === 'enterprise'); label = 'enterprise glasses';
+    } else if (has(/\b(most advanced|advanced|best technology|cutting edge|top end)\b/)) {
       const score = p => {
         const hay = [p.category,p.display,p.tracking,p.resolution,p.summary].join(' ').toLowerCase();
         return (p.category === 'spatial' ? 5 : 0) +
-          (/6dof|6-dof|slam|spatial mapping|hand tracking/.test(hay) ? 4 : 0) +
-          (/micro[- ]?oled|waveguide|birdbath|optical see-through/.test(hay) ? 2 : 0) +
-          (/eye tracking|hand tracking|inside-out/.test(hay) ? 2 : 0) +
-          (/\b(2026|2025)\b/.test(String(p.year)) ? 1 : 0);
+          (/\b(6dof|6 dof|slam|spatial mapping|hand tracking)\b/.test(hay) ? 4 : 0) +
+          (/\b(micro oled|waveguide|birdbath|optical see through)\b/.test(hay) ? 2 : 0) +
+          (/\b(eye tracking|hand tracking|inside out)\b/.test(hay) ? 2 : 0) +
+          (Number(p.year) >= 2025 ? 1 : 0);
       };
-      selected.sort((a,b) => score(b)-score(a) || (Number(b.year)||0)-(Number(a.year)||0));
-      selected = selected.slice(0, 6);
-      mode = 'advanced';
-      label = /\\b(newest|latest|most recent)\\b/.test(q) ? 'the newest products with advanced features' : 'a shortlist with advanced display and spatial features';
+      selected = products.slice().sort((a,b) => score(b)-score(a) || (Number(b.year)||0)-(Number(a.year)||0)).slice(0,5);
+      mode = 'ranked'; label = 'the 5 most advanced glasses';
+    } else if (has(/\b(newest|latest|most recent|recently released)\b/)) {
+      selected = products.slice().sort((a,b) => (Number(b.year)||0)-(Number(a.year)||0)).slice(0,5);
+      mode = 'ranked'; label = 'the 5 newest glasses';
     } else {
-      const brands = [...new Set(products.map(p => p.brand).filter(Boolean))];
-      const brand = brands.find(name => {
-        const value = normalise(name);
-        return value && (q.includes(value) || value.split(/[ /&]+/).some(part => part.length > 2 && new RegExp('\\\\b'+part.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\  function reply(query, products) {')+'\\\\b').test(q)));
-      });
-      if (brand) {
-        selected = selected.filter(p => normalise(p.brand).includes(normalise(brand)));
-        label = brand + ' products';
-      } else if (/\b(type|category|kind)\b/.test(q)) {
-        return {text: 'Which type would you like to see: display glasses, AI smart glasses, spatial AR glasses or enterprise glasses?'};
-      } else {
-        return null;
-      }
+      const normal = value => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+      const ignored = ['show','find','only','want','products','glasses','company','brand','from','with','please','me'];
+      const requested = q.split(' ').filter(word => word.length > 2 && !ignored.includes(word));
+      const brandMatches = products.filter(p => normal(p.brand).split(' ').some(part => requested.includes(part)));
+      if (brandMatches.length) {
+        selected = brandMatches;
+        const requestedBrands = [...new Set(brandMatches.map(p => p.brand))];
+        label = requestedBrands.length === 1 ? requestedBrands[0] + ' products' : requested.join(' ') + ' products';
+      } else if (has(/\b(type|category|kind)\b/)) {
+        return {text:'Which type would you like: AR glasses, display glasses, AI smart glasses or enterprise glasses?'};
+      } else return null;
     }
     const selectedIds = new Set(selected.map(p => String(p.id)));
     cards.forEach(card => {
-      const id = card.id.replace(/^product-/, '');
-      const product = byId.get(id);
-      const show = product && selectedIds.has(id);
-      card.style.display = show ? '' : 'none';
-      card.style.order = '';
+      const show = selectedIds.has(String(card.dataset.productId));
+      card.classList.toggle('arg-assistant-filter-hidden', !show);
+      card.style.removeProperty('order');
     });
-    if (mode === 'newest' || mode === 'advanced') {
-      const rank = new Map(selected.map((p,index) => [String(p.id), index]));
-      cards.forEach(card => {
-        const id = card.id.replace(/^product-/, '');
-        if (selectedIds.has(id)) card.style.order = String(rank.get(id));
-      });
+    if (mode === 'ranked') {
+      const rank = new Map(selected.map((p,index) => [String(p.id),index]));
+      cards.forEach(card => { const id=String(card.dataset.productId); if(selectedIds.has(id)) card.style.order=String(rank.get(id)); });
     }
-    activeCarouselFilter = {label, mode};
-    rail.scrollTo({left: 0, behavior: 'smooth'});
-    const count = selected.length;
-    return {text: count
-      ? 'Showing ' + count + ' ' + label + ' in the product carousel. Say “clear filters” to see everything again.'
-      : 'I couldn’t find any products for that filter. Try another company or product type.'};
+    rail.classList.add('arg-assistant-filter-active');
+    activeCarouselFilter = {label,mode,count:selected.length};
+    rail.scrollTo({left:0,behavior:'smooth'});
+    return {text:selected.length
+      ? 'Showing ' + selected.length + ' ' + label + ' in the carousel. The filter stays active until you choose another or say “show me everything”.'
+      : 'No products matched that filter. Try another type or company.'};
   }
 
   function reply(query, products) {
@@ -265,7 +250,7 @@
     input.focus();
     if (!messages.childElementCount) {
       addMessage('Hi! Ask me about AR glasses, product specs or comparisons.', 'bot');
-      addSuggestions(['Show me display glasses', 'Show me Meta products', 'Show me the newest and most advanced glasses']);
+      addSuggestions(['Show me AR glasses', 'Show me products by company', 'Show me the 5 most advanced glasses']);
     }
   }
   function close() {
@@ -291,7 +276,8 @@
     send.textContent = '…';
     try {
       const products = await loadProducts();
-      addMessage(reply(query, products).text, 'bot', reply(query, products).links);
+      const result = reply(query, products);
+      addMessage(result.text, 'bot', result.links);
     } catch (_) {
       addMessage('Sorry, I could not load the product catalogue just now. Please try again.', 'bot');
     } finally {
