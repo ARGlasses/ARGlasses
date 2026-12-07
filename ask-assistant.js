@@ -144,8 +144,96 @@
     return clean(product.summary || product.overview) || 'That detail is not listed in our current product database.';
   }
 
+
+  let activeCarouselFilter = null;
+  function applyCarouselFilter(query, products) {
+    const q = query.toLowerCase();
+    const rail = document.querySelector('#products .rail');
+    if (!rail) return null;
+    const cards = [...rail.querySelectorAll('.story[id^="product-"]')];
+    if (!cards.length) return null;
+    const byId = new Map(products.map(p => [String(p.id), p]));
+    const normalise = value => String(value || '').toLowerCase();
+    const reset = /clear (the )?(filters?|filtering)|show (me )?(all|everything)|reset (the )?filters?/.test(q);
+    if (reset) {
+      cards.forEach(card => { card.style.display = ''; card.style.order = ''; });
+      activeCarouselFilter = null;
+      rail.scrollTo({left: 0, behavior: 'smooth'});
+      return {text: 'All products are back in the carousel.'};
+    }
+
+    let selected = products.slice();
+    let label = '';
+    let mode = 'filter';
+    const categoryRules = [
+      {terms: /\b(display|screen|monitor|micro[- ]?oled)\b/, value: 'display', label: 'display glasses'},
+      {terms: /\b(ai|smart glasses|camera glasses|everyday glasses)\b/, value: 'ai', label: 'AI smart glasses'},
+      {terms: /\b(spatial|true ar|6dof|6 dof)\b/, value: 'spatial', label: 'spatial AR glasses'},
+      {terms: /\b(enterprise|industrial|workplace|field work)\b/, value: 'enterprise', label: 'enterprise glasses'}
+    ];
+    const categoryRule = categoryRules.find(rule => rule.terms.test(q));
+    if (categoryRule) {
+      selected = selected.filter(p => p.category === categoryRule.value);
+      label = categoryRule.label;
+    } else if (/\b(newest|latest|most recent|recently released)\b/.test(q)) {
+      selected.sort((a,b) => (Number(b.year)||0) - (Number(a.year)||0));
+      mode = 'newest';
+      label = 'the newest products';
+    } else if (/\b(most advanced|advanced|best technology|cutting[- ]edge|top[- ]end)\b/.test(q)) {
+      const score = p => {
+        const hay = [p.category,p.display,p.tracking,p.resolution,p.summary].join(' ').toLowerCase();
+        return (p.category === 'spatial' ? 5 : 0) +
+          (/6dof|6-dof|slam|spatial mapping|hand tracking/.test(hay) ? 4 : 0) +
+          (/micro[- ]?oled|waveguide|birdbath|optical see-through/.test(hay) ? 2 : 0) +
+          (/eye tracking|hand tracking|inside-out/.test(hay) ? 2 : 0) +
+          (/\b(2026|2025)\b/.test(String(p.year)) ? 1 : 0);
+      };
+      selected.sort((a,b) => score(b)-score(a) || (Number(b.year)||0)-(Number(a.year)||0));
+      selected = selected.slice(0, 6);
+      mode = 'advanced';
+      label = 'a shortlist with advanced display and spatial features';
+    } else {
+      const brands = [...new Set(products.map(p => p.brand).filter(Boolean))];
+      const brand = brands.find(name => {
+        const value = normalise(name);
+        return value && (q.includes(value) || value.split(/[ /&]+/).some(part => part.length > 2 && new RegExp('\\\\b'+part.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\  function reply(query, products) {')+'\\\\b').test(q)));
+      });
+      if (brand) {
+        selected = selected.filter(p => normalise(p.brand).includes(normalise(brand)));
+        label = brand + ' products';
+      } else if (/\b(type|category|kind)\b/.test(q)) {
+        return {text: 'Which type would you like to see: display glasses, AI smart glasses, spatial AR glasses or enterprise glasses?'};
+      } else {
+        return null;
+      }
+    }
+    const selectedIds = new Set(selected.map(p => String(p.id)));
+    cards.forEach(card => {
+      const id = card.id.replace(/^product-/, '');
+      const product = byId.get(id);
+      const show = product && selectedIds.has(id);
+      card.style.display = show ? '' : 'none';
+      card.style.order = '';
+    });
+    if (mode === 'newest' || mode === 'advanced') {
+      const rank = new Map(selected.map((p,index) => [String(p.id), index]));
+      cards.forEach(card => {
+        const id = card.id.replace(/^product-/, '');
+        if (selectedIds.has(id)) card.style.order = String(rank.get(id));
+      });
+    }
+    activeCarouselFilter = {label, mode};
+    rail.scrollTo({left: 0, behavior: 'smooth'});
+    const count = selected.length;
+    return {text: count
+      ? 'Showing ' + count + ' ' + label + ' in the product carousel. Say “clear filters” to see everything again.'
+      : 'I couldn’t find any products for that filter. Try another company or product type.'};
+  }
+
   function reply(query, products) {
     const q = query.toLowerCase();
+    const carouselAction = applyCarouselFilter(query, products);
+    if (carouselAction) return {text: carouselAction.text, links: []};
     const matches = findProducts(query, products);
     const wantsCompare = /compare|difference|versus|\bvs\b|which is better/.test(q);
     if (wantsCompare && matches.length >= 2) {
@@ -177,7 +265,7 @@
     input.focus();
     if (!messages.childElementCount) {
       addMessage('Hi! Ask me about AR glasses, product specs or comparisons.', 'bot');
-      addSuggestions(['What does XREAL One cost?', 'Does Ray-Ban Meta Gen 2 work with iPhone?', 'Compare XREAL One and VITURE Beast']);
+      addSuggestions(['Show me glasses by type', 'Show me Meta products', 'Show me the newest and most advanced glasses']);
     }
   }
   function close() {
