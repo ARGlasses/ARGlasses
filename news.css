@@ -440,3 +440,23 @@ body.news-article .hero-img img{border:0 !important;box-shadow:none !important;}
     padding-top: 6rem;
   }
 }
+
+
+/* Match the shared footer treatment on the News hub and every News article. */
+body.news-hub .professional-footer,
+body.news-article .professional-footer {
+  border-top: 0 !important;
+  position: relative;
+}
+body.news-hub .professional-footer .footer-links a,
+body.news-hub .professional-footer .footer-links a:visited,
+body.news-article .professional-footer .footer-links a,
+body.news-article .professional-footer .footer-links a:visited {
+  color: #666 !important;
+}
+body.news-hub .professional-footer .footer-links a:hover,
+body.news-hub .professional-footer .footer-links a:focus-visible,
+body.news-article .professional-footer .footer-links a:hover,
+body.news-article .professional-footer .footer-links a:focus-visible {
+  color: #444 !important;
+}
