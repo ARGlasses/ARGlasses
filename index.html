@@ -2235,23 +2235,10 @@
         const manufacturerOptions = manufacturerFilter.querySelector('.manufacturer-options');
         const selectedManufacturers = new Set();
         manufacturerClear.addEventListener('click', () => {
-          spinHeaderLogoFromCompanyFilter();
-          // Reset every carousel filter, not just the company selection.
-          selectedManufacturers.clear();
-          comparisonFilterKey = '';
-          assistantFilterKey = '';
-          manufacturerOptions.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
-            checkbox.checked = false;
-          });
-          manufacturerValue.textContent = 'Company';
-          manufacturerOptions.hidden = true;
-          manufacturerTrigger.setAttribute('aria-expanded', 'false');
-          refreshVisibleProducts();
-          // Clear any Compare Models picks and close the next-steps prompt.
+          // Clear Compare Models picks before the single full-page navigation.
+          // The reload itself resets all filters and transient homepage UI.
           window.dispatchEvent(new Event("arglasses:clear-gallery-selection"));
-          // Return to a genuinely fresh homepage: reset scroll, filters, picks,
-          // comparison URL state and any transient panels with a full reload.
-          window.location.assign(window.location.pathname);
+          window.location.replace(window.location.pathname);
         });
         manufacturerNames.forEach(name => {
           const option = document.createElement('label');
