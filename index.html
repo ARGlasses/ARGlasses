@@ -2264,18 +2264,6 @@
         manufacturerOk.type = 'button';
         manufacturerOk.className = 'manufacturer-ok';
         manufacturerOk.textContent = 'OK';
-        // Re-trigger the exact header-logo animation used on page load.
-        // The Company filter is client-side, so no navigation/load event occurs.
-        function spinHeaderLogoFromCompanyFilter() {
-          if (window.matchMedia('(min-width: 769px)').matches &&
-              !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            const logo = document.querySelector('#navbar .logo img');
-            if (!logo) return;
-            logo.classList.remove('logo-intro-spin');
-            void logo.offsetWidth;
-            logo.classList.add('logo-intro-spin');
-          }
-        }
         // Spin the homepage header logo once when the homepage finishes loading or refreshing.
   window.addEventListener('load', () => {
     if (window.matchMedia('(min-width: 769px)').matches &&
@@ -2289,13 +2277,6 @@
     }
   }, { once: true });
 
-  // Also spin the header logo when a comparison panel's Clear selection button is used.
-        document.addEventListener('click', event => {
-          const clearSelectionButton = event.target.closest('button');
-          if (clearSelectionButton && clearSelectionButton.textContent.trim().toLowerCase() === 'clear selection') {
-            spinHeaderLogoFromCompanyFilter();
-          }
-        }, true);
         manufacturerOk.addEventListener('click', () => {
           manufacturerOptions.hidden = true;
           manufacturerTrigger.setAttribute('aria-expanded', 'false');
