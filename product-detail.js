@@ -108,7 +108,7 @@
     // Additional product-only images researched from manufacturer stores and product listings.
     // The carousel image remains the PDP's default and is never overwritten.
     const extraProductImages = {
-      "xreal-one-pro": ["https://cdn.shopify.com/s/files/1/0832/0486/6336/files/R-6V-N-Gina-04.png?v=1750831818&width=1946", "https://digitalwalker.ph/cdn/shop/files/ginee_20251021121716489_1221937467_1000x563.jpg?v=1764814565"],
+      "xreal-one-pro": ["https://cdn.shopify.com/s/files/1/0832/0486/6336/files/R-6V-N-Gina-04.png?v=1750831818&width=1946", "https://digitalwalker.ph/cdn/shop/files/ginee_20251021121716489_1221937467_1000x563.jpg?v=1764814565", "https://eu.shop.xreal.com/cdn/shop/files/00-_-1_e7ca4bcd-92b8-4c9d-b4c2-b4caf5a90d6e.jpg?v=1736747719&width=1426"],
       "rayneo-x3-pro": ["https://prcdn.freetls.fastly.net/release_image/90434/14/90434-14-e82f89bd9bb8ecd954f84e33e20da1fe-750x946.jpg?auto=webp&fit=bounds&format=jpeg&height=1260&width=2400", "https://jp.rayneo.com/cdn/shop/files/51475.png?v=1768876138"],
       "meta-rayban-display": ["https://d29szjachogqwa.cloudfront.net/videos/user-uploaded/meta_display_group_black.jpg", "https://cdn.mgig.fr/2026/01/mg-91343b6d-w2504-w828-w1300.jpg"],
       "snap-specs-2026": ["https://resizer.mail.ru/p/ac909786-5938-557e-afb7-20d735dcb17b/AQAKasuNfW99QGVlRdND-U-Tm2xB6eaMOVYYEUjs3dk4_iCTo8UgwntLUVixrY8eH5-q8qQJLa5YQxZdoIHrtl2i1O8.jpg", "https://media.wareable.com/images/featured-big/2026/06/snap-specs-2026.jpg"],
@@ -144,6 +144,9 @@
       "viture-luma": ["https://shop.viture.com/cdn/shop/files/P6C_10.jpg?v=1754122996"],
       "even-g1": ["https://ifdalivestorage.blob.core.windows.net/user-uploads/1141323/680098/aa8ee79a-4283-43a2-b5ed-88e4191681f7/er_web_desktop_-_model_1000.png"],
       "vive-eagle": ["https://myhtcstore.vive.com/media/catalog/product/cache/c0ccb1ce4a3eb7021046f367f29b30ff/e/a/eae_l6_black_clearlens_2.png"]
+      "rayneo-x2": ["https://www.rayneo.com/cdn/shop/products/Untitleddesign_6.jpg?v=1774235512&width=800"],
+      "viture-luma-pro": ["https://static4.megadron.pl/hpeciai/3c8b0540f1a82f0fc54c6eb238433448/pol_pl_Okulary-VITURE-XR-Luma-Pro-32569_4.webp"],
+      "viture-pro-2": ["https://www.viture.com/_next/image?q=90&url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0762%2F8760%2F7065%2Ffiles%2FCl_N6P_BK_01.jpg%3Fv%3D1732280187&w=3840"],
     };
 
     function renderDetails(card) {
