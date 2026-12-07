@@ -122,7 +122,15 @@
       "oakley-meta-vanguard": ["https://cdn.shoplightspeed.com/shops/634319/files/73306607/1024x1024x2/oakley-meta-vanguard-ai-glasses.jpg"],
       "solos-airgo-v2": ["https://solosglasses.com/cdn/shop/files/1_3_99a0c5ed-6100-499d-be54-d0a5910e5784.png?v=1776418484&width=1214"],
       "meta-glasses": ["https://cdn.sanity.io/images/r9400t60/production/f91ef4c0f9863cd40cf53bd1701532ba43b746d9-1936x1046.webp?auto=format&fit=max&q=75&w=3840"],
-      "rokid-glasses": ["https://ksp.co.il/shop/items/512/465044.jpg"]
+      "rokid-glasses": ["https://ksp.co.il/shop/items/512/465044.jpg"],
+      "xreal-1-pro-plus": ["https://cdn.shopify.com/s/files/1/0832/0486/6336/files/R-6V-N-Gina-04.png?v=1750831818&width=1946"],
+      "viture-pro-xr": ["https://gomagcdn.ro/domains2/antechsim.ro/files/product/large/ochelari-ar-viture-pro-xr-descopera-realitatea-augmentata-pentru-gaming-munca-si-divertisment-916415.png"],
+      "rayneo-io": ["https://cdn.tomshw.it/storage/media/2026/08/108781/Frame_2_966b3926-0472-41a2-8210-ee0f97caa3a8-png.webp"],
+      "realwear-navigator-520": ["https://d2j6dbq0eux0bg.cloudfront.net/images/74295016/3456736463.jpg"],
+      "magic-leap-2": ["https://immersive-display.com/5115-home_default/magic-leap-2.jpg"],
+      "viture-luma-ultra": ["https://cdn.shopify.com/s/files/1/0762/8760/7065/files/P6S_16.jpg?v=1762503453"],
+      "rog-xreal-r1": ["https://prcdn.freetls.fastly.net/release_image/70978/276/70978-276-ea5b84ddd303144d25424baa903335fe-1920x1280.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950"],
+      "rokid-ai-style": ["https://gizmodo.com/app/uploads/2025/12/Rokid-Ai-Glasses-Style-1-960x648.jpg"]
     };
 
     function renderDetails(card) {
