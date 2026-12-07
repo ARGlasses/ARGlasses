@@ -1692,3 +1692,26 @@ body:not(.guide-page) #navbar .logo a { color: #000 !important; }
 .professional-footer .footer-links a:focus-visible {
   color: #444 !important;
 }
+
+
+/* Keep footer policy links flush-left with their heading and remove all list markers. */
+.professional-footer .footer-links {
+  text-align: left !important;
+}
+.professional-footer .footer-links ul {
+  list-style: none !important;
+  list-style-type: none !important;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
+.professional-footer .footer-links li {
+  list-style: none !important;
+  list-style-type: none !important;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
+.professional-footer .footer-links li::before,
+.professional-footer .footer-links li::marker {
+  content: none !important;
+  display: none !important;
+}
