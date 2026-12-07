@@ -71,6 +71,7 @@
     let revealAnimations = [];
     let restoreRevealControls = null;
     let restoreRevealTransitions = null;
+    let controlsRevealTimer = 0;
     let imageSettleTimer = 0;
     let originImageRect = null;
     let previousBodyOverflow = "";
@@ -322,6 +323,8 @@
     }
 
     function cancelGalleryReveal() {
+      if (controlsRevealTimer) window.clearTimeout(controlsRevealTimer);
+      controlsRevealTimer = 0;
       revealAnimations.forEach(animation => {
         try { animation.cancel(); } catch (_) {}
       });
@@ -478,6 +481,19 @@
       });
       revealAnimations = cardAnimations;
 
+      // Show the gutter controls as soon as the final staggered card group
+      // begins fading in, rather than waiting for that group's fade to finish.
+      const finalCardDelay = reduced || targetIndex < 0
+        ? 0
+        : Math.min(Math.max(targetIndex, cards.length - 1 - targetIndex) * 115, 1100);
+      controlsRevealTimer = window.setTimeout(() => {
+        controlsRevealTimer = 0;
+        if (restoreRevealControls) {
+          restoreRevealControls();
+          restoreRevealControls = null;
+        }
+      }, finalCardDelay + (reduced ? 0 : 25));
+
       // Removing the PDP state and starting animations happen in the same
       // task, so the browser never paints the unanimated catalogue in between.
       gallery.classList.remove("product-detail-open");
@@ -501,12 +517,6 @@
           restoreRevealTransitions = null;
         }
 
-        // Reveal the gutter controls immediately on the frame after the
-        // final product-card animation completes; no additional fade or delay.
-        if (restoreRevealControls) {
-          restoreRevealControls();
-          restoreRevealControls = null;
-        }
       });
     }
 
