@@ -206,11 +206,12 @@
       } else return null;
     }
 
+    selected = selected.slice(0, 5);
     const selectedIds = selected.map(p => String(p.id));
     window.__setGalleryAssistantFilter(selectedIds);
     activeCarouselFilter = {label,mode,count:selected.length};
     return {text:selected.length
-      ? 'Showing only ' + selected.length + ' matching ' + label + ' in the carousel. All other products are hidden. Choose another filter or say “show me everything” to clear it.'
+      ? 'Showing only the top ' + selected.length + ' matching ' + label + ' in the carousel. All other products are hidden. Choose another filter or say “show me everything” to clear it.'
       : 'No products matched that filter, so the carousel is showing no product cards. Try another type, company or feature.'};
   }
 
@@ -249,7 +250,7 @@
     input.focus();
     if (!messages.childElementCount) {
       addMessage('Hi! Ask me about AR glasses, product specs or comparisons.', 'bot');
-      addSuggestions(['Show me AR glasses', 'Show me Meta products', 'Show me the 5 most advanced glasses']);
+      addSuggestions(['Show me the top 5 AR glasses', 'Show me the top 5 Meta glasses', 'Show me the top 5 most advanced glasses']);
     }
   }
   function close() {
