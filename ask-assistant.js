@@ -18,6 +18,9 @@
     '.arg-assistant-suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}',
     '.arg-assistant-suggestions button,.arg-assistant-suggestions a{border:1px solid #cbd9e4;background:#fff;color:#075b91;border-radius:999px;padding:6px 9px;font:500 11px Poppins,system-ui,sans-serif;cursor:pointer;text-decoration:none}',
     '.arg-assistant-form{display:flex;align-items:center;gap:7px;padding:11px;border-top:1px solid #e1e7ec;background:#fff}',
+    '.arg-assistant-footer{padding:0 11px 11px;background:#fff}',
+    '#arg-assistant-bottom-close{display:block;width:100%;min-height:36px;border:1px solid #cbd5df;border-radius:10px;background:#f5f8fa;color:#29465b;padding:8px 12px;font:500 12px Poppins,system-ui,sans-serif;cursor:pointer}',
+    '#arg-assistant-bottom-close:hover{background:#eaf1f5}',
     '#arg-assistant-input{display:block;flex:1 1 auto;width:0;min-width:0;height:46px;border:1px solid #cbd5df;border-radius:11px;padding:12px 13px;font:14px Poppins,system-ui,sans-serif;outline-offset:2px}',
     '#arg-assistant-send{flex:0 0 58px;width:58px;height:40px;min-width:58px;min-height:40px;border:0;border-radius:10px;background:#075b91;color:#fff;padding:0 8px;font:600 12px Poppins,system-ui,sans-serif;cursor:pointer}',
     '.arg-assistant-note{font-size:10px;color:#6b7783;padding:0 13px 10px;background:#fff}',
@@ -45,7 +48,7 @@
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-label', 'Ask AR Glasses assistant');
   panel.setAttribute('aria-modal', 'false');
-  panel.innerHTML = '<div class="arg-assistant-head"><strong>Ask AR Glasses</strong><button id="arg-assistant-close" type="button" aria-label="Close chat">×</button></div><div id="arg-assistant-messages" aria-live="polite"></div><form class="arg-assistant-form" id="arg-assistant-form"><input id="arg-assistant-input" maxlength="500" autocomplete="off" placeholder="Type your question…" aria-label="Your question"><button id="arg-assistant-send" type="submit">Send</button></form>';
+  panel.innerHTML = '<div class="arg-assistant-head"><strong>Ask AR Glasses</strong><button id="arg-assistant-close" type="button" aria-label="Close chat">×</button></div><div id="arg-assistant-messages" aria-live="polite"></div><form class="arg-assistant-form" id="arg-assistant-form"><input id="arg-assistant-input" maxlength="500" autocomplete="off" placeholder="Type your question…" aria-label="Your question"><button id="arg-assistant-send" type="submit">Send</button></form><div class="arg-assistant-footer"><button id="arg-assistant-bottom-close" type="button">Close chat</button></div>';
   const launch = document.createElement('button');
   launch.id = 'arg-assistant-launch';
   launch.type = 'button';
@@ -261,6 +264,7 @@
 
   launch.addEventListener('click', () => panel.classList.contains('open') ? close() : open());
   panel.querySelector('#arg-assistant-close').addEventListener('click', close);
+  panel.querySelector('#arg-assistant-bottom-close').addEventListener('click', close);
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && panel.classList.contains('open')) close();
   });
