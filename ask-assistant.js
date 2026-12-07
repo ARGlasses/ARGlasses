@@ -17,19 +17,19 @@
     '.arg-assistant-msg a{color:#075b91;text-decoration:underline;font-weight:600}',
     '.arg-assistant-suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}',
     '.arg-assistant-suggestions button,.arg-assistant-suggestions a{border:1px solid #cbd9e4;background:#fff;color:#075b91;border-radius:999px;padding:6px 9px;font:500 11px Poppins,system-ui,sans-serif;cursor:pointer;text-decoration:none}',
-    '.arg-assistant-form{display:flex;align-items:center;gap:7px;padding:11px;border-top:1px solid #e1e7ec;background:#fff}',
-    '.arg-assistant-footer{padding:0 11px 11px;background:#fff}',
-    '#arg-assistant-bottom-close{display:block;width:100%;min-height:36px;border:1px solid #cbd5df;border-radius:10px;background:#f5f8fa;color:#29465b;padding:8px 12px;font:500 12px Poppins,system-ui,sans-serif;cursor:pointer}',
+    '.arg-assistant-form{display:flex;align-items:center;gap:7px;padding:8px 11px 2px!important;margin:0!important;border-top:1px solid #e1e7ec;background:#fff}',
+    '.arg-assistant-footer{padding:2px 11px 6px!important;margin:0!important;min-height:0!important;background:#fff;flex:0 0 auto}',
+    '#arg-assistant-bottom-close{display:block;width:100%;min-height:32px!important;border:1px solid #cbd5df;border-radius:10px;background:#f5f8fa;color:#29465b;padding:6px 12px!important;font:500 12px Poppins,system-ui,sans-serif;cursor:pointer;line-height:1.2}',
     '#arg-assistant-bottom-close:hover{background:#eaf1f5}',
     '#arg-assistant-input{display:block;flex:1 1 auto;width:0;min-width:0;height:46px;border:1px solid #cbd5df;border-radius:11px;padding:12px 13px;font:14px Poppins,system-ui,sans-serif;outline-offset:2px}',
     '#arg-assistant-send{flex:0 0 58px;width:58px;height:40px;min-width:58px;min-height:40px;border:0;border-radius:10px;background:#075b91;color:#fff;padding:0 8px;font:600 12px Poppins,system-ui,sans-serif;cursor:pointer}',
     '.arg-assistant-note{font-size:10px;color:#6b7783;padding:0 13px 10px;background:#fff}',
     '@media(max-width:520px){#arg-assistant-launch{left:auto!important;right:14px!important;top:auto!important;bottom:14px!important;width:54px!important;min-width:54px!important;max-width:54px!important;height:54px!important;min-height:54px!important;max-height:54px!important;flex-basis:54px!important;padding:0!important}#arg-assistant-panel{right:8px;bottom:68px;width:calc(100vw - 16px);height:min(640px,calc(100svh - 88px));border-radius:16px}}',
     '@media(prefers-reduced-motion:no-preference){#arg-assistant-launch{transition:transform .15s,background .15s}}'
-  ].join('\n');
+  ].join('\\n');
   const style = document.createElement('style');
   style.id = 'arg-assistant-styles';
-  style.textContent = css + '\n#products .rail .product-card.arg-assistant-filter-hidden{display:none!important;visibility:hidden!important;pointer-events:none!important}#products .rail.arg-assistant-filter-active .product-card:not(.arg-assistant-filter-hidden){flex-shrink:0!important}';
+  style.textContent = css + '\\n#products .rail .product-card.arg-assistant-filter-hidden{display:none!important;visibility:hidden!important;pointer-events:none!important}#products .rail.arg-assistant-filter-active .product-card:not(.arg-assistant-filter-hidden){flex-shrink:0!important}';
   (document.head || document.documentElement).appendChild(style);
 
   function loadProducts() {
@@ -108,7 +108,7 @@
   function productName(product) { return [product.brand, product.name].filter(Boolean).join(' '); }
 
   function findProducts(query, products) {
-    const q = query.toLowerCase().replace(/[^a-z0-9+ ]/g, ' ').replace(/\s+/g, ' ').trim();
+    const q = query.toLowerCase().replace(/[^a-z0-9+ ]/g, ' ').replace(/\\s+/g, ' ').trim();
     const words = q.split(' ').filter(word => word.length > 2);
     return products.map(product => {
       const name = productName(product).toLowerCase();
@@ -147,41 +147,38 @@
     return clean(product.summary || product.overview) || 'That detail is not listed in our current product database.';
   }
 
-
   let activeCarouselFilter = null;
   function applyCarouselFilter(query, products) {
-    const q = query.toLowerCase().replace(/[^a-z0-9+£. ]/g, ' ').replace(/\s+/g, ' ').trim();
+    const q = query.toLowerCase().replace(/[^a-z0-9+£. ]/g, ' ').replace(/\\s+/g, ' ').trim();
     if (typeof window.__setGalleryAssistantFilter !== 'function') return null;
-
-    const reset = /\b(clear|remove|reset)\b.*\b(filters?|filtering)\b|\b(show|display)\s+(me\s+)?(all|everything)\b|\ball products\b/.test(q);
+    const reset = /\\b(clear|remove|reset)\\b.*\\b(filters?|filtering)\\b|\\b(show|display)\\s+(me\\s+)?(all|everything)\\b|\\ball products\\b/.test(q);
     if (reset) {
       window.__setGalleryAssistantFilter(null);
       activeCarouselFilter = null;
       return {text:'All products are showing again. Your carousel filters are cleared.'};
     }
-
     let selected = [], label = '', mode = 'filter';
     const has = pattern => pattern.test(q);
-    if (has(/\b(ar glasses|augmented reality glasses|true ar glasses)\b/)) {
+    if (has(/\\b(ar glasses|augmented reality glasses|true ar glasses)\\b/)) {
       selected = products.filter(p => p.category === 'spatial'); label = 'AR glasses';
-    } else if (has(/\b(display glasses|screen glasses|personal display glasses)\b/)) {
+    } else if (has(/\\b(display glasses|screen glasses|personal display glasses)\\b/)) {
       selected = products.filter(p => p.category === 'display'); label = 'display glasses';
-    } else if (has(/\b(ai glasses|smart glasses|camera glasses|everyday ai glasses)\b/)) {
+    } else if (has(/\\b(ai glasses|smart glasses|camera glasses|everyday ai glasses)\\b/)) {
       selected = products.filter(p => p.category === 'ai'); label = 'AI smart glasses';
-    } else if (has(/\b(enterprise|industrial|workplace|field work)\b/)) {
+    } else if (has(/\\b(enterprise|industrial|workplace|field work)\\b/)) {
       selected = products.filter(p => p.category === 'enterprise'); label = 'enterprise glasses';
-    } else if (has(/\b(most advanced|advanced|best technology|cutting edge|top end)\b/)) {
+    } else if (has(/\\b(most advanced|advanced|best technology|cutting edge|top end)\\b/)) {
       const score = p => {
         const hay = [p.category,p.display,p.tracking,p.resolution,p.summary].join(' ').toLowerCase();
         return (p.category === 'spatial' ? 5 : 0) +
-          (/\b(6dof|6 dof|slam|spatial mapping|hand tracking)\b/.test(hay) ? 4 : 0) +
-          (/\b(micro oled|waveguide|birdbath|optical see through)\b/.test(hay) ? 2 : 0) +
-          (/\b(eye tracking|hand tracking|inside out)\b/.test(hay) ? 2 : 0) +
+          (/\\b(6dof|6 dof|slam|spatial mapping|hand tracking)\\b/.test(hay) ? 4 : 0) +
+          (/\\b(micro oled|waveguide|birdbath|optical see through)\\b/.test(hay) ? 2 : 0) +
+          (/\\b(eye tracking|hand tracking|inside out)\\b/.test(hay) ? 2 : 0) +
           (Number(p.year) >= 2025 ? 1 : 0);
       };
       selected = products.slice().sort((a,b) => score(b)-score(a) || (Number(b.year)||0)-(Number(a.year)||0)).slice(0,5);
       mode = 'ranked'; label = 'the 5 most advanced glasses';
-    } else if (has(/\b(newest|latest|most recent|recently released)\b/)) {
+    } else if (has(/\\b(newest|latest|most recent|recently released)\\b/)) {
       selected = products.slice().sort((a,b) => (Number(b.year)||0)-(Number(a.year)||0)).slice(0,5);
       mode = 'ranked'; label = 'the 5 newest glasses';
     } else {
@@ -204,11 +201,10 @@
         ].join(' '));
         selected = products.filter(p => requested.every(word => searchable(p).includes(word)));
         label = requested.join(' ') + ' products';
-      } else if (has(/\b(type|category|kind)\b/)) {
+      } else if (has(/\\b(type|category|kind)\\b/)) {
         return {text:'Which type would you like: AR glasses, display glasses, AI smart glasses or enterprise glasses?'};
       } else return null;
     }
-
     selected = selected.slice(0, 5);
     const selectedIds = selected.map(p => String(p.id));
     window.__setGalleryAssistantFilter(selectedIds);
@@ -223,7 +219,7 @@
     const carouselAction = applyCarouselFilter(query, products);
     if (carouselAction) return {text: carouselAction.text, links: []};
     const matches = findProducts(query, products);
-    const wantsCompare = /compare|difference|versus|\bvs\b|which is better/.test(q);
+    const wantsCompare = /compare|difference|versus|\\bvs\\b|which is better/.test(q);
     if (wantsCompare && matches.length >= 2) {
       const a = matches[0], b = matches[1];
       const lines = [
@@ -231,17 +227,17 @@
         productName(b) + ': ' + (clean(b.priceText) || 'Price not listed') + '; ' + (clean(b.weight) || 'weight not listed') + '.',
         'Quick comparison: ' + (clean(a.display) || 'Display details unavailable') + ' vs ' + (clean(b.display) || 'display details unavailable') + '.'
       ];
-      return { text: lines.join('\n'), links: [a, b].filter(p => p.source).map(p => ({ label: 'Source: ' + productName(p), url: p.source })) };
+      return { text: lines.join('\\n'), links: [a, b].filter(p => p.source).map(p => ({ label: 'Source: ' + productName(p), url: p.source })) };
     }
     if (matches.length) {
       const product = matches[0];
       const answer = fieldAnswer(product, q);
-      const text = productName(product) + '\n' + answer + '\n\nI can also help with price, weight, display, tracking, compatibility or compare it with another model.';
+      const text = productName(product) + '\\n' + answer + '\\n\\nI can also help with price, weight, display, tracking, compatibility or compare it with another model.';
       return { text, links: product.source ? [{ label: 'Product source', url: product.source }] : [] };
     }
     if (/compare|best|recommend|which/.test(q) && products.length) {
-      const list = products.slice(0, 4).map(productName).join('\n');
-      return { text: 'I can compare models in our catalogue. Which products are you considering?\n\nPopular catalogue entries:\n' + list, links: [] };
+      const list = products.slice(0, 4).map(productName).join('\\n');
+      return { text: 'I can compare models in our catalogue. Which products are you considering?\\n\\nPopular catalogue entries:\\n' + list, links: [] };
     }
     const search = 'https://www.google.com/search?q=' + encodeURIComponent(query + ' AR glasses');
     return { text: 'I couldn’t find that exact detail in the ARGlasses product database. This free version does not have live AI or web search, but you can search the web for the question. I can answer product-spec questions using the catalogue.', links: [{ label: 'Search the web for this question', url: search }] };
@@ -261,7 +257,6 @@
     launch.setAttribute('aria-expanded', 'false');
     launch.focus();
   }
-
   let autoCloseTimer = null;
   panel.addEventListener('pointerleave', event => {
     if (event.pointerType !== 'mouse' || !panel.classList.contains('open')) return;
@@ -273,14 +268,12 @@
   panel.addEventListener('pointerenter', event => {
     if (event.pointerType === 'mouse') clearTimeout(autoCloseTimer);
   });
-
   launch.addEventListener('click', () => panel.classList.contains('open') ? close() : open());
   panel.querySelector('#arg-assistant-close').addEventListener('click', close);
   panel.querySelector('#arg-assistant-bottom-close').addEventListener('click', close);
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && panel.classList.contains('open')) close();
   });
-
   form.addEventListener('submit', async event => {
     event.preventDefault();
     const query = input.value.trim();
