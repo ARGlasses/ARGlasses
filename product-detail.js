@@ -327,6 +327,9 @@
       gallery.querySelectorAll(".product-detail-return-target").forEach(card => {
         card.classList.remove("product-detail-return-target");
       });
+      gallery.querySelectorAll(".rail > .story").forEach(card => {
+        card.style.removeProperty("--pdp-reveal-delay");
+      });
       const image = card.querySelector("img.bg");
       if (!image) return;
       selectedCard = card;
@@ -397,16 +400,31 @@
       // Once the image has landed, reveal its own card first, then fade in
       // every other card and the gallery controls exactly once.
       const returnTarget = selectedCard && selectedCard.isConnected ? selectedCard : null;
+      const cards = Array.from(rail.querySelectorAll(":scope > .story"));
+      const targetIndex = returnTarget ? cards.indexOf(returnTarget) : -1;
+      let maxRevealDelay = 0;
+      cards.forEach((card, index) => {
+        card.style.removeProperty("--pdp-reveal-delay");
+        if (!returnTarget || index === targetIndex) return;
+        // Cards one place either side share the first wave, then the next
+        // pair share the next wave, moving outwards from the restored card.
+        const distance = Math.abs(index - targetIndex);
+        const delay = reducedMotion.matches ? 0 : Math.min(distance * 115, 1100);
+        card.style.setProperty("--pdp-reveal-delay", delay + "ms");
+        maxRevealDelay = Math.max(maxRevealDelay, delay);
+      });
       if (returnTarget) returnTarget.classList.add("product-detail-return-target");
       gallery.classList.add("product-detail-revealing");
       gallery.classList.remove("product-detail-open");
       revealTimer = window.setTimeout(() => {
         gallery.classList.add("product-detail-revealing-rest");
+        const fadeDuration = reducedMotion.matches ? 40 : 480;
         revealTimer = window.setTimeout(() => {
           gallery.classList.remove("product-detail-revealing", "product-detail-revealing-rest");
           if (returnTarget) returnTarget.classList.remove("product-detail-return-target");
+          cards.forEach(card => card.style.removeProperty("--pdp-reveal-delay"));
           revealTimer = 0;
-        }, reducedMotion.matches ? 40 : 560);
+        }, fadeDuration + maxRevealDelay + 40);
       }, reducedMotion.matches ? 0 : 180);
       document.body.style.overflow = previousBodyOverflow;
       closing = false;
