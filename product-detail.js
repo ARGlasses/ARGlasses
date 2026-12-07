@@ -16,6 +16,7 @@
       if (value == null) return false;
       const text = String(value).trim();
       return Boolean(text) && !/^(—|–|-|n\/a|na|unknown|not stated(?: in source checked)?|not disclosed(?: in source checked)?|not published(?: in the official specification reviewed)?|not confirmed)$/i.test(text);
+      "vuzix-shield": ["https://assets-eu-01.kc-usercontent.com/8ff24b0e-57a3-0157-62d1-fa4ac9734eb5/96925aec-84e8-473b-befd-3964e46ac431/test-vuzix-shield-bifocal-smart-glasses.jpg?auto=format&lossless=true&q=90&w=828"],
     };
     const categoryLabels = {
       display: "Display glasses",
@@ -118,7 +119,7 @@
       "rayneo-air-4-pro": ["https://eu.rayneo.com/cdn/shop/files/air-4-pro.png?v=1782963757&width=2000", "https://www.powerplanetonline.com/cdnassets/products/105353/rayneo-air-4-pro-ar-glasses-vista-6_ad_l.webp"],
       "rayneo-gt-max": ["https://img6.donews.com/img/2026/05/20/img_pic_241779244508.jpeg", "https://nghenhinvietnam.vn/uploads/global/tunglampv/2026/t05/27/rayneo/rayneo_gt_max_003.jpg"],
       "rokid-max-2": ["https://global.rokid.com/cdn/shop/files/002_83168caf-e375-4705-bad4-7cbeedc9a275_1440x.jpg?v=1750232620", "https://gadgets.com.ua/files/products/615nAJRDTAL.1000x.webp"],
-      "xreal-1s": ["https://jp.shop.xreal.com/cdn/shop/files/20251125-194157.jpg?v=1769655186&width=990"],
+      "xreal-1s": ["https://jp.shop.xreal.com/cdn/shop/files/20251125-194157.jpg?v=1769655186&width=990", "https://unboundxr.nl/media/catalog/product/cache/00b36ac9b7793203443e8a5a49fd8f5f/1/0/1000.webp"],
       "xreal-one": ["https://jp.shop.xreal.com/cdn/shop/files/00_be6c9df7-b1c4-4490-82fd-d10d37e8bbe9.jpg?v=1755171464&width=1066", "https://jp.shop.xreal.com/cdn/shop/files/R-6V-N-GF-02.png?v=1733476121"],
       "oakley-meta-vanguard": ["https://cdn.shoplightspeed.com/shops/634319/files/73306607/1024x1024x2/oakley-meta-vanguard-ai-glasses.jpg", "https://lojabrmetaverso.com.br/cdn/shop/files/Oculos_Oakley_Meta_Vanguard_Black_Prizm_24K_1_1600x.png?v=1762982937"],
       "solos-airgo-v2": ["https://solosglasses.com/cdn/shop/files/1_3_99a0c5ed-6100-499d-be54-d0a5910e5784.png?v=1776418484&width=1214", "https://solosglasses.com/cdn/shop/files/1_3_7.png?v=1776418484&width=1214", "https://solosglasses.com/cdn/shop/files/1_4_2.png?v=1782706780&width=1214"],
@@ -128,23 +129,23 @@
       "realwear-navigator-520": ["https://d2j6dbq0eux0bg.cloudfront.net/images/74295016/3456736463.jpg", "https://xrshop.store/cdn/shop/files/thumb-RealWearNavigator520_StandardCamera_Angle.png?v=1714734125&width=1946"],
       "magic-leap-2": ["https://immersive-display.com/5115-home_default/magic-leap-2.jpg", "https://vr-expert.com/wp-content/uploads/2022/10/Magic-Leap-2-VR-Expert-Front.png.webp", "https://images.squarespace-cdn.com/content/v1/51d0810fe4b09d5758470dbc/f19f8c0f-f8d5-4252-a112-3136501fd6de/ML_Generic_Hero_Jessica_035_v006.jpg?format=1500w"],
       "viture-luma-ultra": ["https://cdn.shopify.com/s/files/1/0762/8760/7065/files/P6S_16.jpg?v=1762503453", "https://www.viture.com/_next/image?q=90&url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0762%2F8760%2F7065%2Ffiles%2FP6C_01_0bfbcccb-1195-4569-bb18-be9ef72fcf7c.jpg%3Fv%3D1761020832&w=3840"],
-      "rog-xreal-r1": ["https://prcdn.freetls.fastly.net/release_image/70978/276/70978-276-ea5b84ddd303144d25424baa903335fe-1920x1280.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950"],
+      "rog-xreal-r1": ["https://prcdn.freetls.fastly.net/release_image/70978/276/70978-276-ea5b84ddd303144d25424baa903335fe-1920x1280.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950", "https://mma.prnewswire.com/media/2854635/XREAL__ROG_XREAL_R1_AR_Gaming_Glasses.jpg?p=twitter"],
       "rokid-ai-style": ["https://gizmodo.com/app/uploads/2025/12/Rokid-Ai-Glasses-Style-1-960x648.jpg", "https://global.rokid.com/cdn/shop/files/001_4.jpg?v=1768896250&width=533", "https://bigmag.ua/image/cache/catalog/image/Product/Smart%20glasses/Rokid%20AI%20Glasses%20Style/1-2000x2000.jpg"],
-      "rayban-meta-gen2": ["https://www.abbotoptical.com/cdn/shop/files/0RW4006__601_71__P21__shad__qt_1280x640.png?v=1743624799"],
-      "rayban-meta-gen3": ["https://images2.ray-ban.com/prod-onecp-record-files/pieyewear/376018dd-5ec1-4bee-9875-b475007820b9/0RW4011__601S1M__P21__shad__al31.png?bgc=%23f2f2f2&impolicy=RB_Product_clone&width=720"],
-      "google-samsung-intelligent-eyewear": ["https://img.republicworld.com/all_images/2026/05/google-1779268857346-1280x720.webp"],
-      "vuzix-z100": ["https://cdn.document360.io/145d3e98-f261-4647-862d-3fcef675637b/Images/Documentation/Z100.jpg"],
+      "rayban-meta-gen2": ["https://www.abbotoptical.com/cdn/shop/files/0RW4006__601_71__P21__shad__qt_1280x640.png?v=1743624799", "https://www.shadestation.co.uk/media/thumbs/920x920/media/product_images/ray-ban-sunglasses-RW4012-601SSB-Cfw920fh920.png"],
+      "rayban-meta-gen3": ["https://images2.ray-ban.com/prod-onecp-record-files/pieyewear/376018dd-5ec1-4bee-9875-b475007820b9/0RW4011__601S1M__P21__shad__al31.png?bgc=%23f2f2f2&impolicy=RB_Product_clone&width=720", "https://cdn.prod.website-files.com/6a6047da360d49e73ae73b1d/6ab47d7dbeb68199ac8ddbb9_6ab47cd9f376968df63f1166_company-ray-ban-meta-gen3-wayfarer.webp"],
+      "google-samsung-intelligent-eyewear": ["https://img.republicworld.com/all_images/2026/05/google-1779268857346-1280x720.webp", "https://pbs.twimg.com/media/HItnZRua0AADhmk.jpg"],
+      "vuzix-z100": ["https://cdn.document360.io/145d3e98-f261-4647-862d-3fcef675637b/Images/Documentation/Z100.jpg", "https://www.notebookcheck.org/fileadmin/Notebooks/News/_nc4/2024-01-11-Vuzix-Z100-b.jpg"],
       "vuzix-m400": ["https://mma.prnewswire.com/media/1392828/Vuzix_Corporation_M400.jpg?p=twitter"],
-      "vuzix-blade-2": ["https://www.altis.com.tr/wp-content/uploads/2022/12/blade2-10.webp"],
+      "vuzix-blade-2": ["https://www.altis.com.tr/wp-content/uploads/2022/12/blade2-10.webp", "https://matts-digital.com/240-large_default/vuzix-blade-2.jpg"],
       "epson-moverio-bt-45cs": ["https://iprsoftwaremedia.com/108/files/20237/64dd05a33d63320691b59e2f_Moverio_BT-45CS_Product_07/Moverio_BT-45CS_Product_07_c877130c-c540-49cf-a5ac-e64fe5a8a71c-prv.jpg"],
       "realwear-navigator-z1": ["https://www.sourcesecurity.com/img/news/920/realwear-introduces-next-gen-intrinsically-safe-wearable-for-frontline-workers-to-harness-safety-ai-thermal-vision-and-5g-innovation-920x533.jpg"],
-      "apple-vision-pro": ["https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/apple-vision-pro-m5.png"],
+      "apple-vision-pro": ["https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/apple-vision-pro-m5.png", "https://rebro-store.ru/upload/iblock/244/4s5q68otkls1uol5a7dad07nzz640jeb.jpg"],
       "viture-beast": ["https://dl.lnwfile.com/it8jb7.webp"],
       "viture-luma-cyber": ["https://cdn.shopify.com/s/files/1/0024/9803/5810/files/890768-Product-0-I-639093139208111694.jpg?v=1773717185"],
       "viture-luma": ["https://shop.viture.com/cdn/shop/files/P6C_10.jpg?v=1754122996"],
       "even-g1": ["https://ifdalivestorage.blob.core.windows.net/user-uploads/1141323/680098/aa8ee79a-4283-43a2-b5ed-88e4191681f7/er_web_desktop_-_model_1000.png"],
       "vive-eagle": ["https://myhtcstore.vive.com/media/catalog/product/cache/c0ccb1ce4a3eb7021046f367f29b30ff/e/a/eae_l6_black_clearlens_2.png"]
-      "rayneo-x2": ["https://www.rayneo.com/cdn/shop/products/Untitleddesign_6.jpg?v=1774235512&width=800"],
+      "rayneo-x2": ["https://www.rayneo.com/cdn/shop/products/Untitleddesign_6.jpg?v=1774235512&width=800", "https://pronetkrakow.com.pl/1305-large_default/rayneo-x2-ai-ar-glasses.jpg"],
       "viture-luma-pro": ["https://static4.megadron.pl/hpeciai/3c8b0540f1a82f0fc54c6eb238433448/pol_pl_Okulary-VITURE-XR-Luma-Pro-32569_4.webp"],
       "viture-pro-2": ["https://www.viture.com/_next/image?q=90&url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0762%2F8760%2F7065%2Ffiles%2FCl_N6P_BK_01.jpg%3Fv%3D1732280187&w=3840"],
     };
