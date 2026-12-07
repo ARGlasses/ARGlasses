@@ -2461,8 +2461,8 @@
         // Shared product-ID filter used by Ask AR Glasses. It runs through the
         // same carousel visibility, navigation, dots and manufacturer logic.
         window.__setGalleryAssistantFilter = function(ids) {
-          assistantFilterKey = Array.isArray(ids) && ids.length
-            ? Array.from(new Set(ids.map(String))).join('|')
+          assistantFilterKey = Array.isArray(ids)
+            ? (ids.length ? Array.from(new Set(ids.map(String))).join('|') : '__no_assistant_matches__')
             : '';
           refreshVisibleProducts();
         };
