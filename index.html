@@ -2810,22 +2810,26 @@
           return "AR display";
         }
         if (key === "resolution") {
+          const perEye = raw.match(/(\d{3,4})\s*[×x]\s*(\d{3,4})\s*per eye/i);
+          if (perEye) return perEye[1] + "×" + perEye[2] + " per eye";
           const matches = [...raw.matchAll(/(\d{3,4})\s*[×x]\s*(\d{3,4})/g)];
-          if (matches.length) {
-            const pair = matches[0][1] + "×" + matches[0][2];
-            return /per eye|\/eye/i.test(raw) ? pair + "/eye" : pair;
-          }
+          if (matches.length) return matches[0][1] + "×" + matches[0][2];
           if (/full hd|1080p/i.test(raw)) return "1080p";
           if (/23 million pixels/i.test(raw)) return "23MP total";
           return "Not listed";
         }
         if (key === "fov") return first(/\d+(?:\.\d+)?°/) || "Not listed";
         if (key === "refresh") {
+          const twoD = raw.match(/(\d+)\s*Hz\s*(?:in\s*)?2D/i);
+          const threeD = raw.match(/(\d+)\s*Hz\s*(?:in\s*)?3D/i);
+          if (twoD && threeD) return twoD[1] + "Hz (2D) / " + threeD[1] + "Hz (3D)";
           const hz = [...raw.matchAll(/(\d+)\s*Hz/gi)].map(m => m[1]);
           if (!hz.length) return "Not listed";
           return [...new Set(hz)].slice(0, 2).join("–") + "Hz";
         }
         if (key === "weight") {
+          const tolerance = first(/(\d+(?:\.\d+)?\s*(?:±|\+\/-)\s*\d+(?:\.\d+)?\s*g)/i);
+          if (tolerance) return tolerance.replace(/\s/g, "");
           const range = first(/(\d+(?:\.\d+)?\s*[–-]\s*\d+(?:\.\d+)?\s*g)/i);
           if (range) return range.replace(/\s/g, "");
           const grams = first(/(\d+(?:\.\d+)?\s*g)/i);
