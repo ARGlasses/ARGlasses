@@ -1227,8 +1227,9 @@
         width: clamp(500px, 62vw, 700px);
       }
     }
+    /* Keep the company and reset controls available while any filter is active. */
     html body .product-viewport.comparison-filter-active .manufacturer-filter {
-      display: none;
+      display: flex;
     }
   }
   @media screen and (max-width: 900px) {
@@ -2233,7 +2234,10 @@
         const selectedManufacturers = new Set();
         manufacturerClear.addEventListener('click', () => {
           spinHeaderLogoFromCompanyFilter();
+          // Reset every carousel filter, not just the company selection.
           selectedManufacturers.clear();
+          comparisonFilterKey = '';
+          assistantFilterKey = '';
           manufacturerOptions.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
             checkbox.checked = false;
           });
@@ -2241,6 +2245,15 @@
           manufacturerOptions.hidden = true;
           manufacturerTrigger.setAttribute('aria-expanded', 'false');
           refreshVisibleProducts();
+          // Return to the exact original homepage start card (Snap Specs 2026).
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            const homeCard = originals.find(card => card.dataset.productId === 'snap-specs-2026') || originals[0];
+            if (homeCard) {
+              active = originals.indexOf(homeCard);
+              centerOn(homeCard, false);
+              updateUI();
+            }
+          }));
           manufacturerTrigger.focus();
         });
         manufacturerNames.forEach(name => {
@@ -2461,8 +2474,9 @@
         // Shared product-ID filter used by Ask AR Glasses. It runs through the
         // same carousel visibility, navigation, dots and manufacturer logic.
         window.__setGalleryAssistantFilter = function(ids) {
+          // Enforce the five-card maximum at the carousel boundary as a final safeguard.
           assistantFilterKey = Array.isArray(ids)
-            ? (ids.length ? Array.from(new Set(ids.map(String))).join('|') : '__no_assistant_matches__')
+            ? (ids.length ? Array.from(new Set(ids.map(String))).slice(0, 5).join('|') : '__no_assistant_matches__')
             : '';
           refreshVisibleProducts();
         };
