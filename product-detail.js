@@ -68,6 +68,7 @@
     let zoomLens = null;
     let closing = false;
     let closeTimer = 0;
+    let revealTimer = 0;
     let imageSettleTimer = 0;
     let originImageRect = null;
     let previousBodyOverflow = "";
@@ -320,6 +321,10 @@
 
     function openDetails(card) {
       if (closing || layer.classList.contains("is-active")) return;
+      if (revealTimer) window.clearTimeout(revealTimer);
+      revealTimer = 0;
+      gallery.classList.remove("product-detail-revealing");
+      if (selectedCard) selectedCard.classList.remove("product-detail-return-target");
       const image = card.querySelector("img.bg");
       if (!image) return;
       selectedCard = card;
@@ -386,7 +391,18 @@
       zoomLens = null;
       gallery.classList.add("suppress-card-hover");
       suppressCardHoverUntilInput = true;
+      // Reveal the card the image has just returned to before fading in the
+      // rest of the carousel, so the landing feels visually anchored.
+      if (selectedCard && selectedCard.isConnected) {
+        selectedCard.classList.add("product-detail-return-target");
+      }
+      gallery.classList.add("product-detail-revealing");
       gallery.classList.remove("product-detail-open");
+      revealTimer = window.setTimeout(() => {
+        gallery.classList.remove("product-detail-revealing");
+        if (selectedCard) selectedCard.classList.remove("product-detail-return-target");
+        revealTimer = 0;
+      }, reducedMotion.matches ? 80 : 760);
       document.body.style.overflow = previousBodyOverflow;
       closing = false;
       if (selectedImage && selectedImage.isConnected) selectedImage.focus({ preventScroll: true });
