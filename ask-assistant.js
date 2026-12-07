@@ -3,8 +3,8 @@
   window.__arglassesAssistantLoaded = true;
 
   const css = [
-    '#arg-assistant-launch{position:fixed!important;left:auto!important;right:22px!important;top:auto!important;bottom:22px!important;z-index:2147483000!important;width:auto!important;min-width:0!important;max-width:max-content!important;height:auto!important;min-height:0!important;max-height:none!important;flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important;box-sizing:border-box!important;border:0;border-radius:999px;background:#075b91;color:#fff;padding:11px 16px;font:600 13px/1.2 Poppins,system-ui,sans-serif;box-shadow:0 8px 28px rgba(4,42,70,.25);cursor:pointer;visibility:visible!important;opacity:1!important}',
-    '#arg-assistant-launch:hover{background:#064773;transform:translateY(-1px)}',
+    '#arg-assistant-launch{position:fixed!important;left:auto!important;right:22px!important;top:auto!important;bottom:22px!important;z-index:2147483000!important;width:58px!important;min-width:58px!important;max-width:58px!important;height:58px!important;min-height:58px!important;max-height:58px!important;flex:0 0 58px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important;box-sizing:border-box!important;border:0;border-radius:50%!important;background:#075b91;color:#fff;padding:0!important;font:600 13px/1.2 Poppins,system-ui,sans-serif;box-shadow:0 8px 28px rgba(4,42,70,.25);cursor:pointer;visibility:visible!important;opacity:1!important}',
+    '#arg-assistant-launch:hover{background:#064773;transform:translateY(-1px)}','#arg-assistant-launch svg{display:block;width:29px;height:29px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}',
     '#arg-assistant-panel{position:fixed;right:22px;bottom:82px;z-index:2147483000;width:min(340px,calc(100vw - 28px));height:min(590px,calc(100svh - 115px));display:none;flex-direction:column;background:#fff;border:1px solid #d8e1e9;border-radius:18px;box-shadow:0 18px 60px rgba(12,38,60,.24);overflow:hidden;font-family:Poppins,system-ui,sans-serif;color:#182636}',
     '#arg-assistant-panel.open{display:flex}',
     '#arg-assistant-panel *{box-sizing:border-box}',
@@ -21,7 +21,7 @@
     '#arg-assistant-input{display:block;flex:1 1 auto;width:0;min-width:0;height:46px;border:1px solid #cbd5df;border-radius:11px;padding:12px 13px;font:14px Poppins,system-ui,sans-serif;outline-offset:2px}',
     '#arg-assistant-send{flex:0 0 58px;width:58px;height:40px;min-width:58px;min-height:40px;border:0;border-radius:10px;background:#075b91;color:#fff;padding:0 8px;font:600 12px Poppins,system-ui,sans-serif;cursor:pointer}',
     '.arg-assistant-note{font-size:10px;color:#6b7783;padding:0 13px 10px;background:#fff}',
-    '@media(max-width:520px){#arg-assistant-launch{left:auto!important;right:14px!important;top:auto!important;bottom:14px!important;width:auto!important;max-width:max-content!important;padding:11px 15px;font-size:12px}#arg-assistant-panel{right:8px;bottom:68px;width:calc(100vw - 16px);height:min(640px,calc(100svh - 88px));border-radius:16px}}',
+    '@media(max-width:520px){#arg-assistant-launch{left:auto!important;right:14px!important;top:auto!important;bottom:14px!important;width:54px!important;min-width:54px!important;max-width:54px!important;height:54px!important;min-height:54px!important;max-height:54px!important;flex-basis:54px!important;padding:0!important}#arg-assistant-panel{right:8px;bottom:68px;width:calc(100vw - 16px);height:min(640px,calc(100svh - 88px));border-radius:16px}}',
     '@media(prefers-reduced-motion:no-preference){#arg-assistant-launch{transition:transform .15s,background .15s}}'
   ].join('\n');
   const style = document.createElement('style');
@@ -49,7 +49,9 @@
   const launch = document.createElement('button');
   launch.id = 'arg-assistant-launch';
   launch.type = 'button';
-  launch.textContent = 'Ask AR Glasses';
+  launch.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/><path d="M8 10h8M8 14h5"/></svg>';
+  launch.setAttribute('aria-label', 'Ask AR Glasses');
+  launch.setAttribute('title', 'Ask AR Glasses');
   launch.setAttribute('aria-expanded', 'false');
   launch.setAttribute('aria-controls', panel.id);
 
