@@ -456,41 +456,9 @@
       dialog.classList.remove("is-open");
     }
     window.dispatchEvent(new Event("arglasses:clear-gallery-selection"));
-    render();
-    // render() removes the compare query parameter; make the product carousel
-    // the explicit destination for every clear-selection control.
-    const url = new URL(window.location.href);
-    url.searchParams.delete("compare");
-    url.hash = "products";
-    window.history.replaceState({}, "", url.pathname + url.search + url.hash);
-    const isMobile = window.matchMedia("(max-width: 760px)").matches;
-    if (isMobile) {
-      // On phones, Clear means return to the actual top of the homepage,
-      // not merely to the product carousel partway down the page.
-      url.hash = "";
-      window.history.replaceState({}, "", url.pathname + url.search);
-      // The comparison section is removed from layout by render(). Wait until
-      // that collapse and browser scroll anchoring have completed, then reset
-      // every possible document scroll root to the true homepage top.
-      document.documentElement.style.overflowAnchor = "none";
-      const returnToHomepageTop = () => {
-        window.scrollTo({top: 0, left: 0, behavior: "auto"});
-        document.documentElement.scrollTop = 0;
-        document.body.scrollTop = 0;
-      };
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        returnToHomepageTop();
-        setTimeout(returnToHomepageTop, 120);
-        setTimeout(returnToHomepageTop, 360);
-        setTimeout(() => { document.documentElement.style.overflowAnchor = ""; }, 500);
-      }));
-    } else {
-      const carousel = $("products");
-      if (carousel) requestAnimationFrame(() => carousel.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-        block: "start"
-      }));
-    }
+    // Clear Selection returns to a clean, fully reloaded homepage. This resets
+    // comparison state, carousel filters, scroll position and any transient UI.
+    window.location.assign(window.location.pathname);
   }
   window.addEventListener("arglasses:clear-comparison-selection", clearSelectionAndReturnToCarousel);
   if($("clear-comparison")) $("clear-comparison").addEventListener("click",clearSelectionAndReturnToCarousel);
