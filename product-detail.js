@@ -401,6 +401,34 @@
       // every other card and the gallery controls exactly once.
       const returnTarget = selectedCard && selectedCard.isConnected ? selectedCard : null;
       const cards = Array.from(rail.querySelectorAll(":scope > .story"));
+      // Capture the real gutter controls and hide them with inline !important
+      // styles. This deliberately bypasses homepage readiness/visibility CSS,
+      // which previously allowed controls to leak in during the card cascade.
+      const gutterControls = Array.from(gallery.querySelectorAll(
+        ":scope > .arrow, :scope > .dots, :scope > #comparison-preview, :scope > .manufacturer-filter"
+      )).map(element => ({
+        element,
+        opacity: [element.style.getPropertyValue("opacity"), element.style.getPropertyPriority("opacity")],
+        visibility: [element.style.getPropertyValue("visibility"), element.style.getPropertyPriority("visibility")],
+        pointerEvents: [element.style.getPropertyValue("pointer-events"), element.style.getPropertyPriority("pointer-events")],
+        transition: [element.style.getPropertyValue("transition"), element.style.getPropertyPriority("transition")]
+      }));
+      const restoreGutterControls = () => gutterControls.forEach(item => {
+        const restore = (property, saved) => {
+          if (saved[0]) item.element.style.setProperty(property, saved[0], saved[1]);
+          else item.element.style.removeProperty(property);
+        };
+        restore("opacity", item.opacity);
+        restore("visibility", item.visibility);
+        restore("pointer-events", item.pointerEvents);
+        restore("transition", item.transition);
+      });
+      gutterControls.forEach(({element}) => {
+        element.style.setProperty("opacity", "0", "important");
+        element.style.setProperty("visibility", "hidden", "important");
+        element.style.setProperty("pointer-events", "none", "important");
+        element.style.setProperty("transition", "none", "important");
+      });
       const targetIndex = returnTarget ? cards.indexOf(returnTarget) : -1;
       let maxRevealDelay = 0;
       cards.forEach((card, index) => {
@@ -435,7 +463,18 @@
           gallery.classList.add("product-detail-revealing-controls");
           if (returnTarget) returnTarget.classList.remove("product-detail-return-target", "product-detail-return-target-visible");
           cards.forEach(card => card.style.removeProperty("--pdp-reveal-delay"));
+          // Reveal controls only after the final card's own transition and
+          // stagger delay have elapsed. Use inline styles so CSS cannot race it.
+          gutterControls.forEach(({element}) => {
+            element.style.setProperty("visibility", "visible", "important");
+            element.style.setProperty("transition", reducedMotion.matches ? "none" : "opacity 460ms ease", "important");
+          });
+          requestAnimationFrame(() => gutterControls.forEach(({element}) => {
+            element.style.setProperty("opacity", "1", "important");
+            element.style.setProperty("pointer-events", "auto", "important");
+          }));
           revealTimer = window.setTimeout(() => {
+            restoreGutterControls();
             gallery.classList.remove("product-detail-revealing", "product-detail-revealing-controls");
             revealTimer = 0;
           }, reducedMotion.matches ? 60 : 520);
