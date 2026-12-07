@@ -787,7 +787,7 @@ html body .product-viewport .rail > .story > picture > img.bg {
 .product-viewport.product-detail-revealing-rest > .rail > .story {
   opacity: 1 !important;
   pointer-events: auto !important;
-  transition: opacity .46s ease !important;
+  transition: opacity .48s ease var(--pdp-reveal-delay, 0ms) !important;
 }
 .product-viewport.product-detail-revealing-rest > .arrow,
 .product-viewport.product-detail-revealing-rest > .dots,
