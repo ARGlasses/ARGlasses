@@ -124,7 +124,7 @@
       (state.category==="all" || p.category===state.category) &&
       (state.brand==="all" || p.brand===state.brand) &&
       (!state.q || textOf(p).includes(state.q.toLowerCase())) &&
-      (state.budget==="all" || numericPrice(p)===null || numericPrice(p)<=Number(state.budget))
+      (state.budget==="all" || (numericPrice(p)!==null && numericPrice(p)<=Number(state.budget)))
     );
     list.sort((a,b) => {
       // The selected sort is always the primary order. Use-case relevance is only
