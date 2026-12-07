@@ -998,3 +998,24 @@ html body .product-viewport .rail > .story > picture > img.bg {
     height: 76px;
   }
 }
+
+
+/* Reverse the opening choreography: information fades first, then the product
+   artwork travels back to its catalogue card. */
+.product-detail-layer.is-closing .product-detail-content {
+  opacity: 0 !important;
+  transform: translateY(10px) !important;
+  transition: opacity .32s ease, transform .32s ease !important;
+}
+.product-detail-layer.is-closing .product-detail-backdrop {
+  opacity: 0 !important;
+  transition: opacity .72s cubic-bezier(.2,.75,.2,1) .32s !important;
+}
+.product-detail-layer.is-closing .product-detail-morph-image {
+  transition:
+    left .92s cubic-bezier(.18,.78,.2,1) .32s,
+    top .92s cubic-bezier(.18,.78,.2,1) .32s,
+    width .92s cubic-bezier(.18,.78,.2,1) .32s,
+    height .92s cubic-bezier(.18,.78,.2,1) .32s,
+    opacity .28s ease 1.04s !important;
+}
