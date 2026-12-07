@@ -27,7 +27,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css?v=11" />
     <link rel="icon" href="images/logo40x40.webp" type="image/webp" />
-    <link rel="preload" as="fetch" href="./header.html?v=13" crossorigin="anonymous">
+    <link rel="preload" as="fetch" href="./header.html?v=14" crossorigin="anonymous">
 </head>
 
   <body>
@@ -172,10 +172,10 @@
     <script>
       document.addEventListener("DOMContentLoaded", function () {
         const mount = document.getElementById("site-header");
-        fetch("./header.html?v=12")
+        fetch("./header.html?v=14")
           .then(r => r.text())
           .then(html => {
-            mount.innerHTML = html;const logoLink=mount.querySelector("[data-brand-home]");if(logoLink){logoLink.style.setProperty("color","#333","important");}
+            mount.innerHTML = html;const logoLink=mount.querySelector("[data-brand-home]");if(logoLink){logoLink.style.setProperty("color","#000","important");}
 
             // Primary init from header.js (if present and loaded)
             if (typeof window.__initHeader === "function") {
