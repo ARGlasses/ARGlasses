@@ -147,10 +147,10 @@
 
   let activeCarouselFilter = null;
   function applyCarouselFilter(query, products) {
-    const q = query.toLowerCase().replace(/[^a-z0-9+£. ]/g, ' ').replace(/\\s+/g, ' ').trim();
+    const q = query.toLowerCase().replace(/[^a-z0-9+£. ]/g, ' ').replace(/\s+/g, ' ').trim();
     if (typeof window.__setGalleryAssistantFilter !== 'function') return null;
 
-    const reset = /\\b(clear|remove|reset)\\b.*\\b(filters?|filtering)\\b|\\b(show|display)\\s+(me\\s+)?(all|everything)\\b|\\ball products\\b/.test(q);
+    const reset = /\b(clear|remove|reset)\b.*\b(filters?|filtering)\b|\b(show|display)\s+(me\s+)?(all|everything)\b|\ball products\b/.test(q);
     if (reset) {
       window.__setGalleryAssistantFilter(null);
       activeCarouselFilter = null;
@@ -159,26 +159,26 @@
 
     let selected = [], label = '', mode = 'filter';
     const has = pattern => pattern.test(q);
-    if (has(/\\b(ar glasses|augmented reality glasses|true ar glasses)\\b/)) {
+    if (has(/\b(ar glasses|augmented reality glasses|true ar glasses)\b/)) {
       selected = products.filter(p => p.category === 'spatial'); label = 'AR glasses';
-    } else if (has(/\\b(display glasses|screen glasses|personal display glasses)\\b/)) {
+    } else if (has(/\b(display glasses|screen glasses|personal display glasses)\b/)) {
       selected = products.filter(p => p.category === 'display'); label = 'display glasses';
-    } else if (has(/\\b(ai glasses|smart glasses|camera glasses|everyday ai glasses)\\b/)) {
+    } else if (has(/\b(ai glasses|smart glasses|camera glasses|everyday ai glasses)\b/)) {
       selected = products.filter(p => p.category === 'ai'); label = 'AI smart glasses';
-    } else if (has(/\\b(enterprise|industrial|workplace|field work)\\b/)) {
+    } else if (has(/\b(enterprise|industrial|workplace|field work)\b/)) {
       selected = products.filter(p => p.category === 'enterprise'); label = 'enterprise glasses';
-    } else if (has(/\\b(most advanced|advanced|best technology|cutting edge|top end)\\b/)) {
+    } else if (has(/\b(most advanced|advanced|best technology|cutting edge|top end)\b/)) {
       const score = p => {
         const hay = [p.category,p.display,p.tracking,p.resolution,p.summary].join(' ').toLowerCase();
         return (p.category === 'spatial' ? 5 : 0) +
-          (/\\b(6dof|6 dof|slam|spatial mapping|hand tracking)\\b/.test(hay) ? 4 : 0) +
-          (/\\b(micro oled|waveguide|birdbath|optical see through)\\b/.test(hay) ? 2 : 0) +
-          (/\\b(eye tracking|hand tracking|inside out)\\b/.test(hay) ? 2 : 0) +
+          (/\b(6dof|6 dof|slam|spatial mapping|hand tracking)\b/.test(hay) ? 4 : 0) +
+          (/\b(micro oled|waveguide|birdbath|optical see through)\b/.test(hay) ? 2 : 0) +
+          (/\b(eye tracking|hand tracking|inside out)\b/.test(hay) ? 2 : 0) +
           (Number(p.year) >= 2025 ? 1 : 0);
       };
       selected = products.slice().sort((a,b) => score(b)-score(a) || (Number(b.year)||0)-(Number(a.year)||0)).slice(0,5);
       mode = 'ranked'; label = 'the 5 most advanced glasses';
-    } else if (has(/\\b(newest|latest|most recent|recently released)\\b/)) {
+    } else if (has(/\b(newest|latest|most recent|recently released)\b/)) {
       selected = products.slice().sort((a,b) => (Number(b.year)||0)-(Number(a.year)||0)).slice(0,5);
       mode = 'ranked'; label = 'the 5 newest glasses';
     } else {
@@ -201,7 +201,7 @@
         ].join(' '));
         selected = products.filter(p => requested.every(word => searchable(p).includes(word)));
         label = requested.join(' ') + ' products';
-      } else if (has(/\\b(type|category|kind)\\b/)) {
+      } else if (has(/\b(type|category|kind)\b/)) {
         return {text:'Which type would you like: AR glasses, display glasses, AI smart glasses or enterprise glasses?'};
       } else return null;
     }
