@@ -250,7 +250,7 @@
     input.focus();
     if (!messages.childElementCount) {
       addMessage('Hi! Ask me about AR glasses, product specs or comparisons.', 'bot');
-      addSuggestions(['Show me AR glasses', 'Show me products by company', 'Show me the 5 most advanced glasses']);
+      addSuggestions(['Show me AR glasses', 'Show me Meta products', 'Show me the 5 most advanced glasses']);
     }
   }
   function close() {
