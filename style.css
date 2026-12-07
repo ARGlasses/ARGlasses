@@ -1666,3 +1666,19 @@ html body a.shop-all-btn:focus {
 
 /* Standard header wordmark colour on every page; Guide keeps its dedicated white treatment. */
 body:not(.guide-page) #navbar .logo a { color: #333 !important; }
+
+/* Full-viewport separator above every shared site footer. */
+.professional-footer {
+  position: relative;
+  border-top: 0 !important;
+}
+.professional-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  border-top: 1px solid #ccc;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
