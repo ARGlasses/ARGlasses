@@ -760,31 +760,6 @@ html body .product-viewport .rail > .story > picture > img.bg {
   transition: none !important;
 }
 
-/* PDP opening cascade: keep the rail visible while individual cards fade
-   outwards. The PDP-open parent rule must not fade the whole rail at once. */
-.product-viewport.product-detail-opening > .rail {
-  opacity: 1 !important;
-  transition: none !important;
-}
-.product-viewport.product-detail-opening > .rail > .story {
-  opacity: 0 !important;
-  pointer-events: none !important;
-  transition: opacity .48s ease var(--pdp-open-delay, 0ms) !important;
-}
-.product-viewport.product-detail-opening > .rail > .story.product-detail-open-target {
-  opacity: 1 !important;
-  pointer-events: auto !important;
-  transition: none !important;
-}
-.product-viewport.product-detail-opening > .arrow,
-.product-viewport.product-detail-opening > .dots,
-.product-viewport.product-detail-opening > #comparison-preview,
-.product-viewport.product-detail-opening > .gallery-topline {
-  opacity: 0 !important;
-  pointer-events: none !important;
-  transition: opacity .42s ease !important;
-}
-
 /* PDP close reveal: hold the catalogue until the return image has landed,
    show its own card immediately, then fade in the rest exactly once. */
 .product-viewport.product-detail-revealing > .rail {
