@@ -70,6 +70,7 @@
     let closeTimer = 0;
     let revealAnimations = [];
     let restoreRevealControls = null;
+    let restoreRevealTransitions = null;
     let imageSettleTimer = 0;
     let originImageRect = null;
     let previousBodyOverflow = "";
@@ -329,6 +330,10 @@
         restoreRevealControls();
         restoreRevealControls = null;
       }
+      if (restoreRevealTransitions) {
+        restoreRevealTransitions();
+        restoreRevealTransitions = null;
+      }
       gallery.classList.remove("product-detail-revealing", "product-detail-revealing-rest", "product-detail-revealing-controls");
       gallery.querySelectorAll(".product-detail-return-target").forEach(card => {
         card.classList.remove("product-detail-return-target", "product-detail-return-target-visible");
@@ -440,6 +445,19 @@
         element.style.setProperty("transition", "none", "important");
       });
 
+      // Suppress the PDP's CSS opacity transitions on the rail/cards before
+      // removing its open state. Otherwise CSS transitions compete with the
+      // per-card animations and fade the whole carousel as one layer.
+      const transitionElements = [rail, ...cards].map(element => ({
+        element,
+        transition: [element.style.getPropertyValue("transition"), element.style.getPropertyPriority("transition")]
+      }));
+      restoreRevealTransitions = () => transitionElements.forEach(({element, transition}) => {
+        if (transition[0]) element.style.setProperty("transition", transition[0], transition[1]);
+        else element.style.removeProperty("transition");
+      });
+      transitionElements.forEach(({element}) => element.style.setProperty("transition", "none", "important"));
+
       // Create the complete card animation set before revealing the carousel.
       // Web Animations owns each opacity transition, avoiding CSS class cleanup
       // that previously caused a second visible style/layout jump.
@@ -478,6 +496,10 @@
           try { animation.cancel(); } catch (_) {}
         });
         revealAnimations = [];
+        if (restoreRevealTransitions) {
+          restoreRevealTransitions();
+          restoreRevealTransitions = null;
+        }
 
         gutterControls.forEach(({element}) => {
           element.style.setProperty("visibility", "visible", "important");
