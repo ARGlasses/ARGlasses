@@ -4834,36 +4834,13 @@
     }
   }
   @media screen and (max-width: 900px) {
+    /* Company and Reset/Clear were desktop-only; keep them hidden on mobile. */
     body.comparison-page #products.product-viewport > .manufacturer-filter {
-      left: 8px !important;
-      right: auto !important;
-      top: 10px !important;
-      bottom: auto !important;
-      width: 104px !important;
-      padding: 7px !important;
-      gap: 5px !important;
-      border: 1px solid #d5dde6 !important;
-      border-radius: 12px !important;
-      background: rgba(255,255,255,.97) !important;
-      box-shadow: 0 3px 14px rgba(25,45,65,.16) !important;
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
     }
-    body.comparison-page #products.product-viewport > .manufacturer-filter .manufacturer-trigger,
-    body.comparison-page #products.product-viewport > .manufacturer-filter .manufacturer-clear {
-      min-height: 34px !important;
-      padding: 6px 7px !important;
-      font-size: 11px !important;
-    }
-    body.comparison-page #products.product-viewport > .manufacturer-filter .manufacturer-options {
-      position: absolute !important;
-      top: 0 !important;
-      left: calc(100% + 7px) !important;
-      width: min(270px, calc(100vw - 135px)) !important;
-      max-width: none !important;
-      max-height: 65vh !important;
-      overflow-y: auto !important;
-      grid-template-columns: 1fr !important;
-    }
-  }
-</style>
+  }</style>
 
 </body></html>
