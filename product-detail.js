@@ -43,6 +43,7 @@
     layer.innerHTML = [
       '<div class="product-detail-backdrop"></div>',
       '<div class="product-detail-visual" aria-hidden="true"></div>',
+      '<div class="product-detail-thumbnails" aria-label="More product photos"></div>',
       '<button class="product-detail-close" type="button" aria-label="Close product details">×</button>',
       '<div class="product-detail-content" tabindex="-1">',
       '  <p class="product-detail-eyebrow">AR GLASSES / PRODUCT DETAIL</p>',
@@ -103,6 +104,27 @@
       specs.appendChild(sectionElement);
     }
 
+    // Additional product-only images researched from manufacturer stores and product listings.
+    // The carousel image remains the PDP's default and is never overwritten.
+    const extraProductImages = {
+      "xreal-one-pro": ["https://cdn.shopify.com/s/files/1/0832/0486/6336/files/R-6V-N-Gina-04.png?v=1750831818&width=1946"],
+      "rayneo-x3-pro": ["https://prcdn.freetls.fastly.net/release_image/90434/14/90434-14-e82f89bd9bb8ecd954f84e33e20da1fe-750x946.jpg?auto=webp&fit=bounds&format=jpeg&height=1260&width=2400"],
+      "meta-rayban-display": ["https://d29szjachogqwa.cloudfront.net/videos/user-uploaded/meta_display_group_black.jpg"],
+      "snap-specs-2026": ["https://resizer.mail.ru/p/ac909786-5938-557e-afb7-20d735dcb17b/AQAKasuNfW99QGVlRdND-U-Tm2xB6eaMOVYYEUjs3dk4_iCTo8UgwntLUVixrY8eH5-q8qQJLa5YQxZdoIHrtl2i1O8.jpg"],
+      "even-g2": ["https://www.amon-mehrsehen.de/assets/img/even-realities/even-realities-styles.webp"],
+      "halliday-g2": ["https://cdn.shopify.com/s/files/1/0885/7557/4317/files/og.jpg?v=1784615431"],
+      "xreal-project-aura": ["https://cdn.mos.cms.futurecdn.net/ZMnVe2ZdCf8TYieDQSfoKZ-1280-80.jpg"],
+      "rayneo-air-4-pro": ["https://eu.rayneo.com/cdn/shop/files/air-4-pro.png?v=1782963757&width=2000"],
+      "rayneo-gt-max": ["https://img6.donews.com/img/2026/05/20/img_pic_241779244508.jpeg"],
+      "rokid-max-2": ["https://global.rokid.com/cdn/shop/files/002_83168caf-e375-4705-bad4-7cbeedc9a275_1440x.jpg?v=1750232620"],
+      "xreal-1s": ["https://uk.shop.xreal.com/cdn/shop/files/4-1.png?v=1766729284&width=1066"],
+      "xreal-one": ["https://jp.shop.xreal.com/cdn/shop/files/00_be6c9df7-b1c4-4490-82fd-d10d37e8bbe9.jpg?v=1755171464&width=1066"],
+      "oakley-meta-vanguard": ["https://cdn.shoplightspeed.com/shops/634319/files/73306607/1024x1024x2/oakley-meta-vanguard-ai-glasses.jpg"],
+      "solos-airgo-v2": ["https://solosglasses.com/cdn/shop/files/1_3_99a0c5ed-6100-499d-be54-d0a5910e5784.png?v=1776418484&width=1214"],
+      "meta-glasses": ["https://cdn.sanity.io/images/r9400t60/production/f91ef4c0f9863cd40cf53bd1701532ba43b746d9-1936x1046.webp?auto=format&fit=max&q=75&w=3840"],
+      "rokid-glasses": ["https://ksp.co.il/shop/items/512/465044.jpg"]
+    };
+
     function renderDetails(card) {
       // Each product opens from the top, even when the previous product's
       // specification panel was left part-way down.
@@ -142,6 +164,38 @@
       if (meta.textContent) specs.prepend(meta);
       content.scrollTop = 0;
       content.scrollLeft = 0;
+    }
+
+    function renderImageChoices(card) {
+      const tray = layer.querySelector(".product-detail-thumbnails");
+      tray.replaceChildren();
+      const urls = extraProductImages[card.dataset.productId] || [];
+      if (!urls.length) {
+        tray.hidden = true;
+        return;
+      }
+      tray.hidden = false;
+      const original = card.querySelector("img.bg");
+      const choices = [{ src: original.currentSrc || original.src, alt: original.alt || heading.textContent + " main product photo", main: true }, ...urls.map((src, i) => ({ src, alt: heading.textContent + " additional product photo " + (i + 1), main: false }))];
+      choices.forEach((choice, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "product-detail-thumbnail";
+        button.setAttribute("aria-label", choice.main ? "Show original main product photo" : "Show additional product photo " + index);
+        button.setAttribute("aria-pressed", index === 0 ? "true" : "false");
+        const thumb = document.createElement("img");
+        thumb.src = choice.src;
+        thumb.alt = choice.alt;
+        thumb.loading = "lazy";
+        button.appendChild(thumb);
+        button.addEventListener("click", () => {
+          if (morphImage) morphImage.src = choice.src;
+          tray.querySelectorAll("button").forEach(item => item.setAttribute("aria-pressed", "false"));
+          button.setAttribute("aria-pressed", "true");
+          if (zoomLens) zoomLens.style.backgroundImage = 'url("' + choice.src + '")';
+        });
+        tray.appendChild(button);
+      });
     }
 
     function imageRect(image) {
@@ -233,6 +287,7 @@
       selectedCard = card;
       selectedImage = image;
       renderDetails(card);
+      renderImageChoices(card);
 
       morphImage = document.createElement("img");
       morphImage.className = "product-detail-morph-image";
