@@ -402,6 +402,13 @@
       imageSettleTimer = 0;
       layer.classList.remove("is-image-settled");
       hideImageZoom();
+      // Return the transition image to the card's original photo before it
+      // animates back, so it matches the carousel image at the end of closing.
+      if (morphImage && selectedImage) {
+        const originalSrc = selectedImage.currentSrc || selectedImage.src;
+        morphImage.src = originalSrc;
+        morphImage.alt = selectedImage.alt || morphImage.alt;
+      }
       // Hide and clear thumbnails as soon as close is requested; they must
       // never remain visible when the catalogue is revealed underneath.
       const thumbnailTray = layer.querySelector(".product-detail-thumbnails");
