@@ -282,9 +282,10 @@
           height: window.innerHeight * .31
         };
       }
-      const left = window.innerWidth >= 1100 ? window.innerWidth * .045 : window.innerWidth * .025;
+      // Reserve a slim left rail for the vertical thumbnail gallery.
+      const left = window.innerWidth >= 1100 ? window.innerWidth * .105 : window.innerWidth * .15;
       const top = window.innerHeight * .14;
-      const width = window.innerWidth >= 1100 ? window.innerWidth * .38 : window.innerWidth * .34;
+      const width = window.innerWidth >= 1100 ? window.innerWidth * .31 : window.innerWidth * .26;
       return { left, top: window.innerHeight * .16, width, height: window.innerHeight * .64 };
     }
 
