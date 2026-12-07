@@ -262,6 +262,18 @@
     launch.focus();
   }
 
+  let autoCloseTimer = null;
+  panel.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'mouse' || !panel.classList.contains('open')) return;
+    clearTimeout(autoCloseTimer);
+    autoCloseTimer = setTimeout(() => {
+      if (!panel.matches(':hover')) close();
+    }, 450);
+  });
+  panel.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') clearTimeout(autoCloseTimer);
+  });
+
   launch.addEventListener('click', () => panel.classList.contains('open') ? close() : open());
   panel.querySelector('#arg-assistant-close').addEventListener('click', close);
   panel.querySelector('#arg-assistant-bottom-close').addEventListener('click', close);
