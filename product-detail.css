@@ -760,15 +760,21 @@ html body .product-viewport .rail > .story > picture > img.bg {
   transition: none !important;
 }
 
-/* PDP opening cascade: fade neighbouring cards first, then work outwards. */
+/* PDP opening cascade: keep the rail visible while individual cards fade
+   outwards. The PDP-open parent rule must not fade the whole rail at once. */
+.product-viewport.product-detail-opening > .rail {
+  opacity: 1 !important;
+  transition: none !important;
+}
 .product-viewport.product-detail-opening > .rail > .story {
   opacity: 0 !important;
   pointer-events: none !important;
   transition: opacity .48s ease var(--pdp-open-delay, 0ms) !important;
 }
 .product-viewport.product-detail-opening > .rail > .story.product-detail-open-target {
-  opacity: 0 !important;
-  transition: opacity .24s ease !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transition: none !important;
 }
 .product-viewport.product-detail-opening > .arrow,
 .product-viewport.product-detail-opening > .dots,
