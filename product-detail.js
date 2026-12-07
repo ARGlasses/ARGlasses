@@ -511,7 +511,7 @@
           element.style.removeProperty("transition");
           return element.animate(
             [{ opacity: 0 }, { opacity: 1 }],
-            { duration: reduced ? 1 : 460, easing: "ease", fill: "both" }
+            { duration: reduced ? 1 : 160, easing: "ease-out", fill: "both" }
           );
         });
         revealAnimations = controlAnimations;
