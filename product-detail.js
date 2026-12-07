@@ -324,7 +324,9 @@
       if (revealTimer) window.clearTimeout(revealTimer);
       revealTimer = 0;
       gallery.classList.remove("product-detail-revealing");
-      if (selectedCard) selectedCard.classList.remove("product-detail-return-target");
+      gallery.querySelectorAll(".product-detail-return-target").forEach(card => {
+        card.classList.remove("product-detail-return-target");
+      });
       const image = card.querySelector("img.bg");
       if (!image) return;
       selectedCard = card;
@@ -393,14 +395,13 @@
       suppressCardHoverUntilInput = true;
       // Reveal the card the image has just returned to before fading in the
       // rest of the carousel, so the landing feels visually anchored.
-      if (selectedCard && selectedCard.isConnected) {
-        selectedCard.classList.add("product-detail-return-target");
-      }
+      const returnTarget = selectedCard && selectedCard.isConnected ? selectedCard : null;
+      if (returnTarget) returnTarget.classList.add("product-detail-return-target");
       gallery.classList.add("product-detail-revealing");
       gallery.classList.remove("product-detail-open");
       revealTimer = window.setTimeout(() => {
         gallery.classList.remove("product-detail-revealing");
-        if (selectedCard) selectedCard.classList.remove("product-detail-return-target");
+        if (returnTarget) returnTarget.classList.remove("product-detail-return-target");
         revealTimer = 0;
       }, reducedMotion.matches ? 80 : 760);
       document.body.style.overflow = previousBodyOverflow;
