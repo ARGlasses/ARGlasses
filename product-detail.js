@@ -68,7 +68,8 @@
     let zoomLens = null;
     let closing = false;
     let closeTimer = 0;
-    let revealTimer = 0;
+    let revealAnimations = [];
+    let restoreRevealControls = null;
     let imageSettleTimer = 0;
     let originImageRect = null;
     let previousBodyOverflow = "";
@@ -319,17 +320,27 @@
       return { left, top: window.innerHeight * .16, width, height: window.innerHeight * .64 };
     }
 
-    function openDetails(card) {
-      if (closing || layer.classList.contains("is-active")) return;
-      if (revealTimer) window.clearTimeout(revealTimer);
-      revealTimer = 0;
-      gallery.classList.remove("product-detail-revealing", "product-detail-revealing-rest");
+    function cancelGalleryReveal() {
+      revealAnimations.forEach(animation => {
+        try { animation.cancel(); } catch (_) {}
+      });
+      revealAnimations = [];
+      if (restoreRevealControls) {
+        restoreRevealControls();
+        restoreRevealControls = null;
+      }
+      gallery.classList.remove("product-detail-revealing", "product-detail-revealing-rest", "product-detail-revealing-controls");
       gallery.querySelectorAll(".product-detail-return-target").forEach(card => {
         card.classList.remove("product-detail-return-target", "product-detail-return-target-visible");
       });
       gallery.querySelectorAll(".rail > .story").forEach(card => {
         card.style.removeProperty("--pdp-reveal-delay");
       });
+    }
+
+    function openDetails(card) {
+      if (closing || layer.classList.contains("is-active")) return;
+      cancelGalleryReveal();
       const image = card.querySelector("img.bg");
       if (!image) return;
       selectedCard = card;
@@ -384,7 +395,6 @@
     }
 
     function finishClose() {
-      // Remove gallery controls before the detail layer becomes inactive.
       const thumbnailTray = layer.querySelector(".product-detail-thumbnails");
       thumbnailTray.hidden = true;
       thumbnailTray.replaceChildren();
@@ -396,14 +406,14 @@
       zoomLens = null;
       gallery.classList.add("suppress-card-hover");
       suppressCardHoverUntilInput = true;
-      // Keep the catalogue hidden throughout the image's return animation.
-      // Once the image has landed, reveal its own card first, then fade in
-      // every other card and the gallery controls exactly once.
+
       const returnTarget = selectedCard && selectedCard.isConnected ? selectedCard : null;
       const cards = Array.from(rail.querySelectorAll(":scope > .story"));
-      // Capture the real gutter controls and hide them with inline !important
-      // styles. This deliberately bypasses homepage readiness/visibility CSS,
-      // which previously allowed controls to leak in during the card cascade.
+      const targetIndex = returnTarget ? cards.indexOf(returnTarget) : -1;
+
+      // Save the gutter controls' existing inline styles, then hold them
+      // invisible while the card animations run. No gallery-wide state class
+      // is toggled at the end, so the carousel never snaps back to base styles.
       const gutterControls = Array.from(gallery.querySelectorAll(
         ":scope > .arrow, :scope > .dots, :scope > #comparison-preview, :scope > .manufacturer-filter"
       )).map(element => ({
@@ -413,15 +423,15 @@
         pointerEvents: [element.style.getPropertyValue("pointer-events"), element.style.getPropertyPriority("pointer-events")],
         transition: [element.style.getPropertyValue("transition"), element.style.getPropertyPriority("transition")]
       }));
-      const restoreGutterControls = () => gutterControls.forEach(item => {
-        const restore = (property, saved) => {
-          if (saved[0]) item.element.style.setProperty(property, saved[0], saved[1]);
-          else item.element.style.removeProperty(property);
-        };
-        restore("opacity", item.opacity);
-        restore("visibility", item.visibility);
-        restore("pointer-events", item.pointerEvents);
-        restore("transition", item.transition);
+      const restore = (element, property, saved) => {
+        if (saved[0]) element.style.setProperty(property, saved[0], saved[1]);
+        else element.style.removeProperty(property);
+      };
+      restoreRevealControls = () => gutterControls.forEach(item => {
+        restore(item.element, "opacity", item.opacity);
+        restore(item.element, "visibility", item.visibility);
+        restore(item.element, "pointer-events", item.pointerEvents);
+        restore(item.element, "transition", item.transition);
       });
       gutterControls.forEach(({element}) => {
         element.style.setProperty("opacity", "0", "important");
@@ -429,63 +439,72 @@
         element.style.setProperty("pointer-events", "none", "important");
         element.style.setProperty("transition", "none", "important");
       });
-      const targetIndex = returnTarget ? cards.indexOf(returnTarget) : -1;
-      let maxRevealDelay = 0;
-      cards.forEach((card, index) => {
-        card.style.removeProperty("--pdp-reveal-delay");
-        if (!returnTarget || index === targetIndex) return;
-        // Cards one place either side share the first wave, then the next
-        // pair share the next wave, moving outwards from the restored card.
-        const distance = Math.abs(index - targetIndex);
-        const delay = reducedMotion.matches ? 0 : Math.min(distance * 115, 1100);
-        card.style.setProperty("--pdp-reveal-delay", delay + "ms");
-        maxRevealDelay = Math.max(maxRevealDelay, delay);
-      });
-      if (returnTarget) returnTarget.classList.add("product-detail-return-target");
-      gallery.classList.add("product-detail-revealing");
-      // Start the restored card at zero opacity, then animate it in on the
-      // next paint so its product image fades just like the surrounding cards.
-      if (returnTarget) {
-        requestAnimationFrame(() => {
-          if (returnTarget.isConnected && gallery.classList.contains("product-detail-revealing")) {
-            returnTarget.classList.add("product-detail-return-target-visible");
+
+      // Create the complete card animation set before revealing the carousel.
+      // Web Animations owns each opacity transition, avoiding CSS class cleanup
+      // that previously caused a second visible style/layout jump.
+      const reduced = reducedMotion.matches;
+      const cardAnimations = cards.map((card, index) => {
+        const isTarget = card === returnTarget;
+        const distance = returnTarget ? Math.abs(index - targetIndex) : 0;
+        const delay = reduced || isTarget ? 0 : Math.min(distance * 115, 1100);
+        return card.animate(
+          [{ opacity: 0 }, { opacity: 1 }],
+          {
+            duration: reduced ? 1 : (isTarget ? 360 : 480),
+            delay,
+            easing: "ease",
+            fill: "both"
           }
-        });
-      }
+        );
+      });
+      revealAnimations = cardAnimations;
+
+      // Removing the PDP state and starting animations happen in the same
+      // task, so the browser never paints the unanimated catalogue in between.
       gallery.classList.remove("product-detail-open");
-      revealTimer = window.setTimeout(() => {
-        gallery.classList.add("product-detail-revealing-rest");
-        const fadeDuration = reducedMotion.matches ? 40 : 480;
-        revealTimer = window.setTimeout(() => {
-          // Keep the reveal gate active while gutter controls fade in. This
-          // prevents the carousel-ready rules from exposing them prematurely.
-          gallery.classList.remove("product-detail-revealing-rest");
-          gallery.classList.add("product-detail-revealing-controls");
-          if (returnTarget) returnTarget.classList.remove("product-detail-return-target", "product-detail-return-target-visible");
-          cards.forEach(card => card.style.removeProperty("--pdp-reveal-delay"));
-          // Reveal controls only after the final card's own transition and
-          // stagger delay have elapsed. Use inline styles so CSS cannot race it.
-          gutterControls.forEach(({element}) => {
-            element.style.setProperty("visibility", "visible", "important");
-            element.style.setProperty("transition", reducedMotion.matches ? "none" : "opacity 460ms ease", "important");
-          });
-          requestAnimationFrame(() => gutterControls.forEach(({element}) => {
-            element.style.setProperty("opacity", "1", "important");
-            element.style.setProperty("pointer-events", "auto", "important");
-          }));
-          revealTimer = window.setTimeout(() => {
-            restoreGutterControls();
-            gallery.classList.remove("product-detail-revealing", "product-detail-revealing-controls");
-            revealTimer = 0;
-          }, reducedMotion.matches ? 60 : 520);
-        }, fadeDuration + maxRevealDelay + 160);
-      }, reducedMotion.matches ? 0 : 180);
       document.body.style.overflow = previousBodyOverflow;
       closing = false;
       if (selectedImage && selectedImage.isConnected) selectedImage.focus({ preventScroll: true });
       selectedCard = null;
       selectedImage = null;
       originImageRect = null;
+
+      Promise.all(cardAnimations.map(animation => animation.finished.catch(() => undefined))).then(() => {
+        if (revealAnimations !== cardAnimations) return;
+        // End each animation at its natural base opacity (1) before controls
+        // start. Cancelling a finished fill effect causes no visual change.
+        cardAnimations.forEach(animation => {
+          try { animation.cancel(); } catch (_) {}
+        });
+        revealAnimations = [];
+
+        gutterControls.forEach(({element}) => {
+          element.style.setProperty("visibility", "visible", "important");
+          element.style.setProperty("opacity", "0");
+          element.style.setProperty("transition", "none");
+        });
+        const controlAnimations = gutterControls.map(({element}) => {
+          element.style.removeProperty("opacity");
+          element.style.removeProperty("transition");
+          return element.animate(
+            [{ opacity: 0 }, { opacity: 1 }],
+            { duration: reduced ? 1 : 460, easing: "ease", fill: "both" }
+          );
+        });
+        revealAnimations = controlAnimations;
+        Promise.all(controlAnimations.map(animation => animation.finished.catch(() => undefined))).then(() => {
+          if (revealAnimations !== controlAnimations) return;
+          controlAnimations.forEach(animation => {
+            try { animation.cancel(); } catch (_) {}
+          });
+          revealAnimations = [];
+          if (restoreRevealControls) {
+            restoreRevealControls();
+            restoreRevealControls = null;
+          }
+        });
+      });
     }
 
     function closeDetails() {
