@@ -135,7 +135,7 @@
       "rayban-meta-gen3": ["https://images2.ray-ban.com/prod-onecp-record-files/pieyewear/376018dd-5ec1-4bee-9875-b475007820b9/0RW4011__601S1M__P21__shad__al31.png?bgc=%23f2f2f2&impolicy=RB_Product_clone&width=720", "https://cdn.prod.website-files.com/6a6047da360d49e73ae73b1d/6ab47d7dbeb68199ac8ddbb9_6ab47cd9f376968df63f1166_company-ray-ban-meta-gen3-wayfarer.webp"],
       "google-samsung-intelligent-eyewear": ["https://img.republicworld.com/all_images/2026/05/google-1779268857346-1280x720.webp", "https://pbs.twimg.com/media/HItnZRua0AADhmk.jpg"],
       "vuzix-z100": ["https://cdn.document360.io/145d3e98-f261-4647-862d-3fcef675637b/Images/Documentation/Z100.jpg", "https://www.notebookcheck.org/fileadmin/Notebooks/News/_nc4/2024-01-11-Vuzix-Z100-b.jpg"],
-      "vuzix-m400": ["https://mma.prnewswire.com/media/1392828/Vuzix_Corporation_M400.jpg?p=twitter"],
+      "vuzix-m400": ["https://mma.prnewswire.com/media/1392828/Vuzix_Corporation_M400.jpg?p=twitter", "https://static.wixstatic.com/media/0ba219_c5dff4ec88c14b1a93aaf37f1678c21d~mv2.png/v1/fill/w_504%2Ch_504%2Cal_c%2Cusm_0.66_1.00_0.01/0ba219_c5dff4ec88c14b1a93aaf37f1678c21d~mv2.png"],
       "vuzix-blade-2": ["https://www.altis.com.tr/wp-content/uploads/2022/12/blade2-10.webp", "https://matts-digital.com/240-large_default/vuzix-blade-2.jpg"],
       "epson-moverio-bt-45cs": ["https://iprsoftwaremedia.com/108/files/20237/64dd05a33d63320691b59e2f_Moverio_BT-45CS_Product_07/Moverio_BT-45CS_Product_07_c877130c-c540-49cf-a5ac-e64fe5a8a71c-prv.jpg", "https://mediaserver.goepson.com/adaptivemedia/rendition?assetDescr=BT-45CS_HB04_1&clid=SAPDAM&id=e35918ab78a96c144e21ea620049580758f7aebe&prclid=banner&prid=1200Wx1200H&vid=e35918ab78a96c144e21ea620049580758f7aebe"],
       "realwear-navigator-z1": ["https://www.sourcesecurity.com/img/news/920/realwear-introduces-next-gen-intrinsically-safe-wearable-for-frontline-workers-to-harness-safety-ai-thermal-vision-and-5g-innovation-920x533.jpg", "https://www.rugged-experts.com/media/catalog/product/cache/42ee5419a3dc6b72dddffd92afdedd6a/r/e/realwear_navigator_z1_7_1.png"],
@@ -147,7 +147,7 @@
       "vive-eagle": ["https://myhtcstore.vive.com/media/catalog/product/cache/c0ccb1ce4a3eb7021046f367f29b30ff/e/a/eae_l6_black_clearlens_2.png"]
       "rayneo-x2": ["https://www.rayneo.com/cdn/shop/products/Untitleddesign_6.jpg?v=1774235512&width=800", "https://pronetkrakow.com.pl/1305-large_default/rayneo-x2-ai-ar-glasses.jpg"],
       "viture-luma-pro": ["https://static4.megadron.pl/hpeciai/3c8b0540f1a82f0fc54c6eb238433448/pol_pl_Okulary-VITURE-XR-Luma-Pro-32569_4.webp", "https://unboundxr.fr/media/catalog/product/cache/00b36ac9b7793203443e8a5a49fd8f5f/v/i/viture_tumbp6_01.jpg"],
-      "viture-pro-2": ["https://www.viture.com/_next/image?q=90&url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0762%2F8760%2F7065%2Ffiles%2FCl_N6P_BK_01.jpg%3Fv%3D1732280187&w=3840"],
+      "viture-pro-2": ["https://www.viture.com/_next/image?q=90&url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0762%2F8760%2F7065%2Ffiles%2FCl_N6P_BK_01.jpg%3Fv%3D1732280187&w=3840", "https://cdn.shopify.com/s/files/1/0760/5262/7713/files/viture-pro-2-usb-c-connector.webp?v=1789542790"],
     };
 
     function renderDetails(card) {
