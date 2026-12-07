@@ -755,6 +755,10 @@ html body .product-viewport .rail > .story > picture > img.bg {
   visibility: hidden !important;
   pointer-events: none !important;
 }
+.product-viewport.suppress-card-hover .rail > .story img.bg {
+  transform: none !important;
+  transition: none !important;
+}
 
 /* Mobile regression fix: the product image remains part of the swipeable gallery,
    not a desktop zoom/detail affordance. */
