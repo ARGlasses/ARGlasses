@@ -219,14 +219,14 @@
   // Intent routing uses normalized synonyms and overlapping topic vocabularies so
   // natural phrasings (including typos and short follow-ups) land on useful content.
   const INTENTS = {
-    recommend: /\\b(best|recommend|recommendation|which|what should|buy|purchase|worth|top|ideal|good|great|compare|comparison|versus|vs|difference|choice|choose|suitable|right for)\\b/,
-    display: /\\b(display|screen|monitor|movie|cinema|gaming|game|virtual screen|spatial|immersive)\\b/,
-    ai: /\\b(ai|camera|photo|video|assistant|voice|translation|translate|smart|hands free|handsfree|ray ban|rayban)\\b/,
-    enterprise: /\\b(enterprise|industrial|work|business|field|training|safety)\\b/,
-    lightweight: /\\b(light|lightweight|weight|comfortable|comfort|all day|everyday|daily)\\b/,
-    budget: /\\b(cheap|budget|affordable|price|cost|under|£|\\$|expensive|value)\\b/,
-    latest: /\\b(latest|newest|new|2026|upcoming|launch|released|release|roadmap|future|news|update)\\b/,
-    guide: /\\b(guide|explain|how|technology|optics|waveguide|microled|micro oled|fov|field of view|tracking|prescription|lens|compatibility|phone|android|iphone|battery)\\b/
+    recommend: /\b(best|recommend|recommendation|which|what should|buy|purchase|worth|top|ideal|good|great|compare|comparison|versus|vs|difference|choice|choose|suitable|right for)\b/,
+    display: /\b(display|screen|monitor|movie|cinema|gaming|game|virtual screen|spatial|immersive)\b/,
+    ai: /\b(ai|camera|photo|video|assistant|voice|translation|translate|smart|hands free|handsfree|ray ban|rayban)\b/,
+    enterprise: /\b(enterprise|industrial|work|business|field|training|safety)\b/,
+    lightweight: /\b(light|lightweight|weight|comfortable|comfort|all day|everyday|daily)\b/,
+    budget: /\b(cheap|budget|affordable|price|cost|under|£|\\$|expensive|value)\b/,
+    latest: /\b(latest|newest|new|2026|upcoming|launch|released|release|roadmap|future|news|update)\b/,
+    guide: /\b(guide|explain|how|technology|optics|waveguide|microled|micro oled|fov|field of view|tracking|prescription|lens|compatibility|phone|android|iphone|battery)\b/
   };
   const INTERNAL = [
     {label:'AR glasses news & latest launches →',url:'/news.html'},
@@ -237,9 +237,9 @@
     {label:'AR glasses industry directory →',url:'/news/ar-glasses-companies'}
   ];
   function norm(value) {
-    return String(value || '').toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'')
-      .replace(/\\b(ray\\s*ban)\\b/g,'rayban').replace(/\\b(x real)\\b/g,'xreal')
-      .replace(/[^a-z0-9£$+ ]/g,' ').replace(/\\s+/g,' ').trim();
+    return String(value || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+      .replace(/\b(ray\s*ban)\b/g,'rayban').replace(/\b(x real)\b/g,'xreal')
+      .replace(/[^a-z0-9£$+ ]/g,' ').replace(/\s+/g,' ').trim();
   }
   function topicScore(product, query) {
     const q=norm(query), hay=norm([product.brand,product.name,product.category,product.summary,product.overview,
@@ -255,9 +255,9 @@
       enterprise:['enterprise','industrial','work','business','training']
     };
     Object.entries(categoryTerms).forEach(([cat,terms])=>{if(terms.some(t=>q.includes(t))&&product.category===cat)score+=6;});
-    if(/\\b(light|lightweight|comfortable|comfort|everyday|daily)\\b/.test(q)&&/\\b(49 g|lightweight|light)\\b/.test(hay))score+=2;
-    if(/\\b(cheap|budget|affordable|price|cost)\\b/.test(q)&&product.priceText)score+=2;
-    if(/\\b(latest|newest|new|2026)\\b/.test(q))score+=Math.max(0,Number(product.year)||0)/1000;
+    if(/\b(light|lightweight|comfortable|comfort|everyday|daily)\b/.test(q)&&/\b(49 g|lightweight|light)\b/.test(hay))score+=2;
+    if(/\b(cheap|budget|affordable|price|cost)\b/.test(q)&&product.priceText)score+=2;
+    if(/\b(latest|newest|new|2026)\b/.test(q))score+=Math.max(0,Number(product.year)||0)/1000;
     return score;
   }
   function rankedProducts(query, products) {
@@ -265,13 +265,13 @@
   }
   function reply(query, products) {
     const q=norm(query);
-    const isQuestion = /\\?|\\b(what|which|who|where|when|why|how|can|does|do|is|are|should|would|could)\\b/.test(q);
-    const explicitFilter = /\\b(show|display|filter|only|find|put|list|browse|carousel|products)\\b/.test(q);
+    const isQuestion = /\\?|\b(what|which|who|where|when|why|how|can|does|do|is|are|should|would|could)\b/.test(q);
+    const explicitFilter = /\b(show|display|filter|only|find|put|list|browse|carousel|products)\b/.test(q);
     const isRecommend = INTENTS.recommend.test(q);
     const isLatest = INTENTS.latest.test(q);
     const isGuide = INTENTS.guide.test(q);
     const matches = findProducts(q, products);
-    const wantsCompare = /\\b(compare|comparison|difference|versus|vs|which is better)\\b/.test(q);
+    const wantsCompare = /\b(compare|comparison|difference|versus|vs|which is better)\b/.test(q);
 
     // Product-specific questions get catalogue facts first.
     if(matches.length && !isRecommend && !isLatest && !isGuide) {
@@ -287,7 +287,7 @@
     }
 
     // Broad recommendations map to a ranked product set rather than an empty text search.
-    if(isRecommend || explicitFilter || /\\b(glasses|eyewear|smart specs|ar specs)\\b/.test(q)) {
+    if(isRecommend || explicitFilter || /\b(glasses|eyewear|smart specs|ar specs)\b/.test(q)) {
       const ranked=rankedProducts(query,products);
       const chosen=ranked.length?ranked:products.slice(0,5);
       if(explicitFilter && typeof window.__setGalleryAssistantFilter==='function') {
@@ -303,12 +303,12 @@
 
     // Topic-specific internal links; links are always first-party URLs.
     let links=INTERNAL.slice(0,3), message='I couldn’t identify the exact model or detail, so I found the closest useful AR-glasses resources and catalogue matches.';
-    if(/\\b(meta|rayban|ray ban)\\b/.test(q)) links=[{label:'Meta smart-glasses roadmap →',url:'/news/meta-ray-ban-smart-glasses-roadmap'},...INTERNAL.slice(0,2)];
-    else if(/\\b(xreal|rokid|rayneo|display|screen|monitor|cinema|gaming)\\b/.test(q)) links=[INTERNAL[3],INTERNAL[4],INTERNAL[0]];
-    else if(/\\b(technology|waveguide|microled|micro oled|optics|display)\\b/.test(q)) links=[INTERNAL[4],INTERNAL[3],INTERNAL[0]];
-    else if(/\\b(company|companies|brand|manufacturer|industry)\\b/.test(q)) links=[INTERNAL[5],INTERNAL[1],INTERNAL[0]];
-    else if(/\\b(2026|latest|new|launch|future|roadmap|news|update)\\b/.test(q)) links=[INTERNAL[0],INTERNAL[1],INTERNAL[5]];
-    else if(/\\b(buy|price|budget|cheap|affordable|best|recommend|choose)\\b/.test(q)) links=[{label:'Buyer guide & how to choose →',url:'/guide'}, {label:'Browse AR glasses catalogue →',url:'/#products'},INTERNAL[0]];
+    if(/\b(meta|rayban|ray ban)\b/.test(q)) links=[{label:'Meta smart-glasses roadmap →',url:'/news/meta-ray-ban-smart-glasses-roadmap'},...INTERNAL.slice(0,2)];
+    else if(/\b(xreal|rokid|rayneo|display|screen|monitor|cinema|gaming)\b/.test(q)) links=[INTERNAL[3],INTERNAL[4],INTERNAL[0]];
+    else if(/\b(technology|waveguide|microled|micro oled|optics|display)\b/.test(q)) links=[INTERNAL[4],INTERNAL[3],INTERNAL[0]];
+    else if(/\b(company|companies|brand|manufacturer|industry)\b/.test(q)) links=[INTERNAL[5],INTERNAL[1],INTERNAL[0]];
+    else if(/\b(2026|latest|new|launch|future|roadmap|news|update)\b/.test(q)) links=[INTERNAL[0],INTERNAL[1],INTERNAL[5]];
+    else if(/\b(buy|price|budget|cheap|affordable|best|recommend|choose)\b/.test(q)) links=[{label:'Buyer guide & how to choose →',url:'/guide'}, {label:'Browse AR glasses catalogue →',url:'/#products'},INTERNAL[0]];
     const nearest=rankedProducts(query,products).slice(0,3);
     if(nearest.length) message+='\\n\\nClosest catalogue matches: '+nearest.map(productName).join(', ')+'.';
     return {text:message,links};
@@ -347,20 +347,45 @@
     addMessage(query, 'user');
     const send = panel.querySelector('#arg-assistant-send');
     send.disabled = true;
-    send.textContent = '…';
-    const waiting = addMessage('Checking the product catalogue and relevant AR glasses news…', 'bot');
+    send.textContent = 'Working…';
+    let waiting = addMessage('Thinking of the closest useful answer and checking our catalogue…', 'bot');
+    let answered = false;
+    const safeAnswer = (text, links) => {
+      if (answered) return;
+      answered = true;
+      try { if (waiting && waiting.parentNode) waiting.remove(); } catch (_) {}
+      waiting = null;
+      addMessage(text || 'I found useful next steps for your question. Choose a product or one of our AR-glasses guides below.', 'bot',
+        links && links.length ? links : [
+          {label:'Browse AR glasses products →',url:'/#products'},
+          {label:'AR glasses buyer guide →',url:'/guide'},
+          {label:'AR glasses news & roadmaps →',url:'/news.html'}
+        ]);
+    };
+    // Never leave the user with an endless spinner or an empty assistant bubble.
+    const watchdog = window.setTimeout(() => safeAnswer(
+      'I’m taking longer than expected to load the catalogue. Here are the closest useful pages while I recover:',
+      [{label:'Browse AR glasses products →',url:'/#products'},{label:'Buyer guide →',url:'/guide'},{label:'Latest news & roadmaps →',url:'/news.html'}]
+    ), 9000);
     try {
-      const products = await loadProducts();
-      const result = reply(query, products);
-      waiting.remove();
-      addMessage(result.text, 'bot', result.links);
+      const products = await Promise.race([
+        loadProducts(),
+        new Promise((_,reject)=>window.setTimeout(()=>reject(new Error('catalogue timeout')),8000))
+      ]);
+      const result = reply(query, Array.isArray(products) ? products : []);
+      safeAnswer(result && result.text, result && result.links);
     } catch (_) {
-      waiting.remove();
-      addMessage('Sorry, I could not load the product catalogue just now. Please try again.', 'bot');
+      safeAnswer('I couldn’t load the catalogue for that question, so I’ve linked the closest useful AR-glasses resources instead.', [
+        {label:'Browse AR glasses products →',url:'/#products'},
+        {label:'Buyer guide & how to choose →',url:'/guide'},
+        {label:'Latest AR glasses news →',url:'/news.html'},
+        {label:'2026 company roadmaps →',url:'/news/ar-glasses-top-10-roadmaps'}
+      ]);
     } finally {
+      window.clearTimeout(watchdog);
       send.disabled = false;
       send.textContent = 'Send';
       input.focus();
     }
-  });
+  });;
 })();
