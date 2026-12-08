@@ -73,6 +73,7 @@
     let restoreRevealTransitions = null;
     let controlsRevealTimer = 0;
     let imageSettleTimer = 0;
+    let returnPreviewTimer = 0;
     let originImageRect = null;
     let previousBodyOverflow = "";
     let suppressCardHoverUntilInput = false;
@@ -324,6 +325,9 @@
 
     function cancelGalleryReveal() {
       if (controlsRevealTimer) window.clearTimeout(controlsRevealTimer);
+      if (returnPreviewTimer) window.clearTimeout(returnPreviewTimer);
+      returnPreviewTimer = 0;
+      gallery.classList.remove("product-detail-return-preview");
       controlsRevealTimer = 0;
       revealAnimations.forEach(animation => {
         try { animation.cancel(); } catch (_) {}
@@ -338,6 +342,7 @@
         restoreRevealTransitions = null;
       }
       gallery.classList.remove("product-detail-revealing", "product-detail-revealing-rest", "product-detail-revealing-controls");
+      gallery.querySelectorAll(".product-detail-return-preview-card").forEach(card => card.classList.remove("product-detail-return-preview-card"));
       gallery.querySelectorAll(".product-detail-return-target").forEach(card => {
         card.classList.remove("product-detail-return-target", "product-detail-return-target-visible");
       });
@@ -465,7 +470,7 @@
       // Web Animations owns each opacity transition, avoiding CSS class cleanup
       // that previously caused a second visible style/layout jump.
       const reduced = reducedMotion.matches;
-      const cardAnimations = cards.map((card, index) => {
+      const cardAnimations = cards.filter(card => card !== returnTarget).map((card, index) => {
         const isTarget = card === returnTarget;
         const distance = returnTarget ? Math.abs(index - targetIndex) : 0;
         const delay = reduced || isTarget ? 0 : Math.min(distance * 115, 1100);
@@ -496,7 +501,8 @@
 
       // Removing the PDP state and starting animations happen in the same
       // task, so the browser never paints the unanimated catalogue in between.
-      gallery.classList.remove("product-detail-open");
+      gallery.classList.remove("product-detail-open", "product-detail-return-preview");
+      if (returnTarget) returnTarget.classList.remove("product-detail-return-preview-card");
       document.body.style.overflow = previousBodyOverflow;
       closing = false;
       if (selectedImage && selectedImage.isConnected) selectedImage.focus({ preventScroll: true });
@@ -564,8 +570,14 @@
         });
       });
 
-      // The catalogue fades back in beneath the returning image. The image's
-      // final fade reveals the same-sized card artwork instead of a late jump.
+      // Begin revealing only the source card shortly before the morph image's
+      // final fade. The other cards retain their existing stagger.
+      returnPreviewTimer = window.setTimeout(() => {
+        returnPreviewTimer = 0;
+        if (!selectedCard || !selectedCard.isConnected) return;
+        gallery.classList.add("product-detail-return-preview");
+        selectedCard.classList.add("product-detail-return-preview-card");
+      }, reducedMotion.matches ? 0 : 900);
       closeTimer = window.setTimeout(finishClose, reducedMotion.matches ? 60 : 1360);
     }
 
@@ -629,6 +641,7 @@
     });
     window.addEventListener("pagehide", () => {
       if (closeTimer) window.clearTimeout(closeTimer);
+      if (returnPreviewTimer) window.clearTimeout(returnPreviewTimer);
       if (imageSettleTimer) window.clearTimeout(imageSettleTimer);
       document.body.style.overflow = "";
     });
