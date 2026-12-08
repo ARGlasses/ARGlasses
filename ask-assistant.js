@@ -299,16 +299,15 @@
     if(matches.length && !isRecommend && !isLatest && !isGuide) {
       if(wantsCompare && matches.length>=2) {
         const [a,b]=matches;
-        return {text:productName(a)+' — '+(clean(a.priceText)||'price not listed')+'; '+(clean(a.weight)||'weight not listed')+'.\\n'+
-          productName(b)+' — '+(clean(b.priceText)||'price not listed')+'; '+(clean(b.weight)||'weight not listed')+'.\\n\\nCompare display, tracking, comfort and phone compatibility before choosing.',
-          links:[{label:'Compare products in the catalogue →',url:'/#products'},...INTERNAL.slice(0,2)]};
+        return {text:'Compare '+productName(a)+' with '+productName(b)+'. Check display, comfort, tracking and compatibility before choosing.',
+          links:[{label:'Compare products →',url:'/#products'},{label:'Buyer guide →',url:'/guide'}]};
       }
       const product=matches[0];
-      return {text:productName(product)+'\\n'+fieldAnswer(product,q)+'\\n\\nI found this closest catalogue match. Ask about its price, display, weight, tracking, battery or compatibility.',
-        links:[{label:'Browse this product in the catalogue →',url:'/#products'},...INTERNAL.slice(0,2)]};
+      return {text:productName(product)+': '+fieldAnswer(product,q),
+        links:[{label:'View product catalogue →',url:'/#products'},{label:'Buyer guide →',url:'/guide'}]};
     }
 
-    if (matchedFaq && !isRecommend && !matches.length) return {text:matchedFaq.answer,links:[{label:'Browse AR glasses products →',url:'/#products'},...INTERNAL.slice(0,2)]};
+    if (matchedFaq && !isRecommend && !matches.length) return {text:matchedFaq.answer,links:[{label:'Browse products →',url:'/#products'},{label:'Buyer guide →',url:'/guide'}]};
 
     // Broad recommendations map to a ranked product set rather than an empty text search.
     if(isRecommend || explicitFilter || /\b(glasses|eyewear|smart specs|ar specs)\b/.test(q)) {
@@ -318,15 +317,13 @@
         try { window.__setGalleryAssistantFilter(chosen.map(p=>String(p.id))); } catch(_) {}
       }
       const names=chosen.slice(0,5).map((p,i)=>(i+1)+'. '+productName(p)).join('\\n');
-      const headline=isLatest?'Here are the closest catalogue matches for the latest 2026 AR and smart-glasses question.':
-        'There is no single best pair for everyone. I matched your question to relevant catalogue products; the best fit depends on whether you want a screen, see-through AR, camera/AI features, comfort or price.';
-      return {text:headline+'\\n\\n'+(names||'I can help you compare the main glasses categories.')+
-        (explicitFilter?'\\n\\nI’ve applied a matching product selection to the carousel where the page supports it.':'\\n\\nYou can open the catalogue or use the guides below to narrow the choice.'),
-        links:[{label:'Browse matching products →',url:'/#products'},...INTERNAL.slice(0,3)]};
+      const headline=isLatest?'Latest catalogue matches:':'Best choice depends on whether you want a virtual screen, spatial AR or camera/AI features.';
+      return {text:headline+'\\n'+(names||'I can help compare the main glasses types.')+(explicitFilter?'\\nFiltered the catalogue for you.':''),
+        links:[{label:'View matching products →',url:'/#products'},{label:'Buyer guide →',url:'/guide'}]};
     }
 
     // Topic-specific internal links; links are always first-party URLs.
-    let links=INTERNAL.slice(0,3), message='I couldn’t identify the exact model or detail, so I found the closest useful AR-glasses resources and catalogue matches.';
+    let links=INTERNAL.slice(0,2), message='I’m not sure which detail you mean. Try a model name or browse these guides.';
     if(/\b(meta|rayban|ray ban)\b/.test(q)) links=[{label:'Meta smart-glasses roadmap →',url:'/news/meta-ray-ban-smart-glasses-roadmap'},...INTERNAL.slice(0,2)];
     else if(/\b(xreal|rokid|rayneo|display|screen|monitor|cinema|gaming)\b/.test(q)) links=[INTERNAL[3],INTERNAL[4],INTERNAL[0]];
     else if(/\b(technology|waveguide|microled|micro oled|optics|display)\b/.test(q)) links=[INTERNAL[4],INTERNAL[3],INTERNAL[0]];
@@ -334,7 +331,7 @@
     else if(/\b(2026|latest|new|launch|future|roadmap|news|update)\b/.test(q)) links=[INTERNAL[0],INTERNAL[1],INTERNAL[5]];
     else if(/\b(buy|price|budget|cheap|affordable|best|recommend|choose)\b/.test(q)) links=[{label:'Buyer guide & how to choose →',url:'/guide'}, {label:'Browse AR glasses catalogue →',url:'/#products'},INTERNAL[0]];
     const nearest=rankedProducts(query,products).slice(0,3);
-    if(nearest.length) message+='\\n\\nClosest catalogue matches: '+nearest.map(productName).join(', ')+'.';
+    if(nearest.length) message+=' Suggested: '+nearest.map(productName).join(', ')+'.';
     return {text:message,links};
   }
   function open() {
@@ -372,7 +369,7 @@
     const send = panel.querySelector('#arg-assistant-send');
     send.disabled = true;
     send.textContent = 'Working…';
-    let waiting = addMessage('Thinking of the closest useful answer and checking our catalogue…', 'bot');
+    let waiting = addMessage('Checking…', 'bot');
     let answered = false;
     const safeAnswer = (text, links) => {
       if (answered) return;
@@ -388,7 +385,7 @@
     };
     // Never leave the user with an endless spinner or an empty assistant bubble.
     const watchdog = window.setTimeout(() => safeAnswer(
-      'I’m taking longer than expected to load the catalogue. Here are the closest useful pages while I recover:',
+      'Catalogue is taking longer to load. Try these links:',
       [{label:'Browse AR glasses products →',url:'/#products'},{label:'Buyer guide →',url:'/guide'},{label:'Latest news & roadmaps →',url:'/news.html'}]
     ), 9000);
     try {
@@ -401,7 +398,7 @@
       const result = reply(query, products);
       safeAnswer(result && result.text, result && result.links);
     } catch (_) {
-      safeAnswer('I couldn’t load the catalogue for that question, so I’ve linked the closest useful AR-glasses resources instead.', [
+      safeAnswer('I couldn’t load the catalogue. Try these links:', [
         {label:'Browse AR glasses products →',url:'/#products'},
         {label:'Buyer guide & how to choose →',url:'/guide'},
         {label:'Latest AR glasses news →',url:'/news.html'},
