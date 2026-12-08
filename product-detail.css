@@ -1109,7 +1109,8 @@ html body .product-viewport .rail > .story > picture > img.bg {
     top .92s cubic-bezier(.18,.78,.2,1) .32s,
     width .92s cubic-bezier(.18,.78,.2,1) .32s,
     height .92s cubic-bezier(.18,.78,.2,1) .32s,
-    opacity .28s ease 1.04s !important;
+    opacity 0s linear 0s !important;
+  opacity: 1 !important;
 }
 
 
