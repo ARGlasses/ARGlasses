@@ -25,8 +25,7 @@
     '#arg-assistant-send{flex:0 0 58px;width:58px;height:40px;min-width:58px;min-height:40px;border:0;border-radius:10px;background:#075b91;color:#fff;padding:0 8px;font:600 12px Poppins,system-ui,sans-serif;cursor:pointer}',
     '.arg-assistant-note{font-size:10px;color:#6b7783;padding:0 13px 10px;background:#fff}',
     '@media(max-width:520px){#arg-assistant-launch{left:auto!important;right:14px!important;top:auto!important;bottom:14px!important;width:54px!important;min-width:54px!important;max-width:54px!important;height:54px!important;min-height:54px!important;max-height:54px!important;flex-basis:54px!important;padding:0!important}#arg-assistant-panel{right:8px;bottom:68px;width:calc(100vw - 16px);height:min(640px,calc(100svh - 88px));border-radius:16px}}',
-    'body:has(#products.product-viewport.product-detail-open) #arg-assistant-launch,body:has(#products.product-viewport.product-detail-open) #arg-assistant-panel,body:has(#products.product-viewport.arg-assistant-filtered) #arg-assistant-launch,body:has(#products.product-viewport.arg-assistant-filtered) #arg-assistant-panel{display:none!important;visibility:hidden!important;pointer-events:none!important}',
-    '@media(max-width:768px){#arg-assistant-launch,#arg-assistant-panel{display:none!important;visibility:hidden!important;pointer-events:none!important}}',
+    'body:has(#products.product-viewport.product-detail-open) #arg-assistant-launch,body:has(#products.product-viewport.product-detail-open) #arg-assistant-panel{display:none!important;visibility:hidden!important;pointer-events:none!important}',
     '@media(prefers-reduced-motion:no-preference){#arg-assistant-launch{transition:transform .15s,background .15s}}'
   ].join('\n');
   const style = document.createElement('style');
@@ -217,46 +216,103 @@
       : 'No products matched that filter, so the carousel is showing no product cards. Try another type, company or feature.'};
   }
 
-  function reply(query, products) {
-    const q = query.toLowerCase();
-    const carouselAction = applyCarouselFilter(query, products);
-    if (carouselAction) return {text: carouselAction.text, links: []};
-    const matches = findProducts(query, products);
-    const wantsCompare = /compare|difference|versus|\bvs\b|which is better/.test(q);
-    if (wantsCompare && matches.length >= 2) {
-      const a = matches[0], b = matches[1];
-      const lines = [
-        productName(a) + ': ' + (clean(a.priceText) || 'Price not listed') + '; ' + (clean(a.weight) || 'weight not listed') + '.',
-        productName(b) + ': ' + (clean(b.priceText) || 'Price not listed') + '; ' + (clean(b.weight) || 'weight not listed') + '.',
-        'Quick comparison: ' + (clean(a.display) || 'Display details unavailable') + ' vs ' + (clean(b.display) || 'display details unavailable') + '.'
-      ];
-      return { text: lines.join('\n'), links: [a, b].filter(p => p.source).map(p => ({ label: 'Source: ' + productName(p), url: p.source })) };
-    }
-    if (matches.length) {
-      const product = matches[0];
-      const answer = fieldAnswer(product, q);
-      const text = productName(product) + '\n' + answer + '\n\nI can also help with price, weight, display, tracking, compatibility or compare it with another model.';
-      return { text, links: product.source ? [{ label: 'Product source', url: product.source }] : [] };
-    }
-    if (/\b(best|recommend|which)\b/.test(q) && products.length) {
-      const list = products.slice(0, 4).map(productName).join('\n');
-      return {
-        text: 'There isn’t one best pair for everyone in 2026: display glasses, full AR/spatial glasses and AI camera glasses serve different needs. I can compare models from our catalogue.\n\nPopular catalogue entries:\n' + list + '\n\nFor the latest launches and company updates, see our AR glasses news and roadmap pages.',
-        links: [
-          { label: 'AR glasses news & latest updates →', url: '/news.html' },
-          { label: '2026 company roadmaps →', url: '/news/ar-glasses-top-10-roadmaps' }
-        ]
-      };
-    }
-    return {
-      text: 'I couldn’t find that exact detail in our product database. I can answer questions using the catalogue, or help you explore the latest launches and industry developments in our AR glasses news.',
-      links: [
-        { label: 'AR glasses news & latest updates →', url: '/news.html' },
-        { label: '2026 company roadmaps →', url: '/news/ar-glasses-top-10-roadmaps' }
-      ]
-    };
+  // Intent routing uses normalized synonyms and overlapping topic vocabularies so
+  // natural phrasings (including typos and short follow-ups) land on useful content.
+  const INTENTS = {
+    recommend: /\\b(best|recommend|recommendation|which|what should|buy|purchase|worth|top|ideal|good|great|compare|comparison|versus|vs|difference|choice|choose|suitable|right for)\\b/,
+    display: /\\b(display|screen|monitor|movie|cinema|gaming|game|virtual screen|spatial|immersive)\\b/,
+    ai: /\\b(ai|camera|photo|video|assistant|voice|translation|translate|smart|hands free|handsfree|ray ban|rayban)\\b/,
+    enterprise: /\\b(enterprise|industrial|work|business|field|training|safety)\\b/,
+    lightweight: /\\b(light|lightweight|weight|comfortable|comfort|all day|everyday|daily)\\b/,
+    budget: /\\b(cheap|budget|affordable|price|cost|under|£|\\$|expensive|value)\\b/,
+    latest: /\\b(latest|newest|new|2026|upcoming|launch|released|release|roadmap|future|news|update)\\b/,
+    guide: /\\b(guide|explain|how|technology|optics|waveguide|microled|micro oled|fov|field of view|tracking|prescription|lens|compatibility|phone|android|iphone|battery)\\b/
+  };
+  const INTERNAL = [
+    {label:'AR glasses news & latest launches →',url:'/news.html'},
+    {label:'2026 company roadmaps →',url:'/news/ar-glasses-top-10-roadmaps'},
+    {label:'Buyer guide & how to choose →',url:'/guide'},
+    {label:'Display glasses comparison guide →',url:'/news/xreal-rokid-rayneo-display-glasses-guide'},
+    {label:'AR display technology explained →',url:'/news/ar-glasses-display-technology-waveguides-microled'},
+    {label:'AR glasses industry directory →',url:'/news/ar-glasses-companies'}
+  ];
+  function norm(value) {
+    return String(value || '').toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'')
+      .replace(/\\b(ray\\s*ban)\\b/g,'rayban').replace(/\\b(x real)\\b/g,'xreal')
+      .replace(/[^a-z0-9£$+ ]/g,' ').replace(/\\s+/g,' ').trim();
   }
+  function topicScore(product, query) {
+    const q=norm(query), hay=norm([product.brand,product.name,product.category,product.summary,product.overview,
+      product.display,product.tracking,product.resolution,product.camera,product.compatibility,product.audio,
+      product.battery,product.weight,product.prescription,product.power,product.fov,product.refresh].join(' '));
+    let score=0;
+    const tokens=q.split(' ').filter(w=>w.length>2&&!['what','which','best','show','find','tell','about','glasses','glass','please','would','could','should','have','does','with','from','this','that','2026','recommend','compare'].includes(w));
+    tokens.forEach(w=>{if(hay.includes(w))score+=hay.includes(norm(product.brand))&&norm(product.brand).includes(w)?5:2;});
+    const categoryTerms={
+      spatial:['ar','spatial','immersive','6dof','true ar','see through','waveguide'],
+      display:['display','screen','monitor','cinema','gaming','movie','virtual screen'],
+      ai:['ai','camera','photo','video','voice','assistant','rayban','ray ban','everyday'],
+      enterprise:['enterprise','industrial','work','business','training']
+    };
+    Object.entries(categoryTerms).forEach(([cat,terms])=>{if(terms.some(t=>q.includes(t))&&product.category===cat)score+=6;});
+    if(/\\b(light|lightweight|comfortable|comfort|everyday|daily)\\b/.test(q)&&/\\b(49 g|lightweight|light)\\b/.test(hay))score+=2;
+    if(/\\b(cheap|budget|affordable|price|cost)\\b/.test(q)&&product.priceText)score+=2;
+    if(/\\b(latest|newest|new|2026)\\b/.test(q))score+=Math.max(0,Number(product.year)||0)/1000;
+    return score;
+  }
+  function rankedProducts(query, products) {
+    return products.map(p=>({p,score:topicScore(p,query)})).sort((a,b)=>b.score-a.score||(Number(b.p.year)||0)-(Number(a.p.year)||0)).filter(x=>x.score>0).slice(0,5).map(x=>x.p);
+  }
+  function reply(query, products) {
+    const q=norm(query);
+    const isQuestion = /\\?|\\b(what|which|who|where|when|why|how|can|does|do|is|are|should|would|could)\\b/.test(q);
+    const explicitFilter = /\\b(show|display|filter|only|find|put|list|browse|carousel|products)\\b/.test(q);
+    const isRecommend = INTENTS.recommend.test(q);
+    const isLatest = INTENTS.latest.test(q);
+    const isGuide = INTENTS.guide.test(q);
+    const matches = findProducts(q, products);
+    const wantsCompare = /\\b(compare|comparison|difference|versus|vs|which is better)\\b/.test(q);
 
+    // Product-specific questions get catalogue facts first.
+    if(matches.length && !isRecommend && !isLatest && !isGuide) {
+      if(wantsCompare && matches.length>=2) {
+        const [a,b]=matches;
+        return {text:productName(a)+' — '+(clean(a.priceText)||'price not listed')+'; '+(clean(a.weight)||'weight not listed')+'.\\n'+
+          productName(b)+' — '+(clean(b.priceText)||'price not listed')+'; '+(clean(b.weight)||'weight not listed')+'.\\n\\nCompare display, tracking, comfort and phone compatibility before choosing.',
+          links:[{label:'Compare products in the catalogue →',url:'/#products'},...INTERNAL.slice(0,2)]};
+      }
+      const product=matches[0];
+      return {text:productName(product)+'\\n'+fieldAnswer(product,q)+'\\n\\nI found this closest catalogue match. Ask about its price, display, weight, tracking, battery or compatibility.',
+        links:[{label:'Browse this product in the catalogue →',url:'/#products'},...INTERNAL.slice(0,2)]};
+    }
+
+    // Broad recommendations map to a ranked product set rather than an empty text search.
+    if(isRecommend || explicitFilter || /\\b(glasses|eyewear|smart specs|ar specs)\\b/.test(q)) {
+      const ranked=rankedProducts(query,products);
+      const chosen=ranked.length?ranked:products.slice(0,5);
+      if(explicitFilter && typeof window.__setGalleryAssistantFilter==='function') {
+        try { window.__setGalleryAssistantFilter(chosen.map(p=>String(p.id))); } catch(_) {}
+      }
+      const names=chosen.slice(0,5).map((p,i)=>(i+1)+'. '+productName(p)).join('\\n');
+      const headline=isLatest?'Here are the closest catalogue matches for the latest 2026 AR and smart-glasses question.':
+        'There is no single best pair for everyone. I matched your question to relevant catalogue products; the best fit depends on whether you want a screen, see-through AR, camera/AI features, comfort or price.';
+      return {text:headline+'\\n\\n'+(names||'I can help you compare the main glasses categories.')+
+        (explicitFilter?'\\n\\nI’ve applied a matching product selection to the carousel where the page supports it.':'\\n\\nYou can open the catalogue or use the guides below to narrow the choice.'),
+        links:[{label:'Browse matching products →',url:'/#products'},...INTERNAL.slice(0,3)]};
+    }
+
+    // Topic-specific internal links; links are always first-party URLs.
+    let links=INTERNAL.slice(0,3), message='I couldn’t identify the exact model or detail, so I found the closest useful AR-glasses resources and catalogue matches.';
+    if(/\\b(meta|rayban|ray ban)\\b/.test(q)) links=[{label:'Meta smart-glasses roadmap →',url:'/news/meta-ray-ban-smart-glasses-roadmap'},...INTERNAL.slice(0,2)];
+    else if(/\\b(xreal|rokid|rayneo|display|screen|monitor|cinema|gaming)\\b/.test(q)) links=[INTERNAL[3],INTERNAL[4],INTERNAL[0]];
+    else if(/\\b(technology|waveguide|microled|micro oled|optics|display)\\b/.test(q)) links=[INTERNAL[4],INTERNAL[3],INTERNAL[0]];
+    else if(/\\b(company|companies|brand|manufacturer|industry)\\b/.test(q)) links=[INTERNAL[5],INTERNAL[1],INTERNAL[0]];
+    else if(/\\b(2026|latest|new|launch|future|roadmap|news|update)\\b/.test(q)) links=[INTERNAL[0],INTERNAL[1],INTERNAL[5]];
+    else if(/\\b(buy|price|budget|cheap|affordable|best|recommend|choose)\\b/.test(q)) links=[{label:'Buyer guide & how to choose →',url:'/guide'}, {label:'Browse AR glasses catalogue →',url:'/#products'},INTERNAL[0]];
+    const nearest=rankedProducts(query,products).slice(0,3);
+    if(nearest.length) message+='\\n\\nClosest catalogue matches: '+nearest.map(productName).join(', ')+'.';
+    return {text:message,links};
+  }
   function open() {
     panel.classList.add('open');
     launch.setAttribute('aria-expanded', 'true');
