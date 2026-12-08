@@ -570,14 +570,13 @@
         });
       });
 
-      // Begin revealing only the source card shortly before the morph image's
-      // final fade. The other cards retain their existing stagger.
-      returnPreviewTimer = window.setTimeout(() => {
-        returnPreviewTimer = 0;
-        if (!selectedCard || !selectedCard.isConnected) return;
+      // Reveal the source card immediately beneath the returning morph image.
+      // The image covers it while travelling, then fades to expose the card
+      // already in place. Neighbour cards keep their later staggered reveal.
+      if (selectedCard && selectedCard.isConnected) {
         gallery.classList.add("product-detail-return-preview");
         selectedCard.classList.add("product-detail-return-preview-card");
-      }, reducedMotion.matches ? 0 : 520);
+      }
       closeTimer = window.setTimeout(finishClose, reducedMotion.matches ? 60 : 1360);
     }
 
