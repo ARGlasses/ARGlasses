@@ -577,7 +577,10 @@
         gallery.classList.add("product-detail-return-preview");
         selectedCard.classList.add("product-detail-return-preview-card");
       }
-      closeTimer = window.setTimeout(finishClose, reducedMotion.matches ? 60 : 1360);
+      // Finish exactly when the return morph's 320ms lead-in + 920ms travel
+      // completes. The previous extra 120ms hold made the overlay visibly
+      // pop away after it had already landed on the source card.
+      closeTimer = window.setTimeout(finishClose, reducedMotion.matches ? 60 : 1240);
     }
 
     rail.addEventListener("click", event => {
