@@ -274,6 +274,85 @@ body.news-hub nav.container-fluid {
   <strong>How this list is built:</strong> this is an editorial watchlist, not a quality score or prediction. Shipment data and company focus differ by category, so a company can be especially important in video AR, AI glasses or waveguide AR without leading every segment. See the roadmap page for the dates and developments we are tracking.
   <br><br><a class="latest-link" href="news/ar-glasses-top-10-roadmaps">Open the full company roadmap →</a>
 </section>
+
+<script>
+/* Guided News browse: gently presents each story, and yields immediately to the visitor. */
+(function () {
+  function startNewsPresentation() {
+    const cards = Array.from(document.querySelectorAll('body.news-hub .latest-list .latest-card'));
+    if (cards.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let stopped = false;
+    let frame = 0;
+    let pauseTimer = 0;
+    let lastTime = 0;
+    const speed = 58; // pixels per second
+    const pauseAtStory = 1350;
+    const topOffset = 92;
+
+    const stop = () => {
+      stopped = true;
+      cancelAnimationFrame(frame);
+      clearTimeout(pauseTimer);
+      ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(type =>
+        window.removeEventListener(type, stop, type === 'wheel' ? { passive: true } : false)
+      );
+    };
+
+    window.addEventListener('wheel', stop, { passive: true });
+    window.addEventListener('touchstart', stop, { passive: true });
+    window.addEventListener('pointerdown', stop, { passive: true });
+    window.addEventListener('keydown', stop);
+
+    const visit = (index) => {
+      if (stopped) return;
+      if (index >= cards.length) {
+        const end = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        moveTo(end, () => stop());
+        return;
+      }
+      const target = Math.max(0, window.scrollY + cards[index].getBoundingClientRect().top - topOffset);
+      moveTo(target, () => {
+        if (stopped) return;
+        pauseTimer = window.setTimeout(() => visit(index + 1), pauseAtStory);
+      });
+    };
+
+    const moveTo = (target, done) => {
+      const start = window.scrollY;
+      const distance = target - start;
+      if (Math.abs(distance) < 3) { done(); return; }
+      const duration = Math.abs(distance) / speed * 1000;
+      lastTime = 0;
+      const tick = (time) => {
+        if (stopped) return;
+        if (!lastTime) lastTime = time;
+        const elapsed = Math.min(time - lastTime, 40);
+        lastTime = time;
+        const remaining = target - window.scrollY;
+        const step = Math.sign(remaining) * Math.min(Math.abs(remaining), speed * elapsed / 1000);
+        window.scrollTo(0, window.scrollY + step);
+        if (Math.abs(target - window.scrollY) <= 1) {
+          window.scrollTo(0, target);
+          done();
+        } else {
+          frame = requestAnimationFrame(tick);
+        }
+      };
+      frame = requestAnimationFrame(tick);
+    };
+
+    // Let the page and its images settle before beginning the guided scroll.
+    window.setTimeout(() => { if (!stopped) visit(0); }, 900);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startNewsPresentation, { once: true });
+  } else {
+    startNewsPresentation();
+  }
+})();
+</script>
 </main>
 <footer class="container professional-footer"><div class="footer-content"><div class="footer-brand"><div class="footer-logo-group"><strong class="logo"><a href="index.html" style="display:flex;align-items:center;gap:0;color:#000 !important;text-decoration:none;"><img src="images/logo96x96.webp" alt="AR Glasses Logo" width="40" height="40" style="height:32px;width:auto;" />AR glasses</a></strong></div><p>Change how you see the world</p></div><div class="footer-links"><strong>Site Terms and Policies</strong><ul><li><a href="contact.html">Contact</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="cookie-policy.html">Cookie Policy</a></li><li><a href="terms.html">Terms &amp; Conditions</a></li></ul></div></div><div class="footer-bottom"><small>&copy; 2026 ARglasses.com • All rights reserved</small></div></footer>
 <script>window.addEventListener("DOMContentLoaded",function(){const m=document.getElementById("site-header");fetch("./header.html?v=14").then(r=>r.text()).then(h=>{m.innerHTML=h;const logoLink=m.querySelector("[data-brand-home]");if(logoLink){logoLink.style.setProperty("color","#1f1f1f","important");}if(typeof window.__initHeader==="function"){try{window.__initHeader()}catch(e){}}window.dispatchEvent(new Event("header:ready"))}).catch(e=>console.error("Header load failed",e));});</script>
