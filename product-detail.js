@@ -470,7 +470,7 @@
       // Web Animations owns each opacity transition, avoiding CSS class cleanup
       // that previously caused a second visible style/layout jump.
       const reduced = reducedMotion.matches;
-      const cardAnimations = cards.filter(card => card !== returnTarget).map((card, index) => {
+      const cardAnimations = cards.map((card, index) => ({ card, index })).filter(({card}) => card !== returnTarget).map(({card, index}) => {
         const isTarget = card === returnTarget;
         const distance = returnTarget ? Math.abs(index - targetIndex) : 0;
         const delay = reduced || isTarget ? 0 : Math.min(distance * 115, 1100);
