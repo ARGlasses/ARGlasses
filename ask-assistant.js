@@ -33,6 +33,27 @@
   style.textContent = css + '\n#products .rail .product-card.arg-assistant-filter-hidden{display:none!important;visibility:hidden!important;pointer-events:none!important}#products .rail.arg-assistant-filter-active .product-card:not(.arg-assistant-filter-hidden){flex-shrink:0!important}';
   (document.head || document.documentElement).appendChild(style);
 
+  function loadFaqs() {
+    if (Array.isArray(window.ARG_FAQ)) return Promise.resolve(window.ARG_FAQ);
+    return new Promise(resolve => {
+      const script=document.createElement('script'); script.src='/faq-knowledge.js';
+      script.onload=()=>resolve(Array.isArray(window.ARG_FAQ)?window.ARG_FAQ:[]);
+      script.onerror=()=>resolve([]);
+      (document.head||document.documentElement).appendChild(script);
+    });
+  }
+  function faqAnswer(query, faqs) {
+    const q=norm(query), words=q.split(' ').filter(w=>w.length>2&&!['what','which','how','can','could','would','should','tell','about','please','the','and','for','with','are','is','does','do','2026'].includes(w));
+    let best=null, scoreMax=0;
+    for(const f of faqs) {
+      const candidate=norm(f.q+' '+f.topic); let score=0;
+      words.forEach(w=>{if(candidate.includes(w))score+=2;if(norm(f.topic).includes(w))score+=1;});
+      if(q.includes(norm(f.topic)))score+=5;
+      if(score>scoreMax){scoreMax=score;best=f;}
+    }
+    return scoreMax>=4?best:null;
+  }
+
   function loadProducts() {
     if (Array.isArray(window.ARG_PRODUCTS)) return Promise.resolve(window.ARG_PRODUCTS);
     return new Promise(resolve => {
@@ -271,6 +292,7 @@
     const isLatest = INTENTS.latest.test(q);
     const isGuide = INTENTS.guide.test(q);
     const matches = findProducts(q, products);
+    const matchedFaq = faqAnswer(query, Array.isArray(window.ARG_FAQ) ? window.ARG_FAQ : []);
     const wantsCompare = /\b(compare|comparison|difference|versus|vs|which is better)\b/.test(q);
 
     // Product-specific questions get catalogue facts first.
@@ -285,6 +307,8 @@
       return {text:productName(product)+'\\n'+fieldAnswer(product,q)+'\\n\\nI found this closest catalogue match. Ask about its price, display, weight, tracking, battery or compatibility.',
         links:[{label:'Browse this product in the catalogue →',url:'/#products'},...INTERNAL.slice(0,2)]};
     }
+
+    if (matchedFaq && !isRecommend && !matches.length) return {text:matchedFaq.answer,links:[{label:'Browse AR glasses products →',url:'/#products'},...INTERNAL.slice(0,2)]};
 
     // Broad recommendations map to a ranked product set rather than an empty text search.
     if(isRecommend || explicitFilter || /\b(glasses|eyewear|smart specs|ar specs)\b/.test(q)) {
@@ -368,11 +392,13 @@
       [{label:'Browse AR glasses products →',url:'/#products'},{label:'Buyer guide →',url:'/guide'},{label:'Latest news & roadmaps →',url:'/news.html'}]
     ), 9000);
     try {
-      const products = await Promise.race([
-        loadProducts(),
+      const data = await Promise.race([
+        Promise.all([loadProducts(),loadFaqs()]),
         new Promise((_,reject)=>window.setTimeout(()=>reject(new Error('catalogue timeout')),8000))
       ]);
-      const result = reply(query, Array.isArray(products) ? products : []);
+      const products = Array.isArray(data[0]) ? data[0] : [];
+      window.ARG_FAQ = Array.isArray(data[1]) ? data[1] : [];
+      const result = reply(query, products);
       safeAnswer(result && result.text, result && result.links);
     } catch (_) {
       safeAnswer('I couldn’t load the catalogue for that question, so I’ve linked the closest useful AR-glasses resources instead.', [
