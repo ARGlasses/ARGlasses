@@ -237,12 +237,23 @@
       const text = productName(product) + '\n' + answer + '\n\nI can also help with price, weight, display, tracking, compatibility or compare it with another model.';
       return { text, links: product.source ? [{ label: 'Product source', url: product.source }] : [] };
     }
-    if (/compare|best|recommend|which/.test(q) && products.length) {
-      const list = products.slice(0, 4).map(productName).join('\n');
-      return { text: 'I can compare models in our catalogue. Which products are you considering?\n\nPopular catalogue entries:\n' + list, links: [] };
+    if (/\\b(best|recommend|which)\\b/.test(q) && products.length) {
+      const list = products.slice(0, 4).map(productName).join('\\n');
+      return {
+        text: 'There isn’t one best pair for everyone in 2026: display glasses, full AR/spatial glasses and AI camera glasses serve different needs. I can compare models from our catalogue.\\n\\nPopular catalogue entries:\\n' + list + '\\n\\nFor the latest launches and company updates, see our AR glasses news and roadmap pages.',
+        links: [
+          { label: 'AR glasses news & latest updates →', url: '/news.html' },
+          { label: '2026 company roadmaps →', url: '/news/ar-glasses-top-10-roadmaps' }
+        ]
+      };
     }
-    const search = 'https://www.google.com/search?q=' + encodeURIComponent(query + ' AR glasses');
-    return { text: 'I couldn’t find that exact detail in the ARGlasses product database. This free version does not have live AI or web search, but you can search the web for the question. I can answer product-spec questions using the catalogue.', links: [{ label: 'Search the web for this question', url: search }] };
+    return {
+      text: 'I couldn’t find that exact detail in our product database. I can answer questions using the catalogue, or help you explore the latest launches and industry developments in our AR glasses news.',
+      links: [
+        { label: 'AR glasses news & latest updates →', url: '/news.html' },
+        { label: '2026 company roadmaps →', url: '/news/ar-glasses-top-10-roadmaps' }
+      ]
+    };
   }
 
   function open() {
@@ -262,20 +273,9 @@
     const send = panel.querySelector('#arg-assistant-send');
     send.disabled = false;
     send.textContent = 'Send';
-    clearTimeout(autoCloseTimer);
     launch.focus();
   }
-  let autoCloseTimer = null;
-  panel.addEventListener('pointerleave', event => {
-    if (event.pointerType !== 'mouse' || !panel.classList.contains('open')) return;
-    clearTimeout(autoCloseTimer);
-    autoCloseTimer = setTimeout(() => {
-      if (!panel.matches(':hover')) close();
-    }, 450);
-  });
-  panel.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') clearTimeout(autoCloseTimer);
-  });
+  // Keep the chat open while users read answers and follow links; close only on explicit action.
   launch.addEventListener('click', () => panel.classList.contains('open') ? close() : open());
   panel.querySelector('#arg-assistant-close').addEventListener('click', close);
   panel.querySelector('#arg-assistant-bottom-close').addEventListener('click', close);
@@ -291,11 +291,14 @@
     const send = panel.querySelector('#arg-assistant-send');
     send.disabled = true;
     send.textContent = '…';
+    const waiting = addMessage('Checking the product catalogue and relevant AR glasses news…', 'bot');
     try {
       const products = await loadProducts();
       const result = reply(query, products);
+      waiting.remove();
       addMessage(result.text, 'bot', result.links);
     } catch (_) {
+      waiting.remove();
       addMessage('Sorry, I could not load the product catalogue just now. Please try again.', 'bot');
     } finally {
       send.disabled = false;
