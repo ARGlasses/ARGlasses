@@ -577,7 +577,7 @@
         if (!selectedCard || !selectedCard.isConnected) return;
         gallery.classList.add("product-detail-return-preview");
         selectedCard.classList.add("product-detail-return-preview-card");
-      }, reducedMotion.matches ? 0 : 900);
+      }, reducedMotion.matches ? 0 : 520);
       closeTimer = window.setTimeout(finishClose, reducedMotion.matches ? 60 : 1360);
     }
 
