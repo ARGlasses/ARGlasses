@@ -237,10 +237,10 @@
       const text = productName(product) + '\n' + answer + '\n\nI can also help with price, weight, display, tracking, compatibility or compare it with another model.';
       return { text, links: product.source ? [{ label: 'Product source', url: product.source }] : [] };
     }
-    if (/\\b(best|recommend|which)\\b/.test(q) && products.length) {
-      const list = products.slice(0, 4).map(productName).join('\\n');
+    if (/\b(best|recommend|which)\b/.test(q) && products.length) {
+      const list = products.slice(0, 4).map(productName).join('\n');
       return {
-        text: 'There isn’t one best pair for everyone in 2026: display glasses, full AR/spatial glasses and AI camera glasses serve different needs. I can compare models from our catalogue.\\n\\nPopular catalogue entries:\\n' + list + '\\n\\nFor the latest launches and company updates, see our AR glasses news and roadmap pages.',
+        text: 'There isn’t one best pair for everyone in 2026: display glasses, full AR/spatial glasses and AI camera glasses serve different needs. I can compare models from our catalogue.\n\nPopular catalogue entries:\n' + list + '\n\nFor the latest launches and company updates, see our AR glasses news and roadmap pages.',
         links: [
           { label: 'AR glasses news & latest updates →', url: '/news.html' },
           { label: '2026 company roadmaps →', url: '/news/ar-glasses-top-10-roadmaps' }
