@@ -1120,15 +1120,3 @@ html body .product-viewport .rail > .story > picture > img.bg {
   transition: opacity .36s ease !important;
 }
 
-
-/* Seamless PDP return handoff: crossfade the floating photo into the visible
-   source-card photo during the final 200ms of travel, then clean up afterward. */
-.product-detail-layer.is-closing .product-detail-morph-image {
-  opacity: 0 !important;
-  transition:
-    left .92s cubic-bezier(.18,.78,.2,1) .32s,
-    top .92s cubic-bezier(.18,.78,.2,1) .32s,
-    width .92s cubic-bezier(.18,.78,.2,1) .32s,
-    height .92s cubic-bezier(.18,.78,.2,1) .32s,
-    opacity .2s ease 1.04s !important;
-}
