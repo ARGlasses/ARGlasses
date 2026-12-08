@@ -81,7 +81,8 @@ body.news-hub{margin:0;background:#fff;color:#182636;font-family:Poppins,system-
   grid-auto-rows:auto;
   align-items:stretch;
   column-gap:.25rem !important;
-  row-gap:1.25rem;
+  row-gap:.5rem !important;
+  align-content:start;
   margin-bottom:3.5rem;
 }
 /* Keep the editorial note clearly separated from the final row of cards. */
@@ -95,6 +96,9 @@ body.news-hub{margin:0;background:#fff;color:#182636;font-family:Poppins,system-
 }
 @media(max-width:760px){
   .news-shell.news-note{margin-top:4rem}
+}
+.latest-list > .latest-card{
+  margin:0 !important;
 }
 .latest-card{
   min-width:0;
@@ -200,7 +204,7 @@ body.news-hub{margin:0;background:#fff;color:#182636;font-family:Poppins,system-
   line-height:1.4;
 }
 @media(min-width:761px){
-  .latest-card:nth-child(odd){clear:both}
+  .latest-card:nth-child(odd){clear:none}
 }
 @media(max-width:760px){
   .latest-list{
