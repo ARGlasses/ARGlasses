@@ -242,6 +242,9 @@ body.news-hub nav.container-fluid {
   box-shadow: none !important;
   border-bottom: 0 !important;
 }
+
+/* Cursor feedback while dragging the News page. */
+html.news-dragging, html.news-dragging body { cursor: grabbing !important; }
 </style>
   <link rel="preload" as="fetch" href="./header.html?v=14" crossorigin="anonymous">
 </head>
@@ -331,6 +334,75 @@ body.news-hub nav.container-fluid {
   }
 })();
 </script>
+
+<script>
+/* Desktop click-and-drag page scrolling for the News hub. */
+(function () {
+  if (!document.body.classList.contains('news-hub')) return;
+
+  let pointerId = null;
+  let startX = 0;
+  let startY = 0;
+  let lastY = 0;
+  let dragging = false;
+  let moved = false;
+  let suppressClick = false;
+
+  const interactive = 'a, button, input, select, textarea, summary, [role="button"], [contenteditable="true"]';
+
+  function finishDrag() {
+    if (pointerId === null) return;
+    if (dragging) {
+      document.documentElement.classList.remove('news-dragging');
+      document.documentElement.style.cursor = '';
+      document.documentElement.style.userSelect = '';
+      document.body.style.userSelect = '';
+    }
+    if (moved) {
+      suppressClick = true;
+      window.setTimeout(() => { suppressClick = false; }, 400);
+    }
+    pointerId = null;
+    dragging = false;
+  }
+
+  document.addEventListener('pointerdown', function (event) {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest(interactive)) return;
+    pointerId = event.pointerId;
+    startX = lastY = event.clientX;
+    startY = lastY = event.clientY;
+    moved = false;
+  }, true);
+
+  document.addEventListener('pointermove', function (event) {
+    if (pointerId === null || event.pointerId !== pointerId) return;
+    const dx = event.clientX - startX;
+    const dy = event.clientY - startY;
+    if (!dragging && Math.hypot(dx, dy) < 5) return;
+    dragging = true;
+    moved = true;
+    event.preventDefault();
+    document.documentElement.classList.add('news-dragging');
+    document.documentElement.style.cursor = 'grabbing';
+    document.documentElement.style.userSelect = 'none';
+    document.body.style.userSelect = 'none';
+    window.scrollBy(0, lastY - event.clientY);
+    lastY = event.clientY;
+  }, { capture: true, passive: false });
+
+  document.addEventListener('pointerup', finishDrag, true);
+  document.addEventListener('pointercancel', finishDrag, true);
+  window.addEventListener('blur', finishDrag);
+
+  document.addEventListener('click', function (event) {
+    if (!suppressClick) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    suppressClick = false;
+  }, true);
+})();
+</script>
+
 </main>
 <footer class="container professional-footer"><div class="footer-content"><div class="footer-brand"><div class="footer-logo-group"><strong class="logo"><a href="index.html" style="display:flex;align-items:center;gap:0;color:#000 !important;text-decoration:none;"><img src="images/logo96x96.webp" alt="AR Glasses Logo" width="40" height="40" style="height:32px;width:auto;" />AR glasses</a></strong></div><p>Change how you see the world</p></div><div class="footer-links"><strong>Site Terms and Policies</strong><ul><li><a href="contact.html">Contact</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="cookie-policy.html">Cookie Policy</a></li><li><a href="terms.html">Terms &amp; Conditions</a></li></ul></div></div><div class="footer-bottom"><small>&copy; 2026 ARglasses.com • All rights reserved</small></div></footer>
 <script>window.addEventListener("DOMContentLoaded",function(){const m=document.getElementById("site-header");fetch("./header.html?v=14").then(r=>r.text()).then(h=>{m.innerHTML=h;const logoLink=m.querySelector("[data-brand-home]");if(logoLink){logoLink.style.setProperty("color","#1f1f1f","important");}if(typeof window.__initHeader==="function"){try{window.__initHeader()}catch(e){}}window.dispatchEvent(new Event("header:ready"))}).catch(e=>console.error("Header load failed",e));});</script>
