@@ -1111,3 +1111,10 @@ html body .product-viewport .rail > .story > picture > img.bg {
     height .92s cubic-bezier(.18,.78,.2,1) .32s,
     opacity .28s ease 1.04s !important;
 }
+
+
+/* Early fade of the PDP's source card beneath the returning image. */
+.product-viewport.product-detail-open.product-detail-return-preview > .rail > .story.product-detail-return-preview-card {
+  opacity: 1 !important;
+  transition: opacity .36s ease !important;
+}
