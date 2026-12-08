@@ -91,6 +91,7 @@
     }
     messages.appendChild(bubble);
     messages.scrollTop = messages.scrollHeight;
+    return bubble;
   }
 
   function addSuggestions(items) {
