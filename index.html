@@ -2208,17 +2208,7 @@
         manufacturerOk.className = 'manufacturer-ok';
         manufacturerOk.textContent = 'OK';
         // Spin the homepage header logo once when the homepage finishes loading or refreshing.
-  window.addEventListener('load', () => {
-    if (window.matchMedia('(min-width: 769px)').matches &&
-        !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const logo = document.querySelector('#navbar .logo img');
-      if (logo) {
-        logo.classList.remove('logo-intro-spin');
-        void logo.offsetWidth;
-        logo.classList.add('logo-intro-spin');
-      }
-    }
-  }, { once: true });
+  // Logo rotation is now reserved for automatic carousel advances only.
 
         manufacturerOk.addEventListener('click', () => {
           manufacturerOptions.hidden = true;
@@ -4802,5 +4792,9 @@ body.comparison-page #navbar .logo img.auto-carousel-logo-spin {
 @media (prefers-reduced-motion: reduce) {
   body.comparison-page #navbar .logo img.auto-carousel-logo-spin { animation: none !important; }
 }
+</style>
+
+<style id="homepage-disable-intro-logo-spin">
+  body.comparison-page #navbar .logo img.logo-intro-spin { animation: none !important; }
 </style>
 </body></html>
