@@ -4580,13 +4580,15 @@
   const desktopQuery = window.matchMedia("(min-width: 901px)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const INTERVAL = 4000;
-  let rail, viewport, dotsWrap, timer = 0, raf = 0, slideFrame = 0, startTime = 0, userClicked = false;
+  let rail, viewport, dotsWrap, timer = 0, raf = 0, slideFrame = 0, logoSpinTimer = 0, startTime = 0, userClicked = false;
   let slides = [], current = 0;
 
   function stop() {
     clearTimeout(timer);
     if (raf) cancelAnimationFrame(raf);
-    timer = raf = 0;
+    if (slideFrame) cancelAnimationFrame(slideFrame);
+    clearTimeout(logoSpinTimer);
+    timer = raf = slideFrame = logoSpinTimer = 0;
   }
 
   function updateProgress(value) {
@@ -4631,8 +4633,11 @@
       if (brandMark && !reducedMotion.matches) {
         brandMark.classList.remove("auto-carousel-logo-spin");
         void brandMark.offsetWidth;
-        // The slide takes 900ms to move; start the logo spin only once it has settled.
-        setTimeout(() => brandMark.classList.add("auto-carousel-logo-spin"), 450);
+        // Start the logo spin halfway through the 900ms slide transition.
+        logoSpinTimer = setTimeout(() => {
+          brandMark.classList.add("auto-carousel-logo-spin");
+          logoSpinTimer = 0;
+        }, 450);
       }
       startTime = now;
     }
@@ -4654,6 +4659,7 @@
 
     function refreshSlides() {
       slides = [...rail.querySelectorAll('.story:not([data-loop-clone="true"])')];
+      if (!slides.length) { current = 0; updateProgress(0); return; }
       const nearest = slides.reduce((best, slide, i) => {
         const center = slide.offsetLeft + slide.offsetWidth / 2;
         const railCenter = rail.scrollLeft + rail.clientWidth / 2;
@@ -4661,6 +4667,16 @@
       }, {index:0,distance:Infinity});
       current = nearest.index;
       updateProgress(0);
+    }
+
+    // Re-centre the active card after a viewport or breakpoint change. Temporarily
+    // disable smooth scrolling so the responsive reflow cannot fight the autoplay.
+    function centerCurrentSlide() {
+      const slide = slides[current];
+      if (!slide) return;
+      rail.style.setProperty("scroll-behavior", "auto", "important");
+      rail.scrollLeft = slide.offsetLeft - (rail.clientWidth - slide.clientWidth) / 2;
+      requestAnimationFrame(() => rail.style.removeProperty("scroll-behavior"));
     }
 
     document.addEventListener("click", (event) => {
@@ -4673,6 +4689,7 @@
       } else {
         userClicked = true;
         stop();
+        refreshSlides();
       }
     }, true);
 
@@ -4680,15 +4697,23 @@
       if (userClicked) refreshSlides();
     }, {passive:true});
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) stop(); else if (!userClicked) start();
+      if (document.hidden) stop();
+      else if (!userClicked) { refreshSlides(); centerCurrentSlide(); start(); }
     });
     desktopQuery.addEventListener("change", () => {
-      if (desktopQuery.matches && !userClicked) start(); else stop();
+      if (desktopQuery.matches && !userClicked) { refreshSlides(); centerCurrentSlide(); start(); }
+      else stop();
     });
     reducedMotion.addEventListener("change", () => {
-      if (reducedMotion.matches) stop(); else if (!userClicked) start();
+      if (reducedMotion.matches) stop();
+      else if (!userClicked) { refreshSlides(); centerCurrentSlide(); start(); }
     });
-    window.addEventListener("resize", () => { refreshSlides(); if (!userClicked) start(); });
+    window.addEventListener("resize", () => {
+      stop();
+      refreshSlides();
+      centerCurrentSlide();
+      if (!userClicked) start();
+    });
 
     const beginWhenReady = () => {
       if (!viewport.classList.contains("is-carousel-ready")) return false;
