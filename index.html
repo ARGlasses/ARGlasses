@@ -4640,7 +4640,7 @@
       if (brandMark && !reducedMotion.matches) {
         brandMark.classList.remove("auto-carousel-logo-spin");
         void brandMark.offsetWidth;
-        brandMark.classList.add("auto-carousel-logo-spin");
+        setTimeout(() => brandMark.classList.add("auto-carousel-logo-spin"), 220);
       }
       goTo(current + 1);
       startTime = now;
