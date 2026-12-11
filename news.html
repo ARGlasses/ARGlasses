@@ -250,6 +250,42 @@ body.news-hub nav.container-fluid {
 
 /* Cursor feedback while dragging the News page. */
 html.news-dragging, html.news-dragging body { cursor: grabbing !important; }
+
+/* Immersive horizontal editorial carousel inspired by Lusion's playful depth and motion. */
+.latest-list{
+  display:flex !important; gap:clamp(1rem,2.2vw,1.8rem) !important;
+  overflow-x:auto; overflow-y:visible; padding:1.5rem 1.25rem 2.5rem !important;
+  margin:0 auto 3.5rem !important; max-width:100%;
+  scroll-snap-type:x mandatory; scroll-behavior:smooth; scrollbar-width:thin;
+  perspective:1400px; overscroll-behavior-x:contain; cursor:grab;
+}
+.latest-list:active{cursor:grabbing}
+.latest-list > .latest-card{
+  flex:0 0 clamp(310px,43vw,510px); width:clamp(310px,43vw,510px);
+  min-height:420px; margin:0 !important; scroll-snap-align:center;
+  transform-style:preserve-3d; position:relative; isolation:isolate;
+  transition:transform .38s cubic-bezier(.2,.75,.25,1),box-shadow .38s,border-color .3s;
+  box-shadow:0 12px 30px rgba(7,35,65,.10),0 2px 5px rgba(7,35,65,.05);
+}
+.latest-list > .latest-card::before{
+  content:""; position:absolute; inset:0; z-index:3; pointer-events:none; border-radius:inherit;
+  opacity:0; transition:opacity .3s;
+  background:radial-gradient(460px circle at var(--pointer-x,50%) var(--pointer-y,50%),rgba(91,208,255,.22),transparent 42%),
+    linear-gradient(125deg,transparent 25%,rgba(255,255,255,.18) 45%,transparent 65%);
+  mix-blend-mode:screen;
+}
+.latest-list > .latest-card.is-active{transform:translateY(-5px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)); box-shadow:0 28px 60px rgba(7,35,65,.18),0 0 0 1px rgba(44,164,235,.18)}
+.latest-list > .latest-card.is-active::before{opacity:1}
+.latest-list > .latest-card .latest-image{height:220px; min-height:220px}
+.latest-list > .latest-card .latest-image img{min-height:220px}
+.latest-list > .latest-card .latest-copy{flex:1}
+@media(max-width:760px){
+  .latest-list{gap:1rem !important;padding:1rem .75rem 2rem !important;scroll-padding-inline:.75rem}
+  .latest-list > .latest-card{flex-basis:85vw;width:85vw;min-height:0}
+  .latest-list > .latest-card .latest-image,.latest-list > .latest-card .latest-image img{height:189px;min-height:189px}
+}
+@media(prefers-reduced-motion:reduce){.latest-list{scroll-behavior:auto}.latest-list > .latest-card{transition:none}}
+
 </style>
   <link rel="preload" as="fetch" href="./header.html?v=14" crossorigin="anonymous">
 </head>
@@ -405,6 +441,31 @@ html.news-dragging, html.news-dragging body { cursor: grabbing !important; }
     event.stopImmediatePropagation();
     suppressClick = false;
   }, true);
+})();
+</script>
+
+
+<script>
+/* Lightweight physics-style carousel controls and pointer-reactive faux shader lighting. */
+(function(){
+ const track=document.querySelector('.latest-list'); if(!track)return;
+ const cards=[...track.querySelectorAll('.latest-card')];
+ let down=false,startX=0,scrollStart=0,lastX=0,lastT=0,velocity=0,raf=0;
+ cards.forEach(card=>{
+  card.addEventListener('pointermove',e=>{
+   if(e.pointerType==='touch')return;
+   const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   card.style.setProperty('--pointer-x',(x*100)+'%');card.style.setProperty('--pointer-y',(y*100)+'%');
+   card.style.setProperty('--tilt-x',((.5-y)*5)+'deg');card.style.setProperty('--tilt-y',((x-.5)*7)+'deg');card.classList.add('is-active');
+  });
+  card.addEventListener('pointerleave',()=>{card.classList.remove('is-active');card.style.setProperty('--tilt-x','0deg');card.style.setProperty('--tilt-y','0deg')});
+ });
+ track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('a,button'))return;down=true;startX=lastX=e.clientX;scrollStart=track.scrollLeft;lastT=performance.now();velocity=0;track.setPointerCapture(e.pointerId);track.classList.add('dragging')});
+ track.addEventListener('pointermove',e=>{if(!down)return;const now=performance.now(),dx=e.clientX-startX;track.scrollLeft=scrollStart-dx;velocity=(lastX-e.clientX)/Math.max(1,now-lastT);lastX=e.clientX;lastT=now});
+ function release(){if(!down)return;down=false;track.classList.remove('dragging');cancelAnimationFrame(raf);let v=velocity*16;const coast=()=>{if(Math.abs(v)<.25)return;track.scrollLeft+=v;v*=.92;raf=requestAnimationFrame(coast)};raf=requestAnimationFrame(coast)}
+ track.addEventListener('pointerup',release);track.addEventListener('pointercancel',release);
+ track.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&track.scrollWidth>track.clientWidth){e.preventDefault();track.scrollLeft+=e.deltaY}},{passive:false});
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('in-view')}),{root:track,threshold:.35});cards.forEach(c=>observer.observe(c));
 })();
 </script>
 
