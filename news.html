@@ -242,95 +242,158 @@ body.news-hub nav.container-fluid {
   box-shadow: none !important;
   border-bottom: 0 !important;
 }
+
+/* News carousel: homepage gutters, controls and tile height, adapted for wider editorial cards. */
+body.news-hub main{overflow:hidden}
+body.news-hub .news-carousel{
+  --news-gutter:max(1.25rem,calc((100vw - min(85vw,1100px))/2));
+  position:relative;isolation:isolate;display:flex;align-items:center;gap:1.25rem;
+  width:100%;max-width:none;margin:0;padding:4.4rem var(--news-gutter) 4.8rem;
+  box-sizing:border-box;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+  scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+}
+body.news-hub .news-carousel::-webkit-scrollbar{display:none}
+body.news-hub .news-carousel .latest-card{
+  flex:0 0 clamp(520px,52vw,760px);width:clamp(520px,52vw,760px);max-width:none;
+  height:min(72svh,680px);min-height:500px;max-height:680px;
+  display:grid;grid-template-columns:42% minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+  align-self:center;margin:0;scroll-snap-align:center;border-radius:18px;
+  border:1px solid #d2dbe2;box-shadow:0 8px 24px rgba(32,48,64,.12),0 2px 6px rgba(32,48,64,.07);
+}
+body.news-hub .news-carousel .latest-card:nth-of-type(3n){flex-basis:clamp(580px,59vw,840px);width:clamp(580px,59vw,840px)}
+body.news-hub .news-carousel .latest-image{height:100%;min-height:0;overflow:hidden}
+body.news-hub .news-carousel .latest-image img{height:100%;min-height:0;object-fit:cover}
+body.news-hub .news-carousel .latest-copy{min-width:0;overflow:hidden;padding:clamp(1.2rem,2.2vw,2rem);justify-content:center}
+body.news-hub .news-carousel .latest-copy h2{font-size:clamp(1.25rem,2vw,1.85rem);line-height:1.2}
+body.news-hub .news-carousel .latest-copy p{font-size:clamp(.78rem,1vw,.9rem);line-height:1.55}
+body.news-hub .news-carousel .latest-source{overflow-wrap:anywhere}
+body.news-hub .news-carousel .latest-card[hidden]{display:none!important}
+body.news-hub .news-carousel .news-carousel-arrow{
+  position:absolute;z-index:8;top:50%;transform:translateY(-50%);width:42px;height:42px;
+  display:grid;place-items:center;border:1px solid #d5e0e7;border-radius:50%;
+  background:rgba(255,255,255,.96);color:#075b91;box-shadow:0 3px 12px rgba(20,45,65,.12);
+  cursor:pointer;font-size:1.35rem;line-height:1
+}
+body.news-hub .news-carousel .news-carousel-arrow.prev{left:calc(var(--news-gutter) - 21px)}
+body.news-hub .news-carousel .news-carousel-arrow.next{right:calc(var(--news-gutter) - 21px)}
+body.news-hub .news-carousel .news-carousel-dots{
+  position:absolute;z-index:9;left:0;right:0;bottom:1.45rem;display:flex;justify-content:center;
+  align-items:center;gap:.48rem;pointer-events:none
+}
+body.news-hub .news-carousel-dots button{
+  pointer-events:auto;width:8px;height:8px;padding:0;border:0;border-radius:99px;
+  background:#cbd5dc;cursor:pointer;transition:width .2s ease,background .2s ease
+}
+body.news-hub .news-carousel-dots button[aria-current=true]{width:30px;background:#087db5}
+body.news-hub .news-carousel-dots button:after{content:"";display:block;width:100%;height:100%;border-radius:inherit;background:#075b91;transform:scaleX(var(--news-progress,0));transform-origin:left center}
+body.news-hub .news-company-filter{
+  position:absolute;z-index:15;top:1.3rem;left:var(--news-gutter);display:flex;align-items:center;gap:.55rem;
+  color:#243746;font-size:.76rem
+}
+body.news-hub .news-company-filter>strong{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#647684}
+body.news-hub .news-company-filter .filter-trigger,
+body.news-hub .news-company-filter .filter-clear{
+  min-height:34px;padding:.38rem .7rem;border:1px solid #d4dfe6;border-radius:7px;background:#fff;
+  color:#075b91;font:inherit;cursor:pointer
+}
+body.news-hub .news-company-filter .filter-options{
+  position:absolute;top:calc(100% + .45rem);left:0;min-width:220px;max-height:280px;overflow:auto;
+  padding:.65rem;background:#fff;border:1px solid #d4dfe6;border-radius:10px;
+  box-shadow:0 12px 28px rgba(25,48,65,.16)
+}
+body.news-hub .news-company-filter .filter-options[hidden]{display:none}
+body.news-hub .news-company-filter .filter-option{display:flex;align-items:center;gap:.55rem;padding:.38rem .25rem;color:#263b49}
+body.news-hub .news-company-filter .filter-option input{accent-color:#075b91;margin:0}
+body.news-hub .news-company-filter .filter-ok{display:block;margin:.5rem 0 0 auto;padding:.35rem .8rem;border:0;border-radius:6px;background:#075b91;color:#fff;cursor:pointer}
+body.news-hub .news-carousel-status{position:absolute;right:var(--news-gutter);top:1.35rem;color:#75838d;font-size:.72rem}
+@media(max-width:760px){
+ body.news-hub .news-carousel{--news-gutter:5vw;gap:.75rem;padding:4.1rem 12vw 4.5rem;min-height:calc(100svh - 56px)}
+ body.news-hub .news-carousel .latest-card,
+ body.news-hub .news-carousel .latest-card:nth-of-type(3n){
+   flex:0 0 76vw;width:76vw;height:calc(100svh - 9rem);min-height:490px;max-height:700px;
+   grid-template-columns:1fr;grid-template-rows:38% minmax(0,1fr)
+ }
+ body.news-hub .news-carousel .latest-image{height:100%}
+ body.news-hub .news-carousel .latest-copy{padding:1rem 1.05rem}
+ body.news-hub .news-carousel .latest-copy h2{font-size:1.25rem}
+ body.news-hub .news-carousel .latest-copy p{font-size:.82rem}
+ body.news-hub .news-company-filter{left:5vw;top:1rem;gap:.35rem}
+ body.news-hub .news-company-filter>strong{font-size:.6rem}
+ body.news-hub .news-company-filter .filter-trigger,body.news-hub .news-company-filter .filter-clear{font-size:.7rem;padding:.3rem .48rem}
+ body.news-hub .news-carousel-status{right:5vw;top:1.05rem;font-size:.65rem}
+ body.news-hub .news-carousel .news-carousel-arrow{width:34px;height:34px}
+ body.news-hub .news-carousel .news-carousel-arrow.prev{left:3vw}
+ body.news-hub .news-carousel .news-carousel-arrow.next{right:3vw}
+}
+@media(prefers-reduced-motion:reduce){body.news-hub .news-carousel-dots button{transition:none}}
+
 </style>
   <link rel="preload" as="fetch" href="./header.html?v=14" crossorigin="anonymous">
 </head>
 <body class="news-hub">
 <div id="site-header"></div>
 <main>
-<section class="news-shell latest-list" aria-label="Featured AR glasses companies">
-<article class="latest-card" id="news-xiaomi-next-gen-report"><div class="latest-image"><img src="https://mtunda.ug/cdn/shop/files/m2442g1fbgngn.jpg?v=1759310213" alt="Xiaomi AI smart glasses" loading="lazy" decoding="async"></div><div class="latest-copy"><div class="latest-top"><span class="latest-tag">Reported · Xiaomi</span><time class="latest-date" datetime="2026-12-04">4 December 2026</time></div><h2>Xiaomi reportedly preparing a new AI-glasses launch for 10 December</h2><p>TechNode reports that Xiaomi has opened reservations for a next-generation pair, with a Pro model said to add eye tracking and a 50 MP camera. The launch timing and specifications remain unconfirmed by Xiaomi, so treat this as a watch item rather than a confirmed product announcement.</p><a class="latest-link" href="news/xiaomi-smart-glasses-roadmap">Follow the Xiaomi roadmap →</a><div class="latest-source">Source: <a href="https://technode.com/2026/12/04/xiaomi-ai-glasses-pro-reportedly-adds-eye-tracking-and-50mp-camera/" target="_blank" rel="noopener">TechNode, 4 December 2026</a></div></div></article>
+<section class="news-shell latest-list news-carousel" aria-label="Featured AR glasses companies">
+<article class="latest-card" data-companies="Xiaomi" id="news-xiaomi-next-gen-report"><div class="latest-image"><img src="https://mtunda.ug/cdn/shop/files/m2442g1fbgngn.jpg?v=1759310213" alt="Xiaomi AI smart glasses" loading="lazy" decoding="async"></div><div class="latest-copy"><div class="latest-top"><span class="latest-tag">Reported · Xiaomi</span><time class="latest-date" datetime="2026-12-04">4 December 2026</time></div><h2>Xiaomi reportedly preparing a new AI-glasses launch for 10 December</h2><p>TechNode reports that Xiaomi has opened reservations for a next-generation pair, with a Pro model said to add eye tracking and a 50 MP camera. The launch timing and specifications remain unconfirmed by Xiaomi, so treat this as a watch item rather than a confirmed product announcement.</p><a class="latest-link" href="news/xiaomi-smart-glasses-roadmap">Follow the Xiaomi roadmap →</a><div class="latest-source">Source: <a href="https://technode.com/2026/12/04/xiaomi-ai-glasses-pro-reportedly-adds-eye-tracking-and-50mp-camera/" target="_blank" rel="noopener">TechNode, 4 December 2026</a></div></div></article>
 
-<article class="latest-card" id="news-snap-specs-shipping"><div class="latest-image"><img src="https://s25.q4cdn.com/442043304/files/doc_multimedia/2026/6/1011207901/SPECS27_52_Front_View.jpg" alt="Snap SPECS augmented reality glasses" loading="eager" fetchpriority="high" decoding="async"></div><div class="latest-copy"><div class="latest-top"><span class="latest-tag">Launch · Snap SPECS</span><time class="latest-date" datetime="2026-12-03">3 December 2026</time></div><h2>Snap SPECS begin shipping — but new orders wait until 2027</h2><p>Snap has started fulfilling online pre-orders, beginning with the 52 mm size; the 47 mm version will follow. New orders are expected to ship in 2027. SPECS cost $2,195 in the US, £1,995 in the UK and €2,295 in France. Snap claims up to four hours of mixed use, but continuous AR use is rated at nearly one hour — an important real-world trade-off for this standalone system.</p><a class="latest-link" href="news/snap-specs-ar-glasses-roadmap">Read the updated Snap SPECS roadmap →</a><div class="latest-source">Source: <a href="https://investor.snap.com/news/news-details/2026/SPECS-AR-Glasses-Begin-Shipping-A-New-Kind-of-Computing-Has-Arrived/default.aspx" target="_blank" rel="noopener">Snap, 3 December 2026</a></div></div></article>
+<article class="latest-card" data-companies="Snap" id="news-snap-specs-shipping"><div class="latest-image"><img src="https://s25.q4cdn.com/442043304/files/doc_multimedia/2026/6/1011207901/SPECS27_52_Front_View.jpg" alt="Snap SPECS augmented reality glasses" loading="eager" fetchpriority="high" decoding="async"></div><div class="latest-copy"><div class="latest-top"><span class="latest-tag">Launch · Snap SPECS</span><time class="latest-date" datetime="2026-12-03">3 December 2026</time></div><h2>Snap SPECS begin shipping — but new orders wait until 2027</h2><p>Snap has started fulfilling online pre-orders, beginning with the 52 mm size; the 47 mm version will follow. New orders are expected to ship in 2027. SPECS cost $2,195 in the US, £1,995 in the UK and €2,295 in France. Snap claims up to four hours of mixed use, but continuous AR use is rated at nearly one hour — an important real-world trade-off for this standalone system.</p><a class="latest-link" href="news/snap-specs-ar-glasses-roadmap">Read the updated Snap SPECS roadmap →</a><div class="latest-source">Source: <a href="https://investor.snap.com/news/news-details/2026/SPECS-AR-Glasses-Begin-Shipping-A-New-Kind-of-Computing-Has-Arrived/default.aspx" target="_blank" rel="noopener">Snap, 3 December 2026</a></div></div></article>
 
-<article class="latest-card" id="news-google-intelligent-eyewear"><div class="latest-image"><img src="https://snr-2019-presskits-production.s3.amazonaws.com/samsung_and_google_give_first_look_at_new_intelligent_eyewear/images/Product-2-WarbyParker.jpg" alt="Warby Parker Intelligent Eyewear developed with Google and Samsung" loading="eager" fetchpriority="high" decoding="async"></div><div class="latest-copy"><div class="latest-top"><span class="latest-tag">Google / Samsung</span><time class="latest-date" datetime="2026-12-02">2 December 2026</time></div><h2>Google and Samsung set 10 December launch for Intelligent Eyewear</h2><p>Google announced Gemini 4 Live and Gemini 4 Live Translate for its new intelligent-eyewear platform on 2 December. Samsung says its Warby Parker and Gentle Monster camera-and-audio glasses go on sale in the US and South Korea on 10 December; US prices start at $395 and $449 respectively. These are display-free glasses, and UK launch timing has not been announced.</p><a class="latest-link" href="news/google-samsung-android-xr-smart-glasses">Read the Android XR roadmap →</a><div class="latest-source">Sources: <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/">Google Gemini eyewear update</a> · <a href="https://news.samsung.com/us/samsung-announces-u-s-release-intelligent-eyewear-bringing-smart-way-world/">Samsung launch details</a></div></div></article>
+<article class="latest-card" data-companies="Gentle Monster|Google|Samsung|Warby Parker" id="news-google-intelligent-eyewear"><div class="latest-image"><img src="https://snr-2019-presskits-production.s3.amazonaws.com/samsung_and_google_give_first_look_at_new_intelligent_eyewear/images/Product-2-WarbyParker.jpg" alt="Warby Parker Intelligent Eyewear developed with Google and Samsung" loading="eager" fetchpriority="high" decoding="async"></div><div class="latest-copy"><div class="latest-top"><span class="latest-tag">Google / Samsung</span><time class="latest-date" datetime="2026-12-02">2 December 2026</time></div><h2>Google and Samsung set 10 December launch for Intelligent Eyewear</h2><p>Google announced Gemini 4 Live and Gemini 4 Live Translate for its new intelligent-eyewear platform on 2 December. Samsung says its Warby Parker and Gentle Monster camera-and-audio glasses go on sale in the US and South Korea on 10 December; US prices start at $395 and $449 respectively. These are display-free glasses, and UK launch timing has not been announced.</p><a class="latest-link" href="news/google-samsung-android-xr-smart-glasses">Read the Android XR roadmap →</a><div class="latest-source">Sources: <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/">Google Gemini eyewear update</a> · <a href="https://news.samsung.com/us/samsung-announces-u-s-release-intelligent-eyewear-bringing-smart-way-world/">Samsung launch details</a></div></div></article>
 
-<article class="latest-card" id="news-rokid"><div class="latest-image"><img src="https://gb.rokid.com/cdn/shop/files/rokid-glasses-travel-set-3228761.jpg?v=1793240773&amp;width=3840" alt="Rokid Glasses" loading="lazy" decoding="async"></div><div class="latest-copy"><div class="latest-top"><span class="latest-tag">Rokid</span><time class="latest-date" datetime="2026-11-18">18 November 2026</time></div><h2>Rokid expands its display-equipped AI glasses line-up</h2><p>Counterpoint’s October tracker notes the launch of Rokid Glasses 2 and full-colour Rokid Color, extending the company’s range of AI glasses with built-in displays. Features and availability vary by model and market.</p><a class="latest-link" href="news/rokid-ar-glasses-roadmap">View the Rokid roadmap →</a><div class="latest-source">Sources: <a href="https://gb.rokid.com/products/rokid-glasses">Rokid Glasses</a> · <a href="https://counterpointresearch.com/en/reports/global-xr-smart-glasses-market-intelligence-tracker-oct-2026">Counterpoint, October 2026 tracker</a></div></div></article>
+<article class="latest-card" data-companies="Rokid" id="news-rokid"><div class="latest-image"><img src="https://gb.rokid.com/cdn/shop/files/rokid-glasses-travel-set-3228761.jpg?v=1793240773&amp;width=3840" alt="Rokid Glasses" loading="lazy" decoding="async"></div><div class="latest-copy"><div class="latest-top"><span class="latest-tag">Rokid</span><time class="latest-date" datetime="2026-11-18">18 November 2026</time></div><h2>Rokid expands its display-equipped AI glasses line-up</h2><p>Counterpoint’s October tracker notes the launch of Rokid Glasses 2 and full-colour Rokid Color, extending the company’s range of AI glasses with built-in displays. Features and availability vary by model and market.</p><a class="latest-link" href="news/rokid-ar-glasses-roadmap">View the Rokid roadmap →</a><div class="latest-source">Sources: <a href="https://gb.rokid.com/products/rokid-glasses">Rokid Glasses</a> · <a href="https://counterpointresearch.com/en/reports/global-xr-smart-glasses-market-intelligence-tracker-oct-2026">Counterpoint, October 2026 tracker</a></div></div></article>
 
-<article class="latest-card" id="news-google"><div class="latest-image"><img src="https://cdn.mos.cms.futurecdn.net/4u8FYDYPMtwSE2dUkBcFZJ.jpg" alt="XREAL AURA Android XR glasses" loading="lazy" decoding="async"></div><div class="latest-copy"><div class="latest-top"><span class="latest-tag">XREAL</span><time class="latest-date" datetime="2026-10-28">28 October 2026</time></div><h2>XREAL launches AURA, its first Android XR glasses</h2><p>XREAL AURA launched on 28 October as a wired, optical-see-through Android XR spatial-computing system with a 70° field of view and Gemini assistance. Orders opened in the US, Canada and South Korea, followed by Japan on 2 November. US launch pricing starts at US$1,099; UK availability is not confirmed.</p><a class="latest-link" href="news/google-samsung-android-xr-smart-glasses">Read the Google roadmap →</a><div class="latest-source">Sources: <a href="https://blog.google/products-and-platforms/platforms/android/android-xr-io-2026/">Google I/O</a> · <a href="https://blog.google/innovation-and-ai/technology/xr-ar/awe-2026/">XREAL AURA</a></div></div></article>
+<article class="latest-card" data-companies="Google|XREAL" id="news-google"><div class="latest-image"><img src="https://cdn.mos.cms.futurecdn.net/4u8FYDYPMtwSE2dUkBcFZJ.jpg" alt="XREAL AURA Android XR glasses" loading="lazy" decoding="async"></div><div class="latest-copy"><div class="latest-top"><span class="latest-tag">XREAL</span><time class="latest-date" datetime="2026-10-28">28 October 2026</time></div><h2>XREAL launches AURA, its first Android XR glasses</h2><p>XREAL AURA launched on 28 October as a wired, optical-see-through Android XR spatial-computing system with a 70° field of view and Gemini assistance. Orders opened in the US, Canada and South Korea, followed by Japan on 2 November. US launch pricing starts at US$1,099; UK availability is not confirmed.</p><a class="latest-link" href="news/google-samsung-android-xr-smart-glasses">Read the Google roadmap →</a><div class="latest-source">Sources: <a href="https://blog.google/products-and-platforms/platforms/android/android-xr-io-2026/">Google I/O</a> · <a href="https://blog.google/innovation-and-ai/technology/xr-ar/awe-2026/">XREAL AURA</a></div></div></article>
 
-<article class="latest-card" id="news-alibaba"><div class="latest-image"><img src="https://n.sinaimg.cn/sinakd20251024s/592/w1828h1164/20251024/4613-d4a1847ba2626989f0a346e9f58f43c8.png" alt="Alibaba AI glasses" loading="lazy" decoding="async"></div><div class="latest-copy"><div class="latest-top"><span class="latest-tag">Alibaba</span><time class="latest-date" datetime="2026-10-13">13 October 2026</time></div><h2>Alibaba is turning Qwen AI into an eyewear platform</h2><p>Alibaba's range spans Quark G1 and S1 models and the newer Qwen Glasses N1 series. Alibaba Cloud said sales of the N1 line were scheduled to begin on 13 October; features and availability vary by model and market. IDC ranked Alibaba third in its Q2 2026 smart-glasses table.</p><a class="latest-link" href="news/alibaba-quark-ai-glasses-roadmap">View the Alibaba roadmap →</a><div class="latest-source">Sources: <a href="https://www.alibabacloud.com/blog/alibaba-unveils-agentic-computer-ai-wearables-and-more-at-2026-apsara-conference_603599">Alibaba Cloud, September 2026</a> · <a href="https://www.idc.com/resource-center/blog/smart-glasses-growth-cools-to-35-as-meta-doubles-down-on-distribution/">IDC</a></div></div></article>
+<article class="latest-card" data-companies="Alibaba" id="news-alibaba"><div class="latest-image"><img src="https://n.sinaimg.cn/sinakd20251024s/592/w1828h1164/20251024/4613-d4a1847ba2626989f0a346e9f58f43c8.png" alt="Alibaba AI glasses" loading="lazy" decoding="async"></div><div class="latest-copy"><div class="latest-top"><span class="latest-tag">Alibaba</span><time class="latest-date" datetime="2026-10-13">13 October 2026</time></div><h2>Alibaba is turning Qwen AI into an eyewear platform</h2><p>Alibaba's range spans Quark G1 and S1 models and the newer Qwen Glasses N1 series. Alibaba Cloud said sales of the N1 line were scheduled to begin on 13 October; features and availability vary by model and market. IDC ranked Alibaba third in its Q2 2026 smart-glasses table.</p><a class="latest-link" href="news/alibaba-quark-ai-glasses-roadmap">View the Alibaba roadmap →</a><div class="latest-source">Sources: <a href="https://www.alibabacloud.com/blog/alibaba-unveils-agentic-computer-ai-wearables-and-more-at-2026-apsara-conference_603599">Alibaba Cloud, September 2026</a> · <a href="https://www.idc.com/resource-center/blog/smart-glasses-growth-cools-to-35-as-meta-doubles-down-on-distribution/">IDC</a></div></div></article>
 
-<article class="latest-card" id="news-meta"><div class="latest-image"><img src="https://images2.ray-ban.com//prod-onecp-record-files/pieyewear/62b3e31e-b17d-4cb4-b19b-b3a001804c51/0HX000001__0202M__P21__shad__al31.png?impolicy=RB_Product_clone&width=1440&bgc=%23f2f2f2" alt="Meta Ray-Ban Display smart glasses" loading="eager" fetchpriority="high" decoding="async"></div><div class="latest-copy"><div class="latest-top"><span class="latest-tag">Meta</span><time class="latest-date" datetime="2026-09-24">24 September 2026</time></div><h2>Meta keeps expanding the AI-glasses category</h2><p>Connect 2026 expanded Meta’s AI-glasses line-up and announced new Muse experiences. Meta Ray-Ban Display also gained hands-free navigation and an Explore app, while its rollout expanded to the UK and Canada and then France, Italy and Germany from 13 October. Features and availability remain market-dependent.</p><a class="latest-link" href="news/meta-ray-ban-smart-glasses-roadmap">Read the Meta roadmap →</a><div class="latest-source">Sources: <a href="https://about.fb.com/news/2026/09/introducing-ray-ban-meta-audio-glasses-new-styles-plus-muse/">Meta Connect 2026</a> · <a href="https://www.idc.com/resource-center/blog/smart-glasses-growth-cools-to-35-as-meta-doubles-down-on-distribution/">IDC</a></div></div></article>
+<article class="latest-card" data-companies="Meta" id="news-meta"><div class="latest-image"><img src="https://images2.ray-ban.com//prod-onecp-record-files/pieyewear/62b3e31e-b17d-4cb4-b19b-b3a001804c51/0HX000001__0202M__P21__shad__al31.png?impolicy=RB_Product_clone&width=1440&bgc=%23f2f2f2" alt="Meta Ray-Ban Display smart glasses" loading="eager" fetchpriority="high" decoding="async"></div><div class="latest-copy"><div class="latest-top"><span class="latest-tag">Meta</span><time class="latest-date" datetime="2026-09-24">24 September 2026</time></div><h2>Meta keeps expanding the AI-glasses category</h2><p>Connect 2026 expanded Meta’s AI-glasses line-up and announced new Muse experiences. Meta Ray-Ban Display also gained hands-free navigation and an Explore app, while its rollout expanded to the UK and Canada and then France, Italy and Germany from 13 October. Features and availability remain market-dependent.</p><a class="latest-link" href="news/meta-ray-ban-smart-glasses-roadmap">Read the Meta roadmap →</a><div class="latest-source">Sources: <a href="https://about.fb.com/news/2026/09/introducing-ray-ban-meta-audio-glasses-new-styles-plus-muse/">Meta Connect 2026</a> · <a href="https://www.idc.com/resource-center/blog/smart-glasses-growth-cools-to-35-as-meta-doubles-down-on-distribution/">IDC</a></div></div></article>
 
-<article class="latest-card" id="news-even-realities"><div class="latest-image"><img src="https://cdn.shopify.com/s/files/1/0600/4513/1891/files/even-g2-a-smart-glasses-front-view-closed-grey.png?v=1762242843&width=1600" alt="Even Realities G2 smart glasses" loading="lazy" decoding="async"></div><div class="latest-copy"><div class="latest-top"><span class="latest-tag">Even Realities</span><time class="latest-date" datetime="2026-09-21">21 September 2026</time></div><h2>Even Realities keeps pushing lightweight information displays</h2><p>Even Realities is an important waveguide-focused company, concentrating on lightweight glasses that put notifications, navigation and contextual information into a conventional eyewear form.</p><a class="latest-link" href="news/even-realities-ar-glasses-roadmap">View the Even Realities roadmap →</a><div class="latest-source">Sources: <a href="https://support.evenrealities.com/hc/en-us/articles/13499229138959-Specs">Even G2 specifications</a> · <a href="https://counterpointresearch.com/en/insights/global-ai-glasses-shipments-surge-263-percent-yoy-with-display-less-ai-glasses">Counterpoint, H1 2026</a></div></div></article>
+<article class="latest-card" data-companies="Even Realities" id="news-even-realities"><div class="latest-image"><img src="https://cdn.shopify.com/s/files/1/0600/4513/1891/files/even-g2-a-smart-glasses-front-view-closed-grey.png?v=1762242843&width=1600" alt="Even Realities G2 smart glasses" loading="lazy" decoding="async"></div><div class="latest-copy"><div class="latest-top"><span class="latest-tag">Even Realities</span><time class="latest-date" datetime="2026-09-21">21 September 2026</time></div><h2>Even Realities keeps pushing lightweight information displays</h2><p>Even Realities is an important waveguide-focused company, concentrating on lightweight glasses that put notifications, navigation and contextual information into a conventional eyewear form.</p><a class="latest-link" href="news/even-realities-ar-glasses-roadmap">View the Even Realities roadmap →</a><div class="latest-source">Sources: <a href="https://support.evenrealities.com/hc/en-us/articles/13499229138959-Specs">Even G2 specifications</a> · <a href="https://counterpointresearch.com/en/insights/global-ai-glasses-shipments-surge-263-percent-yoy-with-display-less-ai-glasses">Counterpoint, H1 2026</a></div></div></article>
 
-<article class="latest-card" id="news-rayneo"><div class="latest-image"><img src="https://uk.rayneo.com/cdn/shop/files/86b862086be31af2bd514c899940c486_83e0b1ec-4571-4dc8-b9de-0e489e5160b4.png?v=1789026206&width=1600" alt="RayNeo X3 Pro AR glasses" loading="lazy" decoding="async"></div><div class="latest-copy"><div class="latest-top"><span class="latest-tag">RayNeo</span><time class="latest-date" datetime="2026-09-16">16 September 2026</time></div><h2>RayNeo remains a major force in display and video AR</h2><p>RayNeo continues to combine low-cost display glasses with newer AI and optical-see-through products. IDC placed RayNeo second in its Q2 2026 smart-glasses market table, while Omdia highlighted RayNeo's strength in tethered XR glasses.</p><a class="latest-link" href="news/rayneo-ar-glasses-roadmap">View the RayNeo roadmap →</a><div class="latest-source">Sources: <a href="https://www.idc.com/resource-center/blog/smart-glasses-growth-cools-to-35-as-meta-doubles-down-on-distribution/">IDC</a> · <a href="https://omdia.tech.informa.com/pr/2026/sep/global-xr-headwear-shipments-fall-39percent-in-1h26-as-xr-glasses-growth-fails-to-offset-headset-decline">Omdia</a></div></div></article>
+<article class="latest-card" data-companies="RayNeo" id="news-rayneo"><div class="latest-image"><img src="https://uk.rayneo.com/cdn/shop/files/86b862086be31af2bd514c899940c486_83e0b1ec-4571-4dc8-b9de-0e489e5160b4.png?v=1789026206&width=1600" alt="RayNeo X3 Pro AR glasses" loading="lazy" decoding="async"></div><div class="latest-copy"><div class="latest-top"><span class="latest-tag">RayNeo</span><time class="latest-date" datetime="2026-09-16">16 September 2026</time></div><h2>RayNeo remains a major force in display and video AR</h2><p>RayNeo continues to combine low-cost display glasses with newer AI and optical-see-through products. IDC placed RayNeo second in its Q2 2026 smart-glasses market table, while Omdia highlighted RayNeo's strength in tethered XR glasses.</p><a class="latest-link" href="news/rayneo-ar-glasses-roadmap">View the RayNeo roadmap →</a><div class="latest-source">Sources: <a href="https://www.idc.com/resource-center/blog/smart-glasses-growth-cools-to-35-as-meta-doubles-down-on-distribution/">IDC</a> · <a href="https://omdia.tech.informa.com/pr/2026/sep/global-xr-headwear-shipments-fall-39percent-in-1h26-as-xr-glasses-growth-fails-to-offset-headset-decline">Omdia</a></div></div></article>
 
-<article class="latest-card" id="news-viture"><div class="latest-image"><img src="https://shop.viture.com/cdn/shop/files/R6_01.jpg?v=1751881380&width=1200" alt="VITURE Beast XR glasses" loading="lazy" decoding="async"></div><div class="latest-copy"><div class="latest-top"><span class="latest-tag">VITURE</span><time class="latest-date" datetime="2026-09-03">3 September 2026</time></div><h2>VITURE continues its rapid growth in video-centric XR</h2><p>Omdia’s H1 2026 analysis identifies VITURE as a leading tethered-display-glasses vendor. Its Beast and Luma lines target gaming, entertainment and multi-screen productivity.</p><a class="latest-link" href="news/viture-ar-glasses-roadmap">View the VITURE roadmap →</a><div class="latest-source">Sources: <a href="https://www.viture.com/product/viture-beast-xr-glasses">VITURE Beast</a> · <a href="https://omdia.tech.informa.com/pr/2026/sep/global-xr-headwear-shipments-fall-39percent-in-1h26-as-xr-glasses-growth-fails-to-offset-headset-decline">Omdia 1H 2026</a></div></div></article>
+<article class="latest-card" data-companies="VITURE" id="news-viture"><div class="latest-image"><img src="https://shop.viture.com/cdn/shop/files/R6_01.jpg?v=1751881380&width=1200" alt="VITURE Beast XR glasses" loading="lazy" decoding="async"></div><div class="latest-copy"><div class="latest-top"><span class="latest-tag">VITURE</span><time class="latest-date" datetime="2026-09-03">3 September 2026</time></div><h2>VITURE continues its rapid growth in video-centric XR</h2><p>Omdia’s H1 2026 analysis identifies VITURE as a leading tethered-display-glasses vendor. Its Beast and Luma lines target gaming, entertainment and multi-screen productivity.</p><a class="latest-link" href="news/viture-ar-glasses-roadmap">View the VITURE roadmap →</a><div class="latest-source">Sources: <a href="https://www.viture.com/product/viture-beast-xr-glasses">VITURE Beast</a> · <a href="https://omdia.tech.informa.com/pr/2026/sep/global-xr-headwear-shipments-fall-39percent-in-1h26-as-xr-glasses-growth-fails-to-offset-headset-decline">Omdia 1H 2026</a></div></div></article>
 </section>
 
 <section class="news-shell news-note">
   <strong>How this list is built:</strong> this is an editorial watchlist, not a quality score or prediction. Shipment data and company focus differ by category, so a company can be especially important in video AR, AI glasses or waveguide AR without leading every segment. See the roadmap page for the dates and developments we are tracking.
   <br><br><a class="latest-link" href="news/ar-glasses-top-10-roadmaps">Open the full company roadmap →</a>
 </section>
-<script>
-/* Guided News browse: steadily scroll through the stories, stopping as soon as the visitor interacts. */
-(function () {
-  function startNewsPresentation() {
-    const stories = document.querySelectorAll('body.news-hub .latest-list .latest-card');
-    if (stories.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    let stopped = false;
-    let frame = 0;
-    let previousTime = 0;
-    let startTimer = 0;
-    const speed = 58; // pixels per second
-
-    const stop = () => {
-      if (stopped) return;
-      stopped = true;
-      cancelAnimationFrame(frame);
-      clearTimeout(startTimer);
-      window.removeEventListener('wheel', stop);
-      window.removeEventListener('touchstart', stop);
-      window.removeEventListener('pointerdown', stop);
-      window.removeEventListener('keydown', stop);
-    };
-
-    window.addEventListener('wheel', stop, { passive: true });
-    window.addEventListener('touchstart', stop, { passive: true });
-    window.addEventListener('pointerdown', stop, { passive: true });
-    window.addEventListener('keydown', stop);
-
-    const scroll = (time) => {
-      if (stopped) return;
-      if (!previousTime) previousTime = time;
-      const elapsed = Math.min(time - previousTime, 50);
-      previousTime = time;
-
-      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      const nextY = Math.min(maxScroll, window.scrollY + speed * elapsed / 1000);
-      window.scrollTo(0, nextY);
-
-      if (nextY >= maxScroll - 1) {
-        stop();
-        return;
-      }
-      frame = requestAnimationFrame(scroll);
-    };
-
-    // Start after layout settles; then keep moving all the way through the page.
-    startTimer = window.setTimeout(() => {
-      if (!stopped) frame = requestAnimationFrame(scroll);
-    }, 1200);
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', startNewsPresentation, { once: true });
-  } else {
-    startNewsPresentation();
-  }
+<script id="news-carousel-functionality">
+(function(){
+ const rail=document.querySelector('.news-carousel');
+ if(!rail)return;
+ const cards=[...rail.querySelectorAll('.latest-card')];
+ const brandList=['Alibaba','Even Realities','Gentle Monster','Google','Meta','RayNeo','Rokid','Samsung','Snap','VITURE','Warby Parker','Xiaomi','XREAL'];
+ const companyFor=card=>brandList.filter(name=>(card.dataset.companies||'').split('|').includes(name));
+ const companies=[...new Set(cards.flatMap(companyFor))].sort((a,b)=>a.localeCompare(b));
+ let selected=new Set(),visible=cards.slice(),current=0,manual=false,timer=0,frame=0,started=0;
+ const filter=document.createElement('div');filter.className='news-company-filter';
+ filter.innerHTML='<strong>Filters</strong><button class="filter-trigger" type="button" aria-expanded="false">Company</button><button class="filter-clear" type="button">Reset/Clear</button><div class="filter-options" hidden></div>';
+ const trigger=filter.querySelector('.filter-trigger'),options=filter.querySelector('.filter-options');
+ const dots=document.createElement('div');dots.className='news-carousel-dots';
+ const prev=document.createElement('button');prev.className='news-carousel-arrow prev';prev.type='button';prev.setAttribute('aria-label','Previous news story');prev.textContent='‹';
+ const next=document.createElement('button');next.className='news-carousel-arrow next';next.type='button';next.setAttribute('aria-label','Next news story');next.textContent='›';
+ const status=document.createElement('div');status.className='news-carousel-status';
+ rail.append(filter,prev,next,dots,status);
+ companies.forEach(name=>{const label=document.createElement('label');label.className='filter-option';const input=document.createElement('input');input.type='checkbox';input.value=name;const span=document.createElement('span');span.textContent=name;label.append(input,span);options.append(label);input.addEventListener('change',()=>{input.checked?selected.add(name):selected.delete(name);applyFilters()})});
+ const ok=document.createElement('button');ok.type='button';ok.className='filter-ok';ok.textContent='OK';options.append(ok);
+ function stop(){clearTimeout(timer);cancelAnimationFrame(frame);timer=frame=0}
+ function updateProgress(value){const active=dots.querySelector('[aria-current="true"]');if(active)active.style.setProperty('--news-progress',String(value))}
+ function renderDots(){dots.replaceChildren();visible.forEach((card,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Go to news story '+(i+1));b.addEventListener('click',()=>go(i,true));dots.append(b)})}
+ function go(index,interaction){if(!visible.length)return;if(interaction){manual=true;stop()}current=(index+visible.length)%visible.length;const card=visible[current];const target=card.offsetLeft-(rail.clientWidth-card.clientWidth)/2;rail.scrollTo({left:target,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});dots.querySelectorAll('button').forEach((b,i)=>{if(i===current)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});status.textContent=(current+1)+' / '+visible.length;updateProgress(0);if(!manual)start()}
+ function applyFilters(){stop();visible=cards.filter(card=>!selected.size||[...selected].some(name=>companyFor(card).includes(name)));cards.forEach(card=>card.hidden=!visible.includes(card));current=0;renderDots();if(visible.length){go(0,false);manual=false;start()}else{status.textContent='No matching stories';dots.replaceChildren()}}
+ function start(){stop();if(manual||visible.length<2||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;started=performance.now();const tick=now=>{const p=Math.min((now-started)/4000,1);updateProgress(p);if(p>=1){current=(current+1)%visible.length;go(current,false);return}frame=requestAnimationFrame(tick)};frame=requestAnimationFrame(tick)}
+ trigger.addEventListener('click',()=>{options.hidden=!options.hidden;trigger.setAttribute('aria-expanded',String(!options.hidden))});
+ ok.addEventListener('click',()=>{options.hidden=true;trigger.setAttribute('aria-expanded','false');trigger.focus()});
+ document.addEventListener('click',e=>{if(!filter.contains(e.target)){options.hidden=true;trigger.setAttribute('aria-expanded','false')}});
+ filter.querySelector('.filter-clear').addEventListener('click',()=>{selected.clear();options.querySelectorAll('input').forEach(i=>i.checked=false);manual=false;applyFilters()});
+ prev.addEventListener('click',()=>go(current-1,true));next.addEventListener('click',()=>go(current+1,true));
+ rail.addEventListener('pointerdown',()=>{manual=true;stop()},{passive:true});
+ rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(current+1,true);if(e.key==='ArrowLeft')go(current-1,true)});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(!manual)start()});
+ window.addEventListener('resize',()=>{if(visible.length)go(current,false)});
+ renderDots();go(0,false);
 })();
 </script>
 </main>
