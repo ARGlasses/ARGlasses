@@ -833,92 +833,34 @@
 
 
 <style id="homepage-desktop-navigation-progress-bar">
-  /* Replace the desktop homepage's individual dots with a single progress bar.
-     The original button hit areas remain clickable; mobile/tablet styles are untouched. */
+  /* Apple-style desktop pagination: individual dots with a filling active pill. */
   @media screen and (min-width: 901px) {
     html body.comparison-page .product-viewport .dots {
-      left: 50% !important;
-      right: auto !important;
-      width: min(560px, 48vw) !important;
-      height: 26px !important;
-      bottom: 1rem !important;
-      transform: translateX(-50%) !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: stretch !important;
-      gap: 0 !important;
-      pointer-events: none !important;
-      isolation: isolate;
-    }
-    html body.comparison-page .product-viewport .dots::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 50%;
-      height: 5px;
-      transform: translateY(-50%);
-      border-radius: 999px;
-      background: #d5e2ec;
-      box-shadow: inset 0 1px 2px rgba(20,55,80,.12);
-      z-index: 0;
-    }
-    html body.comparison-page .product-viewport .dots::after {
-      content: "";
-      position: absolute;
-      left: calc(100% * var(--active-index, 0) / var(--slide-count, 1));
-      top: 50%;
-      width: 48px;
-      height: 22px;
-      left: calc((100% - 48px) * var(--active-progress, 0));
-      transform: translateY(-50%);
-      border-radius: 999px;
-      background: #087db5;
-      box-shadow: 0 1px 4px rgba(0,0,0,.2);
-      transition: left .22s ease, width .22s ease;
-      z-index: 1;
-      pointer-events: none;
+      left: 50% !important; right: auto !important; bottom: 1rem !important;
+      width: auto !important; height: 26px !important;
+      transform: translateX(-50%) !important; display: flex !important;
+      align-items: center !important; justify-content: center !important;
+      gap: 10px !important; pointer-events: auto !important;
     }
     html body.comparison-page .product-viewport .dots button {
-      position: relative !important;
-      z-index: 2 !important;
-      flex: 1 1 0 !important;
-      min-width: 0 !important;
-      width: auto !important;
-      height: 26px !important;
-      padding: 0 !important;
-      border: 0 !important;
-      border-radius: 0 !important;
-      background: transparent !important;
-      box-shadow: none !important;
-      pointer-events: auto !important;
-      cursor: pointer;
+      position: relative !important; display: block !important;
+      flex: 0 0 8px !important; width: 8px !important; min-width: 8px !important;
+      max-width: 8px !important; height: 8px !important; padding: 0 !important;
+      overflow: hidden !important; border: 0 !important; border-radius: 999px !important;
+      background: #929292 !important; box-shadow: none !important; cursor: pointer;
+      transition: width .18s ease, flex-basis .18s ease, background-color .18s ease;
     }
     html body.comparison-page .product-viewport .dots button[aria-current="true"] {
-      width: auto !important;
-      background: transparent !important;
-      border: 0 !important;
-      box-shadow: none !important;
+      flex-basis: 32px !important; width: 32px !important; min-width: 32px !important;
+      max-width: 32px !important; height: 8px !important; background: #d2d2d2 !important;
     }
-
-    html body.comparison-page .product-viewport .dots {
-      pointer-events: auto !important;
-      cursor: pointer;
-      touch-action: none;
-      user-select: none;
+    html body.comparison-page .product-viewport .dots button[aria-current="true"]::after {
+      content: ""; position: absolute; inset: 0 auto 0 0;
+      width: calc(var(--dot-progress, 0) * 100%); border-radius: inherit;
+      background: #111; pointer-events: none;
     }
-    html body.comparison-page .product-viewport .dots::after {
-      pointer-events: none;
-      transition: left .12s ease, width .12s ease, height .12s ease;
-    }
-    /* Do not animate the progress thumb from its default left edge on first reveal. */
-    html body.comparison-page .product-viewport:not(.is-progress-animated) .dots::after {
-      transition: none !important;
-    }
-    html body.comparison-page .product-viewport .dots.is-dragging::after {
-      width: 58px;
-      height: 26px;
-      box-shadow: 0 2px 8px rgba(0,0,0,.28);
+    html body.comparison-page .product-viewport .dots button:focus-visible {
+      outline: 2px solid #087db5; outline-offset: 4px;
     }
   }
 </style>
@@ -4625,7 +4567,7 @@
   const desktopQuery = window.matchMedia("(min-width: 901px)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const INTERVAL = 3000;
-  let rail, viewport, timer = 0, raf = 0, startTime = 0, userClicked = false;
+  let rail, viewport, dotsWrap, timer = 0, raf = 0, startTime = 0, userClicked = false;
   let slides = [], current = 0;
 
   function stop() {
@@ -4635,10 +4577,7 @@
   }
 
   function updateProgress(value) {
-    viewport.style.setProperty("--active-progress", String(value));
-    viewport.style.setProperty("--active-index", String(current));
-    viewport.style.setProperty("--slide-count", String(Math.max(slides.length, 1)));
-    viewport.classList.toggle("is-progress-animated", value > 0);
+    if (dotsWrap) dotsWrap.style.setProperty("--dot-progress", String(value));
   }
 
   function allowed() {
@@ -4677,7 +4616,8 @@
   function setup() {
     viewport = document.querySelector("#products.product-viewport");
     rail = viewport && viewport.querySelector(".rail");
-    if (!rail) return;
+    dotsWrap = viewport && viewport.querySelector(".dots");
+    if (!rail || !dotsWrap) return;
 
     function refreshSlides() {
       slides = [...rail.querySelectorAll('.story:not([data-loop-clone="true"])')];
