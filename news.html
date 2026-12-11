@@ -251,54 +251,40 @@ body.news-hub nav.container-fluid {
 /* Cursor feedback while dragging the News page. */
 html.news-dragging, html.news-dragging body { cursor: grabbing !important; }
 
-/* Immersive News experience: scroll-led editorial world, animated WebGL-inspired aurora and tactile story panels. */
-.news-hero{
-  min-height:78vh; display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);
-  align-items:center; gap:2rem; padding:5rem 0 3rem !important; position:relative; overflow:hidden;
+/* Immersive horizontal editorial carousel inspired by Lusion's playful depth and motion. */
+.latest-list{
+  display:flex !important; gap:clamp(1rem,2.2vw,1.8rem) !important;
+  overflow-x:auto; overflow-y:visible; padding:1.5rem 1.25rem 2.5rem !important;
+  margin:0 auto 3.5rem !important; max-width:100%;
+  scroll-snap-type:x mandatory; scroll-behavior:smooth; scrollbar-width:thin;
+  perspective:1400px; overscroll-behavior-x:contain; cursor:grab;
 }
-.news-hero::before{content:"";position:absolute;inset:-10% -20%;z-index:-1;background:radial-gradient(ellipse at 72% 48%,rgba(0,161,255,.13),transparent 38%),radial-gradient(ellipse at 25% 80%,rgba(72,222,255,.08),transparent 35%);pointer-events:none}
-.news-hero h1{font-size:clamp(3rem,7vw,6.6rem);line-height:.94;letter-spacing:-.065em;max-width:660px}
-.news-hero h1 em{font-style:normal;color:#08a5e8;text-shadow:0 0 30px rgba(8,165,232,.2)}
-.news-hero p{max-width:520px;font-size:1rem}
-.news-meta{margin-top:1.5rem}
-.news-visual{height:min(65vh,570px);min-height:340px;position:relative;border-radius:36px;overflow:hidden;background:#06192c;box-shadow:0 40px 100px rgba(0,45,85,.2);isolation:isolate}
-.news-visual canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.news-visual-label{position:absolute;left:1.5rem;bottom:1.5rem;color:#d7f5ff;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase}
-.news-visual-label b{display:block;font-size:1rem;letter-spacing:0;text-transform:none;margin-top:.35rem}
-.news-scroll-cue{display:flex;align-items:center;gap:.75rem;color:#6e8494;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 2.5rem}
-.news-scroll-cue::before{content:"";width:42px;height:1px;background:#00a4e8}
-.news-section-heading{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin:2rem 0 1.5rem}
-.news-section-heading .eyebrow{color:#008acb;font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
-.news-section-heading h2{font-size:clamp(2rem,4vw,3.5rem);letter-spacing:-.05em;line-height:1;margin:.5rem 0;color:#07375a}
-.news-section-heading p{max-width:380px;color:#6b7d8b;font-size:.85rem;margin:0}
-.latest-list{display:grid !important;grid-template-columns:repeat(12,minmax(0,1fr)) !important;gap:1.2rem !important;overflow:visible !important;padding:0 !important;margin:0 auto 5rem !important;perspective:none !important}
-.latest-list > .latest-card{grid-column:span 4;flex:none;width:auto;min-height:0;height:100%;margin:0!important;border:1px solid rgba(15,76,112,.12);border-radius:22px;background:linear-gradient(155deg,#fff,#f5fbff);box-shadow:0 8px 30px rgba(5,49,78,.06);transform:none!important;transition:transform .45s cubic-bezier(.2,.75,.25,1),box-shadow .45s,border-color .3s;overflow:hidden}
-.latest-list > .latest-card:nth-child(3n+1){grid-column:span 5}
-.latest-list > .latest-card:nth-child(3n+2){grid-column:span 7}
-.latest-list > .latest-card:hover{transform:translateY(-8px)!important;box-shadow:0 24px 55px rgba(5,49,78,.14);border-color:rgba(0,157,224,.4)}
-.latest-list > .latest-card::before{display:none}
-.latest-list > .latest-card .latest-image{height:clamp(190px,24vw,290px);min-height:0;position:relative}
-.latest-list > .latest-card .latest-image::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(2,27,48,.2),transparent 45%);pointer-events:none}
-.latest-list > .latest-card .latest-image img{height:100%;min-height:0;transition:transform .7s cubic-bezier(.2,.75,.25,1),filter .4s}
-.latest-list > .latest-card:hover .latest-image img{transform:scale(1.06);filter:saturate(1.12)}
-.latest-list > .latest-card .latest-copy{padding:1.4rem 1.5rem 1.5rem}
-.latest-list > .latest-card .latest-copy h2{font-size:clamp(1.2rem,2vw,1.65rem);line-height:1.15}
-.latest-list > .latest-card .latest-copy p{font-size:.82rem;line-height:1.65}
-.latest-list > .latest-card:nth-child(3n+1) .latest-image{height:clamp(220px,30vw,340px)}
-.news-note{margin-top:0!important;padding:2rem!important;border-radius:24px;background:#f1f9fd!important;border:1px solid #d8edf7!important}
-.news-note::before{content:"FIELD NOTES / EDITORIAL METHOD";display:block;color:#008acb;font-size:.68rem;font-weight:700;letter-spacing:.15em;margin-bottom:.8rem}
-.news-note strong{font-size:1.2rem}
-.news-progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:9999;transform-origin:left;background:linear-gradient(90deg,#08a5e8,#79f0ff);transform:scaleX(0);pointer-events:none}
+.latest-list:active{cursor:grabbing}
+.latest-list > .latest-card{
+  flex:0 0 clamp(310px,43vw,510px); width:clamp(310px,43vw,510px);
+  min-height:420px; margin:0 !important; scroll-snap-align:center;
+  transform-style:preserve-3d; position:relative; isolation:isolate;
+  transition:transform .38s cubic-bezier(.2,.75,.25,1),box-shadow .38s,border-color .3s;
+  box-shadow:0 12px 30px rgba(7,35,65,.10),0 2px 5px rgba(7,35,65,.05);
+}
+.latest-list > .latest-card::before{
+  content:""; position:absolute; inset:0; z-index:3; pointer-events:none; border-radius:inherit;
+  opacity:0; transition:opacity .3s;
+  background:radial-gradient(460px circle at var(--pointer-x,50%) var(--pointer-y,50%),rgba(91,208,255,.22),transparent 42%),
+    linear-gradient(125deg,transparent 25%,rgba(255,255,255,.18) 45%,transparent 65%);
+  mix-blend-mode:screen;
+}
+.latest-list > .latest-card.is-active{transform:translateY(-5px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)); box-shadow:0 28px 60px rgba(7,35,65,.18),0 0 0 1px rgba(44,164,235,.18)}
+.latest-list > .latest-card.is-active::before{opacity:1}
+.latest-list > .latest-card .latest-image{height:220px; min-height:220px}
+.latest-list > .latest-card .latest-image img{min-height:220px}
+.latest-list > .latest-card .latest-copy{flex:1}
 @media(max-width:760px){
- .news-hero{min-height:0;grid-template-columns:1fr;padding:3.5rem 0 2rem!important;gap:1.5rem}
- .news-hero h1{font-size:clamp(2.7rem,12vw,4.2rem)}
- .news-visual{height:42vh;min-height:270px;border-radius:26px}
- .news-section-heading{display:block}.news-section-heading p{margin-top:.7rem}
- .latest-list{grid-template-columns:1fr!important;gap:1rem!important}
- .latest-list > .latest-card,.latest-list > .latest-card:nth-child(3n+1),.latest-list > .latest-card:nth-child(3n+2){grid-column:1;width:auto}
- .latest-list > .latest-card .latest-image,.latest-list > .latest-card:nth-child(3n+1) .latest-image{height:220px}
+  .latest-list{gap:1rem !important;padding:1rem .75rem 2rem !important;scroll-padding-inline:.75rem}
+  .latest-list > .latest-card{flex-basis:85vw;width:85vw;min-height:0}
+  .latest-list > .latest-card .latest-image,.latest-list > .latest-card .latest-image img{height:189px;min-height:189px}
 }
-@media(prefers-reduced-motion:reduce){.latest-list > .latest-card,.latest-list > .latest-card .latest-image img{transition:none}}
+@media(prefers-reduced-motion:reduce){.latest-list{scroll-behavior:auto}.latest-list > .latest-card{transition:none}}
 
 </style>
   <link rel="preload" as="fetch" href="./header.html?v=14" crossorigin="anonymous">
@@ -306,21 +292,6 @@ html.news-dragging, html.news-dragging body { cursor: grabbing !important; }
 <body class="news-hub">
 <div id="site-header"></div>
 <main>
-<div class="news-progress" aria-hidden="true"></div>
-<section class="news-shell news-hero" aria-label="AR glasses news introduction">
- <div class="news-hero-copy">
-  <div class="news-kicker">AR GLASSES / SIGNAL FEED</div>
-  <h1>The future<br>is <em>in view.</em></h1>
-  <p>New hardware. New interfaces. A changing view of the world. Explore the signals shaping the next generation of intelligent and augmented eyewear.</p>
-  <div class="news-meta">Live editorial watchlist · 2026</div>
- </div>
- <div class="news-visual" aria-label="Interactive abstract light field inspired by smart glasses optics">
-  <canvas id="news-aurora" aria-hidden="true"></canvas>
-  <div class="news-visual-label">OPTICAL SIGNAL / 01<b>Intelligence, in a new dimension</b></div>
- </div>
-</section>
-<div class="news-shell news-scroll-cue">Scroll to explore the signal feed</div>
-<section class="news-shell news-section-heading"><div><div class="eyebrow">THE SIGNAL FEED / 01—12</div><h2>What’s moving the industry</h2></div><p>Product launches, platform shifts and company roadmaps — selected stories with context, not just headlines.</p></section>
 <section class="news-shell latest-list" aria-label="Featured AR glasses companies">
 <article class="latest-card" id="news-xiaomi-next-gen-report"><div class="latest-image"><img src="https://mtunda.ug/cdn/shop/files/m2442g1fbgngn.jpg?v=1759310213" alt="Xiaomi AI smart glasses" loading="lazy" decoding="async"></div><div class="latest-copy"><div class="latest-top"><span class="latest-tag">Reported · Xiaomi</span><time class="latest-date" datetime="2026-12-04">4 December 2026</time></div><h2>Xiaomi reportedly preparing a new AI-glasses launch for 10 December</h2><p>TechNode reports that Xiaomi has opened reservations for a next-generation pair, with a Pro model said to add eye tracking and a 50 MP camera. The launch timing and specifications remain unconfirmed by Xiaomi, so treat this as a watch item rather than a confirmed product announcement.</p><a class="latest-link" href="news/xiaomi-smart-glasses-roadmap">Follow the Xiaomi roadmap →</a><div class="latest-source">Source: <a href="https://technode.com/2026/12/04/xiaomi-ai-glasses-pro-reportedly-adds-eye-tracking-and-50mp-camera/" target="_blank" rel="noopener">TechNode, 4 December 2026</a></div></div></article>
 
@@ -349,31 +320,152 @@ html.news-dragging, html.news-dragging body { cursor: grabbing !important; }
 </section>
 
 <script>
-/* Scroll-led visual experience: interactive optical field, gentle motion and reading progress. */
+/* Guided News browse: one-second pause, then a continuous scroll that yields to the visitor. */
+(function () {
+  function startNewsPresentation() {
+    const stories = document.querySelectorAll('body.news-hub .latest-list .latest-card');
+    if (stories.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let stopped = false;
+    let frame = 0;
+    let previousTime = 0;
+    const speed = 180; // pixels per second
+
+    const stop = () => {
+      if (stopped) return;
+      stopped = true;
+      cancelAnimationFrame(frame);
+      ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(type => {
+        window.removeEventListener(type, stop);
+      });
+    };
+
+    window.addEventListener('wheel', stop, { passive: true });
+    window.addEventListener('touchstart', stop, { passive: true });
+    window.addEventListener('pointerdown', stop, { passive: true });
+    window.addEventListener('keydown', stop);
+
+    const scroll = (time) => {
+      if (stopped) return;
+      if (!previousTime) previousTime = time;
+      const elapsed = Math.min(time - previousTime, 50);
+      previousTime = time;
+
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const nextY = Math.min(maxScroll, window.scrollY + speed * elapsed / 1000);
+      window.scrollTo(0, nextY);
+
+      if (nextY >= maxScroll - 1) {
+        stop();
+        return;
+      }
+      frame = requestAnimationFrame(scroll);
+    };
+
+    // Wait one second after the page is ready, then scroll continuously to the bottom.
+    window.setTimeout(() => {
+      if (!stopped) frame = requestAnimationFrame(scroll);
+    }, 1000);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startNewsPresentation, { once: true });
+  } else {
+    startNewsPresentation();
+  }
+})();
+</script>
+
+<script>
+/* Desktop click-and-drag page scrolling for the News hub. */
+(function () {
+  if (!document.body.classList.contains('news-hub')) return;
+
+  let pointerId = null;
+  let startX = 0;
+  let startY = 0;
+  let lastY = 0;
+  let dragging = false;
+  let moved = false;
+  let suppressClick = false;
+
+  const interactive = 'a, button, input, select, textarea, summary, [role="button"], [contenteditable="true"]';
+
+  function finishDrag() {
+    if (pointerId === null) return;
+    if (dragging) {
+      document.documentElement.classList.remove('news-dragging');
+      document.documentElement.style.cursor = '';
+      document.documentElement.style.userSelect = '';
+      document.body.style.userSelect = '';
+    }
+    if (moved) {
+      suppressClick = true;
+      window.setTimeout(() => { suppressClick = false; }, 400);
+    }
+    pointerId = null;
+    dragging = false;
+  }
+
+  document.addEventListener('pointerdown', function (event) {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest(interactive)) return;
+    pointerId = event.pointerId;
+    startX = lastY = event.clientX;
+    startY = lastY = event.clientY;
+    moved = false;
+  }, true);
+
+  document.addEventListener('pointermove', function (event) {
+    if (pointerId === null || event.pointerId !== pointerId) return;
+    const dx = event.clientX - startX;
+    const dy = event.clientY - startY;
+    if (!dragging && Math.hypot(dx, dy) < 5) return;
+    dragging = true;
+    moved = true;
+    event.preventDefault();
+    document.documentElement.classList.add('news-dragging');
+    document.documentElement.style.cursor = 'grabbing';
+    document.documentElement.style.userSelect = 'none';
+    document.body.style.userSelect = 'none';
+    window.scrollBy(0, lastY - event.clientY);
+    lastY = event.clientY;
+  }, { capture: true, passive: false });
+
+  document.addEventListener('pointerup', finishDrag, true);
+  document.addEventListener('pointercancel', finishDrag, true);
+  window.addEventListener('blur', finishDrag);
+
+  document.addEventListener('click', function (event) {
+    if (!suppressClick) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    suppressClick = false;
+  }, true);
+})();
+</script>
+
+
+<script>
+/* Lightweight physics-style carousel controls and pointer-reactive faux shader lighting. */
 (function(){
- const canvas=document.getElementById('news-aurora'),wrap=canvas&&canvas.parentElement;if(!canvas||!wrap)return;
- const ctx=canvas.getContext('2d');if(!ctx)return;
- let w=0,h=0,dpr=1,mouse={x:.5,y:.5},target={x:.5,y:.5},t=0,raf=0;
- function resize(){const r=wrap.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,1.6);w=r.width;h=r.height;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
- function draw(){t+=.008;mouse.x+=(target.x-mouse.x)*.035;mouse.y+=(target.y-mouse.y)*.035;ctx.clearRect(0,0,w,h);
-  const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,'#061528');g.addColorStop(.55,'#0b3150');g.addColorStop(1,'#03111f');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
-  ctx.globalCompositeOperation='screen';
-  for(let i=0;i<5;i++){let x=w*(.25+.5*Math.sin(t*.45+i*1.3)+(.5-mouse.x)*.14),y=h*(.3+.45*Math.cos(t*.38+i*1.7)+(.5-mouse.y)*.12),rad=Math.max(w,h)*(.18+i*.055);let glow=ctx.createRadialGradient(x,y,0,x,y,rad);glow.addColorStop(0,['rgba(0,220,255,.22)','rgba(46,130,255,.18)','rgba(114,255,231,.12)'][i%3]);glow.addColorStop(1,'rgba(0,90,180,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h)}
-  ctx.globalCompositeOperation='lighter';
-  const cx=w*(.5+(mouse.x-.5)*.13),cy=h*.48+(mouse.y-.5)*h*.08;
-  ctx.lineWidth=1.2;for(let j=0;j<7;j++){ctx.beginPath();let rx=w*(.18+j*.025),ry=h*(.11+j*.018);for(let a=0;a<=Math.PI*2;a+=.035){let wave=Math.sin(a*3+t+j)*4;let x=cx+Math.cos(a)*(rx+wave),y=cy+Math.sin(a)*(ry+wave)*(.75+mouse.y*.3);if(a===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.strokeStyle='rgba(117,231,255,'+(.12+j*.035)+')';ctx.stroke()}
-  // abstract lens pair with luminous glass rims and a bridge
-  const lensW=Math.min(w*.23,110),lensH=lensW*.68,space=lensW*.16;
-  for(let side=-1;side<=1;side+=2){let x=cx+side*(lensW+space)*.52,y=cy+4;ctx.beginPath();ctx.ellipse(x,y,lensW*.5,lensH*.5,-.08*side,0,Math.PI*2);ctx.strokeStyle='rgba(174,248,255,.8)';ctx.lineWidth=2;ctx.shadowBlur=22;ctx.shadowColor='#29d8ff';ctx.stroke();ctx.shadowBlur=0;let lg=ctx.createRadialGradient(x-lensW*.15,y-lensH*.2,2,x,y,lensW*.6);lg.addColorStop(0,'rgba(78,210,255,.13)');lg.addColorStop(1,'rgba(6,22,44,.04)');ctx.fillStyle=lg;ctx.fill()}
-  ctx.beginPath();ctx.moveTo(cx-lensW*.18,cy);ctx.quadraticCurveTo(cx,cy-lensH*.15,cx+lensW*.18,cy);ctx.strokeStyle='rgba(174,248,255,.8)';ctx.lineWidth=2;ctx.stroke();
-  ctx.globalCompositeOperation='source-over';raf=requestAnimationFrame(draw)
- }
- wrap.addEventListener('pointermove',e=>{const r=wrap.getBoundingClientRect();target.x=(e.clientX-r.left)/r.width;target.y=(e.clientY-r.top)/r.height});
- wrap.addEventListener('pointerleave',()=>{target.x=.5;target.y=.5});
- const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;resize();window.addEventListener('resize',resize);if(!reduce)draw();else drawStatic();
- function drawStatic(){t=0;drawFrame()}
- function drawFrame(){ctx.clearRect(0,0,w,h);ctx.fillStyle='#061528';ctx.fillRect(0,0,w,h);ctx.strokeStyle='rgba(117,231,255,.5)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(w*.5,h*.48,w*.22,h*.14,0,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.ellipse(w*.5-w*.12,h*.48,w*.1,h*.07,0,0,Math.PI*2);ctx.ellipse(w*.5+w*.12,h*.48,w*.1,h*.07,0,0,Math.PI*2);ctx.stroke()}
- const bar=document.querySelector('.news-progress');function progress(){if(bar){const max=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/max||0))+')'}}window.addEventListener('scroll',progress,{passive:true});progress();
+ const track=document.querySelector('.latest-list'); if(!track)return;
+ const cards=[...track.querySelectorAll('.latest-card')];
+ let down=false,startX=0,scrollStart=0,lastX=0,lastT=0,velocity=0,raf=0;
+ cards.forEach(card=>{
+  card.addEventListener('pointermove',e=>{
+   if(e.pointerType==='touch')return;
+   const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   card.style.setProperty('--pointer-x',(x*100)+'%');card.style.setProperty('--pointer-y',(y*100)+'%');
+   card.style.setProperty('--tilt-x',((.5-y)*5)+'deg');card.style.setProperty('--tilt-y',((x-.5)*7)+'deg');card.classList.add('is-active');
+  });
+  card.addEventListener('pointerleave',()=>{card.classList.remove('is-active');card.style.setProperty('--tilt-x','0deg');card.style.setProperty('--tilt-y','0deg')});
+ });
+ track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('a,button'))return;down=true;startX=lastX=e.clientX;scrollStart=track.scrollLeft;lastT=performance.now();velocity=0;track.setPointerCapture(e.pointerId);track.classList.add('dragging')});
+ track.addEventListener('pointermove',e=>{if(!down)return;const now=performance.now(),dx=e.clientX-startX;track.scrollLeft=scrollStart-dx;velocity=(lastX-e.clientX)/Math.max(1,now-lastT);lastX=e.clientX;lastT=now});
+ function release(){if(!down)return;down=false;track.classList.remove('dragging');cancelAnimationFrame(raf);let v=velocity*16;const coast=()=>{if(Math.abs(v)<.25)return;track.scrollLeft+=v;v*=.92;raf=requestAnimationFrame(coast)};raf=requestAnimationFrame(coast)}
+ track.addEventListener('pointerup',release);track.addEventListener('pointercancel',release);
+ track.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&track.scrollWidth>track.clientWidth){e.preventDefault();track.scrollLeft+=e.deltaY}},{passive:false});
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('in-view')}),{root:track,threshold:.35});cards.forEach(c=>observer.observe(c));
 })();
 </script>
 
