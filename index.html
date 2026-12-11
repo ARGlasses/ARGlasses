@@ -4636,6 +4636,12 @@
     const progress = Math.min((now - startTime) / INTERVAL, 1);
     updateProgress(progress);
     if (progress >= 1) {
+      const brandMark = document.querySelector("#navbar .logo img");
+      if (brandMark && !reducedMotion.matches) {
+        brandMark.classList.remove("auto-carousel-logo-spin");
+        void brandMark.offsetWidth;
+        brandMark.classList.add("auto-carousel-logo-spin");
+      }
       goTo(current + 1);
       startTime = now;
     }
@@ -4783,4 +4789,18 @@
     }
   }</style>
 
+
+<style id="homepage-auto-carousel-logo-spin-v1">
+@keyframes autoCarouselLogoSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+body.comparison-page #navbar .logo img.auto-carousel-logo-spin {
+  transform-origin: 50% 50%;
+  animation: autoCarouselLogoSpin 800ms cubic-bezier(.22,.68,.28,1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.comparison-page #navbar .logo img.auto-carousel-logo-spin { animation: none !important; }
+}
+</style>
 </body></html>
