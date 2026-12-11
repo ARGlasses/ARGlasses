@@ -4624,51 +4624,54 @@
 (function () {
   const desktopQuery = window.matchMedia("(min-width: 901px)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const START_DELAY = 1000;
-  const SPEED = 86.4;
-  let rail, viewport, timer = 0, raf = 0, lastTime = 0;
-  let cycleWidth = 0, wrapAt = 0, userClicked = false;
+  const INTERVAL = 3000;
+  let rail, viewport, timer = 0, raf = 0, startTime = 0, userClicked = false;
+  let slides = [], current = 0;
 
   function stop() {
     clearTimeout(timer);
     if (raf) cancelAnimationFrame(raf);
     timer = raf = 0;
-    lastTime = 0;
   }
 
-  function measure() {
-    const firstOriginal = rail.querySelector('.story:not([data-loop-clone="true"])');
-    const firstNextCycle = rail.querySelector('.story[data-loop-clone="true"][data-copy-index="1"][data-original-index="0"]');
-    if (!firstOriginal || !firstNextCycle) return false;
-    cycleWidth = firstNextCycle.offsetLeft - firstOriginal.offsetLeft;
-    wrapAt = firstNextCycle.offsetLeft;
-    return cycleWidth > 0 && wrapAt > 0;
+  function updateProgress(value) {
+    viewport.style.setProperty("--active-progress", String(value));
+    viewport.style.setProperty("--active-index", String(current));
+    viewport.style.setProperty("--slide-count", String(Math.max(slides.length, 1)));
+    viewport.classList.toggle("is-progress-animated", value > 0);
   }
 
   function allowed() {
-    return desktopQuery.matches && !reducedMotion.matches &&
-      !document.hidden && !userClicked &&
-      viewport.classList.contains("is-carousel-ready") &&
-      cycleWidth > 0 && wrapAt > 0;
+    return desktopQuery.matches && !reducedMotion.matches && !document.hidden &&
+      !userClicked && viewport.classList.contains("is-carousel-ready") && slides.length > 1;
+  }
+
+  function goTo(index) {
+    current = (index + slides.length) % slides.length;
+    const slide = slides[current];
+    rail.scrollTo({
+      left: slide.offsetLeft - (rail.clientWidth - slide.clientWidth) / 2,
+      behavior: "smooth"
+    });
+    updateProgress(0);
   }
 
   function tick(now) {
     if (!allowed()) { stop(); return; }
-    if (!lastTime) lastTime = now;
-    const dt = Math.min((now - lastTime) / 1000, 0.05);
-    lastTime = now;
-    let position = rail.scrollLeft + SPEED * dt;
-    if (position >= wrapAt) position -= cycleWidth;
-    rail.scrollLeft = position;
+    const progress = Math.min((now - startTime) / INTERVAL, 1);
+    updateProgress(progress);
+    if (progress >= 1) {
+      goTo(current + 1);
+      startTime = now;
+    }
     raf = requestAnimationFrame(tick);
   }
 
   function start() {
     stop();
     if (!allowed()) return;
-    timer = window.setTimeout(() => {
-      if (allowed()) raf = requestAnimationFrame(tick);
-    }, START_DELAY);
+    startTime = performance.now();
+    raf = requestAnimationFrame(tick);
   }
 
   function setup() {
@@ -4676,16 +4679,22 @@
     rail = viewport && viewport.querySelector(".rail");
     if (!rail) return;
 
-    // Any click pauses autoplay, except the carousel/filter clear actions,
-    // which explicitly resume it after the clear interaction.
+    function refreshSlides() {
+      slides = [...rail.querySelectorAll('.story:not([data-loop-clone="true"])')];
+      const nearest = slides.reduce((best, slide, i) => {
+        const center = slide.offsetLeft + slide.offsetWidth / 2;
+        const railCenter = rail.scrollLeft + rail.clientWidth / 2;
+        return Math.abs(center - railCenter) < best.distance ? {index:i, distance:Math.abs(center-railCenter)} : best;
+      }, {index:0,distance:Infinity});
+      current = nearest.index;
+      updateProgress(0);
+    }
+
     document.addEventListener("click", (event) => {
       const control = event.target && event.target.closest
-        ? event.target.closest('button, a, [role="button"]')
-        : null;
-      const actionText = control ? control.textContent.trim().replace(/\\s+/g, " ").toLowerCase() : "";
-      const isClearAction = actionText === "clear" || actionText === "clear selection" || actionText === "reset/clear";
-
-      if (isClearAction) {
+        ? event.target.closest('button, a, [role="button"]') : null;
+      const text = control ? control.textContent.trim().replace(/\\s+/g, " ").toLowerCase() : "";
+      if (text === "clear" || text === "clear selection" || text === "reset/clear") {
         userClicked = false;
         start();
       } else {
@@ -4694,51 +4703,36 @@
       }
     }, true);
 
+    rail.addEventListener("scroll", () => {
+      if (userClicked) refreshSlides();
+    }, {passive:true});
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) stop();
-      else if (!userClicked) start();
+      if (document.hidden) stop(); else if (!userClicked) start();
     });
     desktopQuery.addEventListener("change", () => {
-      if (desktopQuery.matches && !userClicked) start();
-      else stop();
+      if (desktopQuery.matches && !userClicked) start(); else stop();
     });
     reducedMotion.addEventListener("change", () => {
-      if (reducedMotion.matches) stop();
-      else if (!userClicked) start();
+      if (reducedMotion.matches) stop(); else if (!userClicked) start();
     });
-    window.addEventListener("resize", () => {
-      measure();
-      if (!userClicked) start();
-    });
+    window.addEventListener("resize", () => { refreshSlides(); if (!userClicked) start(); });
 
     const beginWhenReady = () => {
       if (!viewport.classList.contains("is-carousel-ready")) return false;
-      if (!measure()) return false;
+      refreshSlides();
       start();
       return true;
     };
-
     if (beginWhenReady()) return;
     const observer = new MutationObserver(() => {
       if (beginWhenReady()) observer.disconnect();
     });
-    observer.observe(viewport, { attributes: true, attributeFilter: ["class"] });
-    // In case layout sizing completes after the ready class is applied.
-    window.addEventListener("load", () => {
-      if (!userClicked && !beginWhenReady()) {
-        requestAnimationFrame(() => {
-          measure();
-          start();
-        });
-      }
-    }, { once: true });
+    observer.observe(viewport, {attributes:true, attributeFilter:["class"]});
+    window.addEventListener("load", beginWhenReady, {once:true});
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", setup, { once: true });
-  } else {
-    setup();
-  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup, {once:true});
+  else setup();
 })();
 </script>
 
