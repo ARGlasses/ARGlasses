@@ -4828,4 +4828,16 @@ body.comparison-page #navbar .logo img.auto-carousel-logo-spin {
 <style id="homepage-disable-intro-logo-spin">
   body.comparison-page #navbar .logo img.logo-intro-spin { animation: none !important; }
 </style>
+
+
+<style id="compact-laptop-hide-final-two-product-specs-v1">
+  /* On smaller laptop/desktop screens, hide the final two spec bullets so
+     they cannot collide with the Compare button. Larger screens and mobile
+     keep the complete specification list. */
+  @media screen and (min-width: 901px) and (max-width: 1599px) and (hover: hover) and (pointer: fine) {
+    html body .product-viewport .rail > .story .story-teaser > .spec-line:nth-last-child(-n+2) {
+      display: none !important;
+    }
+  }
+</style>
 </body></html>
