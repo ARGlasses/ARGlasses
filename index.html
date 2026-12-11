@@ -2417,16 +2417,39 @@
         function targetLeft(card) {
           return layoutCenter(card) - rail.clientWidth / 2;
         }
+        let slideAnimationFrame = 0;
         function centerOn(card, smooth) {
           if (!card) return;
           const max = Math.max(0, rail.scrollWidth - rail.clientWidth);
           const left = Math.max(0, Math.min(max, targetLeft(card)));
+          if (slideAnimationFrame) cancelAnimationFrame(slideAnimationFrame);
           programmatic = true;
-          rail.scrollTo({ left, behavior: smooth ? 'smooth' : 'auto' });
-          if (!smooth) requestAnimationFrame(() => {
+          if (!smooth || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            rail.scrollLeft = left;
             programmatic = false;
             updateUI();
-          });
+            return;
+          }
+          const startLeft = rail.scrollLeft;
+          const distance = left - startLeft;
+          const duration = 900;
+          const startTime = performance.now();
+          const animate = now => {
+            const progress = Math.min(1, (now - startTime) / duration);
+            // Smooth ease-in/ease-out: gentle departure, quicker middle, soft landing.
+            const eased = progress < 0.5
+              ? 4 * progress * progress * progress
+              : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+            rail.scrollLeft = startLeft + distance * eased;
+            if (progress < 1) {
+              slideAnimationFrame = requestAnimationFrame(animate);
+            } else {
+              slideAnimationFrame = 0;
+              programmatic = false;
+              updateUI();
+            }
+          };
+          slideAnimationFrame = requestAnimationFrame(animate);
         }
         function originalFor(card) {
           const index = Number(card.dataset.originalIndex);
@@ -4567,7 +4590,7 @@
   const desktopQuery = window.matchMedia("(min-width: 901px)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const INTERVAL = 3000;
-  let rail, viewport, dotsWrap, timer = 0, raf = 0, startTime = 0, userClicked = false;
+  let rail, viewport, dotsWrap, timer = 0, raf = 0, slideFrame = 0, startTime = 0, userClicked = false;
   let slides = [], current = 0;
 
   function stop() {
@@ -4588,10 +4611,23 @@
   function goTo(index) {
     current = (index + slides.length) % slides.length;
     const slide = slides[current];
-    rail.scrollTo({
-      left: slide.offsetLeft - (rail.clientWidth - slide.clientWidth) / 2,
-      behavior: "smooth"
-    });
+    if (slideFrame) cancelAnimationFrame(slideFrame);
+    const from = rail.scrollLeft;
+    const to = slide.offsetLeft - (rail.clientWidth - slide.clientWidth) / 2;
+    const distance = to - from;
+    const duration = 900;
+    const began = performance.now();
+    const animateSlide = now => {
+      const progress = Math.min(1, (now - began) / duration);
+      const eased = progress < 0.5
+        ? 4 * progress * progress * progress
+        : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+      rail.scrollLeft = from + distance * eased;
+      if (progress < 1) slideFrame = requestAnimationFrame(animateSlide);
+      else slideFrame = 0;
+    };
+    if (reducedMotion.matches) rail.scrollLeft = to;
+    else slideFrame = requestAnimationFrame(animateSlide);
     updateProgress(0);
   }
 
