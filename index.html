@@ -4657,6 +4657,11 @@
     dotsWrap = viewport && viewport.querySelector(".dots");
     if (!rail || !dotsWrap) return;
 
+    // The 901–1099px responsive layout sets scroll-behavior:smooth. Autoplay
+    // drives scrollLeft itself with a timed easing curve, so disable native
+    // smooth scrolling to keep the same easing profile on every desktop width.
+    rail.classList.add("is-auto-scrolling");
+
     function refreshSlides() {
       slides = [...rail.querySelectorAll('.story:not([data-loop-clone="true"])')];
       if (!slides.length) { current = 0; updateProgress(0); return; }
