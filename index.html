@@ -4627,12 +4627,13 @@
     updateProgress(progress);
     if (progress >= 1) {
       const brandMark = document.querySelector("#navbar .logo img");
+      goTo(current + 1);
       if (brandMark && !reducedMotion.matches) {
         brandMark.classList.remove("auto-carousel-logo-spin");
         void brandMark.offsetWidth;
-        setTimeout(() => brandMark.classList.add("auto-carousel-logo-spin"), 220);
+        // The slide takes 900ms to move; start the logo spin only once it has settled.
+        setTimeout(() => brandMark.classList.add("auto-carousel-logo-spin"), 950);
       }
-      goTo(current + 1);
       startTime = now;
     }
     raf = requestAnimationFrame(tick);
