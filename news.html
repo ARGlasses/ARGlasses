@@ -275,27 +275,27 @@ body.news-hub nav.container-fluid {
   <br><br><a class="latest-link" href="news/ar-glasses-top-10-roadmaps">Open the full company roadmap →</a>
 </section>
 <script>
-/* Guided News browse: gently presents each story, and yields immediately to the visitor. */
+/* Guided News browse: steadily scroll through the stories, stopping as soon as the visitor interacts. */
 (function () {
   function startNewsPresentation() {
-    const cards = Array.from(document.querySelectorAll('body.news-hub .latest-list .latest-card'));
-    if (cards.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const stories = document.querySelectorAll('body.news-hub .latest-list .latest-card');
+    if (stories.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     let stopped = false;
     let frame = 0;
-    let pauseTimer = 0;
-    let lastTime = 0;
+    let previousTime = 0;
+    let startTimer = 0;
     const speed = 58; // pixels per second
-    const pauseAtStory = 1350;
-    const topOffset = 92;
 
     const stop = () => {
+      if (stopped) return;
       stopped = true;
       cancelAnimationFrame(frame);
-      clearTimeout(pauseTimer);
-      ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(type =>
-        window.removeEventListener(type, stop, type === 'wheel' ? { passive: true } : false)
-      );
+      clearTimeout(startTimer);
+      window.removeEventListener('wheel', stop);
+      window.removeEventListener('touchstart', stop);
+      window.removeEventListener('pointerdown', stop);
+      window.removeEventListener('keydown', stop);
     };
 
     window.addEventListener('wheel', stop, { passive: true });
@@ -303,46 +303,27 @@ body.news-hub nav.container-fluid {
     window.addEventListener('pointerdown', stop, { passive: true });
     window.addEventListener('keydown', stop);
 
-    const visit = (index) => {
+    const scroll = (time) => {
       if (stopped) return;
-      if (index >= cards.length) {
-        const end = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-        moveTo(end, () => stop());
+      if (!previousTime) previousTime = time;
+      const elapsed = Math.min(time - previousTime, 50);
+      previousTime = time;
+
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const nextY = Math.min(maxScroll, window.scrollY + speed * elapsed / 1000);
+      window.scrollTo(0, nextY);
+
+      if (nextY >= maxScroll - 1) {
+        stop();
         return;
       }
-      const target = Math.max(0, window.scrollY + cards[index].getBoundingClientRect().top - topOffset);
-      moveTo(target, () => {
-        if (stopped) return;
-        pauseTimer = window.setTimeout(() => visit(index + 1), pauseAtStory);
-      });
+      frame = requestAnimationFrame(scroll);
     };
 
-    const moveTo = (target, done) => {
-      const start = window.scrollY;
-      const distance = target - start;
-      if (Math.abs(distance) < 3) { done(); return; }
-      const duration = Math.abs(distance) / speed * 1000;
-      lastTime = 0;
-      const tick = (time) => {
-        if (stopped) return;
-        if (!lastTime) lastTime = time;
-        const elapsed = Math.min(time - lastTime, 40);
-        lastTime = time;
-        const remaining = target - window.scrollY;
-        const step = Math.sign(remaining) * Math.min(Math.abs(remaining), speed * elapsed / 1000);
-        window.scrollTo(0, window.scrollY + step);
-        if (Math.abs(target - window.scrollY) <= 1) {
-          window.scrollTo(0, target);
-          done();
-        } else {
-          frame = requestAnimationFrame(tick);
-        }
-      };
-      frame = requestAnimationFrame(tick);
-    };
-
-    // Let the page and its images settle before beginning the guided scroll.
-    window.setTimeout(() => { if (!stopped) visit(0); }, 900);
+    // Start after layout settles; then keep moving all the way through the page.
+    startTimer = window.setTimeout(() => {
+      if (!stopped) frame = requestAnimationFrame(scroll);
+    }, 1200);
   }
 
   if (document.readyState === 'loading') {
