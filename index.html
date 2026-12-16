@@ -5023,13 +5023,8 @@ body.comparison-page #navbar .logo img.auto-carousel-logo-spin {
       const q = query.trim();
       if (!q) {
         currentResults = [];
-        panel.innerHTML = section("Quick links", [
-          resultButton("Browse all products", "Explore the complete product carousel", "◫", "browse", 0),
-          resultButton("AR glasses buying guide", "Understand the different types of glasses", "▤", "guide", 1),
-          resultButton("Latest AR glasses news", "Company announcements and industry updates", "▧", "news", 2)
-        ]) + '<div class="arg-search-footer"><span>Search products, features, News and Guides</span><span>Esc to close</span></div>';
-        currentResults = [{type:"browse"},{type:"guide"},{type:"news"}];
-        openPanel(); return;
+        closePanel();
+        return;
       }
       const budgetMatch = normalise(q).match(/\\b(?:under|below|less than|max|maximum|up to)\\s*£?\\s*(\\d{2,5})\\b/);
       const budgetLimit = budgetMatch ? Number(budgetMatch[1]) : null;
@@ -5070,7 +5065,7 @@ body.comparison-page #navbar .logo img.auto-carousel-logo-spin {
       const token = ++renderToken;
       renderTimer = setTimeout(() => { if (token===renderToken) render(input.value); }, 120);
     });
-    input.addEventListener("focus", () => render(input.value));
+    input.addEventListener("focus", () => { if (input.value.trim()) render(input.value); else closePanel(); });
     input.addEventListener("keydown", event => {
       const options = Array.from(panel.querySelectorAll(".arg-search-result"));
       if (event.key === "Escape") { closePanel(); input.blur(); return; }
@@ -5115,11 +5110,7 @@ body.comparison-page #navbar .logo img.auto-carousel-logo-spin {
         location.href=result.href;
       } else if (result.type==="guide") location.href="/guide";
       else if (result.type==="news") location.href="/news";
-      else if (result.type==="browse") {
-        if (typeof window.__setGalleryAssistantFilter==="function") window.__setGalleryAssistantFilter(null);
-        const first=cards()[0];
-        if (first) first.scrollIntoView({behavior:"smooth",block:"center",inline:"center"});
-      }
+
       closePanel(); input.blur();
     });
     document.addEventListener("pointerdown", event => { if (!event.target.closest(".arg-home-search")) closePanel(); });
