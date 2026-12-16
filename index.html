@@ -2705,6 +2705,16 @@
           }
         }
 
+        // Restore the same centred starting position used on a normal homepage load
+        // when a product detail was opened directly from the homepage search.
+        window.__resetGalleryHomePosition = function() {
+          const startingCard = originals.find(card => card.dataset.productId === 'snap-specs-2026') || originals[0];
+          if (!startingCard) return;
+          refreshCardCenters();
+          centerOn(startingCard, false);
+          updateUI();
+        };
+
         function initialiseWhenLayoutIsStable() {
           const fontsReady = document.fonts && document.fonts.ready
             ? document.fonts.ready
@@ -5090,6 +5100,7 @@ body.comparison-page #navbar .logo img.auto-carousel-logo-spin {
         if (!item) return;
         if (kind === "detail") {
           const image=item.card.querySelector("img.bg");
+          window.__argHomeSearchOpenedDetail = true;
           if (image) image.click();
           closePanel(); input.blur(); return;
         }
@@ -5105,6 +5116,7 @@ body.comparison-page #navbar .logo img.auto-carousel-logo-spin {
       if (!result) return;
       if (result.type==="product") {
         const image=result.item.card.querySelector("img.bg");
+        window.__argHomeSearchOpenedDetail = true;
         if (image) image.click();
       } else if (result.type==="link") {
         location.href=result.href;
