@@ -1251,6 +1251,15 @@
       <li class="drawer-header">
         <button class="drawer-close" aria-label="Close menu" aria-controls="primary-nav" onclick="event.preventDefault();event.stopPropagation();const m=document.getElementById('primary-nav');const b=document.getElementById('backdrop');const t=document.getElementById('menu-toggle');if(m){m.classList.remove('open');m.setAttribute('aria-hidden','true');}if(b){b.classList.remove('show');b.setAttribute('aria-hidden','true');}if(t){t.setAttribute('aria-expanded','false');t.setAttribute('aria-label','Open menu');}document.body.style.overflow='';">&times;</button>
       </li>
+      <li class="arg-home-search-item">
+        <div class="arg-home-search">
+          <label class="arg-search-sr-only" for="arg-home-search-input">Search ARGlasses.com</label>
+          <span class="arg-home-search-icon" aria-hidden="true">⌕</span>
+          <input id="arg-home-search-input" type="search" placeholder="Search products, specs, news..." autocomplete="off" aria-autocomplete="list" aria-controls="arg-home-search-panel" aria-expanded="false">
+          <kbd aria-hidden="true">/</kbd>
+          <div id="arg-home-search-panel" class="arg-home-search-panel" role="region" aria-label="Search suggestions" hidden></div>
+        </div>
+      </li>
       <li><a href="/guide">Guide</a></li>
       <li><a href="/news">News</a></li>
       <li><a href="sales.html" class="sales-nav-link">Sales</a></li>
@@ -4872,4 +4881,247 @@ body.comparison-page #navbar .logo img.auto-carousel-logo-spin {
     border-color: #087db5 !important;
   }
 </style>
+
+
+<style id="arglasses-home-desktop-search-v1">
+  /* Homepage-only desktop search. The panel overlays the page and never changes document flow. */
+  @media screen and (min-width: 901px) {
+    #navbar .arg-home-search-item { position: relative; display: flex; align-items: center; }
+    #navbar .arg-home-search { position: relative; width: clamp(170px, 17vw, 260px); z-index: 10020; }
+    #navbar .arg-home-search input {
+      display:block; width:100%; height:36px; margin:0; padding:0 30px 0 34px;
+      border:1px solid #d4dce3; border-radius:999px; background:#fff; color:#202830;
+      box-shadow:0 1px 3px rgba(0,0,0,.05); font:400 11px/1.2 Poppins,system-ui,sans-serif;
+      letter-spacing:0; outline:none;
+    }
+    #navbar .arg-home-search input::placeholder { color:#7a8791; opacity:1; }
+    #navbar .arg-home-search input:focus { border-color:#087db5; box-shadow:0 0 0 3px rgba(8,125,181,.12); }
+    #navbar .arg-home-search-icon {
+      position:absolute; left:12px; top:50%; transform:translateY(-53%); z-index:1;
+      color:#65737d; font:400 20px/1 Arial,sans-serif; pointer-events:none;
+    }
+    #navbar .arg-home-search kbd {
+      position:absolute; right:11px; top:50%; transform:translateY(-50%);
+      padding:1px 5px; border:1px solid #e0e5e9; border-radius:4px;
+      background:#f7f9fa; color:#77838c; font:500 10px/1.4 Poppins,system-ui,sans-serif;
+      pointer-events:none;
+    }
+    #navbar .arg-home-search-panel {
+      position:absolute; top:calc(100% + 12px); right:0; width:min(520px, 72vw);
+      max-height:min(72vh, 640px); overflow:auto; overscroll-behavior:contain;
+      padding:12px; border:1px solid #dce4e9; border-radius:16px; background:#fff;
+      box-shadow:0 18px 48px rgba(20,39,54,.19); color:#202830; z-index:10030;
+      text-align:left; letter-spacing:0; font-family:Poppins,system-ui,sans-serif;
+    }
+    #navbar .arg-home-search-panel[hidden] { display:none !important; }
+    #navbar .arg-search-section + .arg-search-section { border-top:1px solid #edf0f2; margin-top:9px; padding-top:9px; }
+    #navbar .arg-search-section-title {
+      margin:0 0 6px; padding:0 7px; color:#7b8992; font-size:9px; line-height:1.4;
+      font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+    }
+    #navbar .arg-search-result {
+      display:flex; align-items:center; gap:10px; width:100%; min-width:0;
+      padding:9px 8px; border:0; border-radius:9px; background:transparent;
+      color:#253440; text-align:left; text-decoration:none; cursor:pointer;
+      font:500 11px/1.35 Poppins,system-ui,sans-serif;
+    }
+    #navbar .arg-search-result:hover, #navbar .arg-search-result:focus-visible { background:#f0f7fb; outline:none; }
+    #navbar .arg-search-result-icon {
+      display:flex; flex:0 0 30px; width:30px; height:30px; align-items:center; justify-content:center;
+      border-radius:8px; background:#edf6fa; color:#087db5; font-size:15px;
+    }
+    #navbar .arg-search-result-copy { flex:1; min-width:0; }
+    #navbar .arg-search-result-title { display:block; overflow:hidden; color:#20313d; font-size:11px; font-weight:600; text-overflow:ellipsis; white-space:nowrap; }
+    #navbar .arg-search-result-meta { display:block; margin-top:2px; overflow:hidden; color:#78858e; font-size:9px; font-weight:400; text-overflow:ellipsis; white-space:nowrap; }
+    #navbar .arg-search-result-arrow { color:#91a0a9; font-size:14px; }
+    #navbar .arg-search-actions { display:flex; flex-wrap:wrap; gap:6px; padding:7px 7px 3px 48px; }
+    #navbar .arg-search-action {
+      padding:5px 9px; border:1px solid #d4e4ec; border-radius:999px; background:#fff;
+      color:#087db5; cursor:pointer; font:500 9px/1.3 Poppins,system-ui,sans-serif;
+    }
+    #navbar .arg-search-action:hover, #navbar .arg-search-action:focus-visible { background:#edf7fc; border-color:#087db5; outline:none; }
+    #navbar .arg-search-empty { padding:12px 8px; color:#71808a; font-size:11px; line-height:1.5; }
+    #navbar .arg-search-footer { display:flex; justify-content:space-between; gap:12px; padding:9px 8px 2px; color:#89959d; font-size:9px; }
+    #navbar .arg-search-sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  }
+  @media screen and (max-width: 900px) {
+    #navbar .arg-home-search-item { display:none !important; }
+  }
+</style>
+
+<script id="arglasses-home-desktop-search-script">
+(function () {
+  "use strict";
+  if (window.__arglassesHomeSearchInit) return;
+  window.__arglassesHomeSearchInit = true;
+  const desktop = window.matchMedia("(min-width: 901px)");
+  const normalise = value => String(value || "").toLocaleLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9£$€+.%\\s-]/g, " ").replace(/\\s+/g, " ").trim();
+  const escapeHTML = value => String(value || "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+  const init = () => {
+    if (!desktop.matches || !document.body.classList.contains("comparison-page")) return;
+    const input = document.getElementById("arg-home-search-input");
+    const panel = document.getElementById("arg-home-search-panel");
+    const nav = document.getElementById("primary-nav");
+    if (!input || !panel || !nav) return;
+    let newsItems = null, guideItems = null, activeIndex = -1, currentResults = [];
+    const cards = () => Array.from(document.querySelectorAll("#products .rail > .story.product-card[data-product-id]")).filter(card => card.dataset.loopClone !== "true");
+    const productIndex = () => {
+      const records = Array.isArray(window.ARG_PRODUCTS) ? window.ARG_PRODUCTS : [];
+      return cards().map(card => {
+        const record = records.find(item => item.id === card.dataset.productId) || {};
+        const title = (card.dataset.brand || "") + " " + (card.dataset.productName || card.querySelector(".story-title")?.textContent || record.name || "");
+        const copy = [title, card.textContent, record.name, record.brand, record.category, record.priceText, record.weight, record.display, record.resolution, record.fov, record.refresh, record.brightness, record.tracking, record.power, record.camera, record.audio, record.compatibility, record.prescription, record.summary].filter(Boolean).join(" ");
+        return { id: card.dataset.productId, card, title: title.trim(), brand: card.dataset.brand || record.brand || "", category: record.category || card.dataset.category || "", copy, image: card.querySelector("img.bg")?.src || "" };
+      });
+    };
+    const loadEditorial = async () => {
+      if (!newsItems) {
+        newsItems = fetch("/news", {credentials:"same-origin"}).then(r => r.ok ? r.text() : "").then(html => {
+          const doc = new DOMParser().parseFromString(html, "text/html");
+          return Array.from(doc.querySelectorAll(".latest-card")).map(el => {
+            const heading = el.querySelector("h2");
+            const link = el.querySelector("a.latest-link");
+            return {title:heading?.textContent.trim() || "", href:link?.getAttribute("href") || "/news", copy:el.textContent};
+          }).filter(item => item.title);
+        }).catch(() => []);
+      }
+      if (!guideItems) {
+        guideItems = fetch("/guide", {credentials:"same-origin"}).then(r => r.ok ? r.text() : "").then(html => {
+          const doc = new DOMParser().parseFromString(html, "text/html");
+          return Array.from(doc.querySelectorAll(".guide-card")).map(el => ({
+            title:el.querySelector("h3")?.textContent.trim() || "AR glasses guide",
+            href:"/guide",
+            copy:el.textContent
+          })).filter(item => item.title);
+        }).catch(() => []);
+      }
+      const [news, guides] = await Promise.all([newsItems, guideItems]);
+      return {news, guides};
+    };
+    const score = (haystack, query) => {
+      const words = normalise(query).split(" ").filter(Boolean);
+      if (!words.length) return 0;
+      const text = normalise(haystack);
+      const all = words.every(word => text.includes(word));
+      if (all) return 100 + words.length;
+      return words.reduce((total, word) => total + (text.includes(word) ? 1 : 0), 0);
+    };
+    const section = (title, rows) => rows.length ? '<section class="arg-search-section"><p class="arg-search-section-title">' + title + '</p>' + rows.join("") + '</section>' : "";
+    const resultButton = (title, meta, icon, action, index) =>
+      '<button type="button" class="arg-search-result" data-search-index="' + index + '">' +
+      '<span class="arg-search-result-icon" aria-hidden="true">' + icon + '</span>' +
+      '<span class="arg-search-result-copy"><span class="arg-search-result-title">' + escapeHTML(title) + '</span><span class="arg-search-result-meta">' + escapeHTML(meta) + '</span></span>' +
+      '<span class="arg-search-result-arrow" aria-hidden="true">↗</span></button>';
+    const openPanel = () => { panel.hidden = false; input.setAttribute("aria-expanded","true"); };
+    const closePanel = () => { panel.hidden = true; input.setAttribute("aria-expanded","false"); activeIndex = -1; };
+    const render = async query => {
+      const q = query.trim();
+      if (!q) {
+        currentResults = [];
+        panel.innerHTML = section("Quick links", [
+          resultButton("Browse all products", "Explore the complete product carousel", "◫", "browse", 0),
+          resultButton("AR glasses buying guide", "Understand the different types of glasses", "▤", "guide", 1),
+          resultButton("Latest AR glasses news", "Company announcements and industry updates", "▧", "news", 2)
+        ]) + '<div class="arg-search-footer"><span>Search products, features, News and Guides</span><span>Esc to close</span></div>';
+        currentResults = [{type:"browse"},{type:"guide"},{type:"news"}];
+        openPanel(); return;
+      }
+      const productMatches = productIndex().map(item => ({...item, score:score(item.copy,q)})).filter(item => item.score > 0).sort((a,b)=>b.score-a.score).slice(0,5);
+      const editorial = await loadEditorial();
+      const newsMatches = editorial.news.map(item => ({...item, score:score(item.copy,q)})).filter(item=>item.score>0).sort((a,b)=>b.score-a.score).slice(0,3);
+      const guideMatches = editorial.guides.map(item => ({...item, score:score(item.copy,q)})).filter(item=>item.score>0).sort((a,b)=>b.score-a.score).slice(0,2);
+      currentResults = [];
+      const productRows = [];
+      productMatches.forEach(item => {
+        const index = currentResults.push({type:"product",item})-1;
+        productRows.push(resultButton(item.title, item.brand + " · " + (item.category === "display" ? "Display glasses" : item.category === "ai" ? "AI smart glasses" : item.category === "spatial" ? "Spatial / true AR" : item.category === "enterprise" ? "Enterprise AR" : "Product"), "◈", "", index));
+        productRows.push('<div class="arg-search-actions"><button type="button" class="arg-search-action" data-search-action="detail" data-search-product="' + escapeHTML(item.id) + '">View details</button><button type="button" class="arg-search-action" data-search-action="compare" data-search-product="' + escapeHTML(item.id) + '">Add to compare</button></div>');
+      });
+      const newsRows = newsMatches.map(item => {
+        const index = currentResults.push({type:"link",href:item.href})-1;
+        return resultButton(item.title,"Related news","▧","",index);
+      });
+      const guideRows = guideMatches.map(item => {
+        const index = currentResults.push({type:"link",href:item.href})-1;
+        return resultButton(item.title,"Related guide","▤","",index);
+      });
+      const allIds = productMatches.map(item=>item.id);
+      const filterRow = allIds.length ? '<div class="arg-search-actions"><button type="button" class="arg-search-action" data-search-action="filter">Show ' + allIds.length + ' matching product' + (allIds.length===1?"":"s") + ' in carousel</button></div>' : "";
+      panel.innerHTML = section("Products",productRows) + filterRow + section("News",newsRows) + section("Guides",guideRows) +
+        ((!productRows.length&&!newsRows.length&&!guideRows.length) ? '<div class="arg-search-empty">No exact matches yet. Try a company, product name, feature or specification.</div>' : "") +
+        '<div class="arg-search-footer"><span>Choose a result or refine your search</span><span>Esc to close</span></div>';
+      currentResults._filterIds = allIds;
+      openPanel();
+    };
+    let renderTimer = 0, renderToken = 0;
+    input.addEventListener("input", () => {
+      clearTimeout(renderTimer);
+      const token = ++renderToken;
+      renderTimer = setTimeout(() => { if (token===renderToken) render(input.value); }, 120);
+    });
+    input.addEventListener("focus", () => render(input.value));
+    input.addEventListener("keydown", event => {
+      const options = Array.from(panel.querySelectorAll(".arg-search-result"));
+      if (event.key === "Escape") { closePanel(); input.blur(); return; }
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        if (panel.hidden) { render(input.value); return; }
+        activeIndex = (activeIndex + (event.key==="ArrowDown"?1:-1) + options.length) % options.length;
+        options.forEach((el,i)=>el.setAttribute("aria-selected",String(i===activeIndex)));
+        options[activeIndex]?.focus();
+      }
+      if (event.key === "Enter" && !panel.hidden && options.length) { event.preventDefault(); options[Math.max(0,activeIndex)]?.click(); }
+    });
+    panel.addEventListener("click", event => {
+      const action = event.target.closest("[data-search-action]");
+      if (action) {
+        const kind = action.dataset.searchAction;
+        if (kind === "filter") {
+          if (typeof window.__setGalleryAssistantFilter === "function") window.__setGalleryAssistantFilter(currentResults._filterIds || []);
+          closePanel(); input.blur(); return;
+        }
+        const item = productIndex().find(p=>p.id===action.dataset.searchProduct);
+        if (!item) return;
+        if (kind === "detail") {
+          const image=item.card.querySelector("img.bg");
+          if (image) image.click();
+          closePanel(); input.blur(); return;
+        }
+        if (kind === "compare") {
+          const compare=item.card.querySelector('a[onclick*="arglassesGalleryComparePick"]');
+          if (compare) compare.click();
+          closePanel(); input.blur(); return;
+        }
+      }
+      const button=event.target.closest("[data-search-index]");
+      if (!button) return;
+      const result=currentResults[Number(button.dataset.searchIndex)];
+      if (!result) return;
+      if (result.type==="product") {
+        const image=result.item.card.querySelector("img.bg");
+        if (image) image.click();
+      } else if (result.type==="link") {
+        location.href=result.href;
+      } else if (result.type==="guide") location.href="/guide";
+      else if (result.type==="news") location.href="/news";
+      else if (result.type==="browse") {
+        if (typeof window.__setGalleryAssistantFilter==="function") window.__setGalleryAssistantFilter(null);
+        const first=cards()[0];
+        if (first) first.scrollIntoView({behavior:"smooth",block:"center",inline:"center"});
+      }
+      closePanel(); input.blur();
+    });
+    document.addEventListener("pointerdown", event => { if (!event.target.closest(".arg-home-search")) closePanel(); });
+    document.addEventListener("keydown", event => {
+      if (event.key === "/" && desktop.matches && !/input|textarea|select/i.test(document.activeElement?.tagName || "")) { event.preventDefault(); input.focus(); }
+      if (event.key === "Escape" && !panel.hidden) closePanel();
+    });
+    const guide = nav.querySelector('a[href="/guide"]');
+    const searchItem = input.closest(".arg-home-search-item");
+    if (guide && searchItem && guide.parentElement === nav) nav.insertBefore(searchItem,guide.parentElement);
+  };
+  if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",init,{once:true}); else init();
+})();
+</script>
+
 </body></html>
