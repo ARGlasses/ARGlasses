@@ -421,6 +421,10 @@
       suppressCardHoverUntilInput = true;
 
       const returnTarget = selectedCard && selectedCard.isConnected ? selectedCard : null;
+      if (window.__argHomeSearchOpenedDetail) {
+        window.__argHomeSearchOpenedDetail = false;
+        if (typeof window.__resetGalleryHomePosition === "function") window.__resetGalleryHomePosition();
+      }
       const cards = Array.from(rail.querySelectorAll(":scope > .story"));
       const targetIndex = returnTarget ? cards.indexOf(returnTarget) : -1;
 
