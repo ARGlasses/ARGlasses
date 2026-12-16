@@ -91,7 +91,7 @@
        navigation. The full search styling is defined later in the document; without
        these first-paint rules its accessible label and native full-width input flash. */
     @media screen and (min-width: 901px) {
-      #navbar .arg-home-search-item { position: relative; display: flex; align-items: center; }
+      #navbar .arg-home-search-item { position: relative; display: flex; align-items: center; transform: translateY(2px); }
       #navbar .arg-home-search { position: relative; width: clamp(170px, 17vw, 260px); z-index: 10020; }
       #navbar .arg-home-search input {
         display: block; box-sizing: border-box; width: 100%; height: 36px; margin: 0;
@@ -4926,7 +4926,7 @@ body.comparison-page #navbar .logo img.auto-carousel-logo-spin {
 <style id="arglasses-home-desktop-search-v1">
   /* Homepage-only desktop search. The panel overlays the page and never changes document flow. */
   @media screen and (min-width: 901px) {
-    #navbar .arg-home-search-item { position: relative; display: flex; align-items: center; }
+    #navbar .arg-home-search-item { position: relative; display: flex; align-items: center; transform: translateY(2px); }
     #navbar .arg-home-search { position: relative; width: clamp(170px, 17vw, 260px); z-index: 10020; }
     #navbar .arg-home-search input {
       display:block; width:100%; height:36px; margin:0; padding:0 30px 0 34px;
