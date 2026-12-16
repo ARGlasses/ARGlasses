@@ -4971,7 +4971,12 @@ body.comparison-page #navbar .logo img.auto-carousel-logo-spin {
         const record = records.find(item => item.id === card.dataset.productId) || {};
         const title = (card.dataset.brand || "") + " " + (card.dataset.productName || card.querySelector(".story-title")?.textContent || record.name || "");
         const copy = [title, card.textContent, record.name, record.brand, record.category, record.priceText, record.weight, record.display, record.resolution, record.fov, record.refresh, record.brightness, record.tracking, record.power, record.camera, record.audio, record.compatibility, record.prescription, record.summary].filter(Boolean).join(" ");
-        return { id: card.dataset.productId, card, title: title.trim(), brand: card.dataset.brand || record.brand || "", category: record.category || card.dataset.category || "", copy, image: card.querySelector("img.bg")?.src || "" };
+        const weightNumber = Number.parseFloat(String(record.weight || "").replace(",", "."));
+        const aliases = [
+          (/3840\\s*[×x]\\s*\\d+/i.test(String(record.resolution || "")) ? "4k ultra hd" : ""),
+          (Number.isFinite(weightNumber) && weightNumber <= 80 ? "lightweight light weight" : "")
+        ].join(" ");
+        return { id: card.dataset.productId, card, title: title.trim(), brand: card.dataset.brand || record.brand || "", category: record.category || card.dataset.category || "", price: Number.isFinite(Number(record.price)) ? Number(record.price) : null, copy: copy + " " + aliases, image: card.querySelector("img.bg")?.src || "" };
       });
     };
     const loadEditorial = async () => {
@@ -5026,7 +5031,13 @@ body.comparison-page #navbar .logo img.auto-carousel-logo-spin {
         currentResults = [{type:"browse"},{type:"guide"},{type:"news"}];
         openPanel(); return;
       }
-      const productMatches = productIndex().map(item => ({...item, score:score(item.copy,q)})).filter(item => item.score > 0).sort((a,b)=>b.score-a.score).slice(0,5);
+      const budgetMatch = normalise(q).match(/\\b(?:under|below|less than|max|maximum|up to)\\s*£?\\s*(\\d{2,5})\\b/);
+      const budgetLimit = budgetMatch ? Number(budgetMatch[1]) : null;
+      const productMatches = productIndex().map(item => {
+        const textScore = score(item.copy,q);
+        const budgetScore = budgetLimit !== null && item.price !== null && item.price <= budgetLimit ? 160 : 0;
+        return {...item, score:Math.max(textScore,budgetScore)};
+      }).filter(item => item.score > 0).sort((a,b)=>b.score-a.score).slice(0,5);
       const editorial = await loadEditorial();
       const newsMatches = editorial.news.map(item => ({...item, score:score(item.copy,q)})).filter(item=>item.score>0).sort((a,b)=>b.score-a.score).slice(0,3);
       const guideMatches = editorial.guides.map(item => ({...item, score:score(item.copy,q)})).filter(item=>item.score>0).sort((a,b)=>b.score-a.score).slice(0,2);
