@@ -1132,9 +1132,10 @@ html body .product-viewport .rail > .story > picture > img.bg {
     left: 0;
     top: 0;
     display: inline-flex;
+    flex-direction: column;
     align-items: center;
-    gap: 9px;
-    padding: 8px 13px 8px 10px;
+    gap: 6px;
+    padding: 8px 11px 9px;
     border: 1px solid rgba(255,255,255,.22);
     border-radius: 999px;
     background: rgba(13,35,51,.94);
@@ -1145,19 +1146,19 @@ html body .product-viewport .rail > .story > picture > img.bg {
     box-shadow: 0 5px 18px rgba(0,0,0,.24);
     pointer-events: none;
     opacity: 0;
-    transform: translate(17px, 17px) scale(.96);
+    transform: translate(10px, 25px) scale(.96);
     transition: opacity 100ms ease, transform 100ms ease;
     will-change: left, top;
   }
   .product-card-cursor-hint.is-visible {
     opacity: 1;
-    transform: translate(17px, 17px) scale(1);
+    transform: translate(10px, 25px) scale(1);
   }
   .product-card-cursor-hint::before {
     content: "";
-    width: 11px;
-    height: 11px;
-    flex: 0 0 11px;
+    width: 13px;
+    height: 13px;
+    flex: 0 0 13px;
     border: 2px solid #fff;
     border-radius: 50%;
     box-sizing: border-box;
