@@ -625,29 +625,57 @@
     cardCursorHint.appendChild(cardCursorLabel);
     cardCursorHint.setAttribute("aria-hidden", "true");
     document.body.appendChild(cardCursorHint);
+    let cardCursorLabelTimer = 0;
+    let hoveredCursorImage = null;
     function moveCardCursorHint(event) {
       cardCursorHint.style.left = event.clientX + "px";
       cardCursorHint.style.top = event.clientY + "px";
       cardCursorHint.classList.add("is-visible");
     }
+    function hideCardCursorHint() {
+      window.clearTimeout(cardCursorLabelTimer);
+      cardCursorLabelTimer = 0;
+      hoveredCursorImage = null;
+      cardCursorHint.classList.remove("is-visible", "is-label-visible");
+    }
     rail.addEventListener("pointerover", event => {
       if (isMobile() || !window.matchMedia("(min-width: 901px) and (hover: hover) and (pointer: fine)").matches) return;
       const image = event.target.closest && event.target.closest(".story img.bg");
-      if (image && !layer.classList.contains("is-active")) moveCardCursorHint(event);
+      if (!image || layer.classList.contains("is-active")) return;
+      if (image === hoveredCursorImage) return;
+      window.clearTimeout(cardCursorLabelTimer);
+      hoveredCursorImage = image;
+      cardCursorHint.classList.remove("is-label-visible");
+      moveCardCursorHint(event);
+      cardCursorLabelTimer = window.setTimeout(() => {
+        if (hoveredCursorImage === image && cardCursorHint.classList.contains("is-visible") && !layer.classList.contains("is-active")) {
+          cardCursorHint.classList.add("is-label-visible");
+        }
+      }, 1000);
     });
     rail.addEventListener("pointermove", event => {
       if (!cardCursorHint.classList.contains("is-visible")) return;
       const image = event.target.closest && event.target.closest(".story img.bg");
       if (!image || layer.classList.contains("is-active")) {
-        cardCursorHint.classList.remove("is-visible");
+        hideCardCursorHint();
         return;
+      }
+      if (image !== hoveredCursorImage) {
+        window.clearTimeout(cardCursorLabelTimer);
+        hoveredCursorImage = image;
+        cardCursorHint.classList.remove("is-label-visible");
+        cardCursorLabelTimer = window.setTimeout(() => {
+          if (hoveredCursorImage === image && cardCursorHint.classList.contains("is-visible") && !layer.classList.contains("is-active")) {
+            cardCursorHint.classList.add("is-label-visible");
+          }
+        }, 1000);
       }
       moveCardCursorHint(event);
     });
     rail.addEventListener("pointerout", event => {
       const fromImage = event.target.closest && event.target.closest(".story img.bg");
       const toImage = event.relatedTarget && event.relatedTarget.closest && event.relatedTarget.closest(".story img.bg");
-      if (fromImage && !toImage) cardCursorHint.classList.remove("is-visible");
+      if (fromImage && fromImage !== toImage) hideCardCursorHint();
     });
 
     // Delegate keyboard handling so rebuilt carousel cards remain interactive.
