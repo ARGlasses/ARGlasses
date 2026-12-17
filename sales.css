@@ -521,3 +521,5 @@ html body:has(main#sales-top) #navbar .nav-inner {
     bottom: 43px;
   }
 }
+/* Favicon-blue outline around the Sales page chart visual. */
+.chart-dashboard > .chart-panel{border:1px solid #087db5 !important}
