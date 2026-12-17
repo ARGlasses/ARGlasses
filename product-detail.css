@@ -1122,45 +1122,50 @@ html body .product-viewport .rail > .story > picture > img.bg {
 
 
 
-/* Desktop image affordance: reveal a quiet label when a product photo is hovered. */
+/* Desktop catalogue cursor: the magnifier and hint travel together with the pointer. */
 @media screen and (min-width: 901px) and (hover: hover) and (pointer: fine) {
-  .product-viewport .rail > .story > picture {
-    position: absolute;
-  }
-  .product-viewport .rail > .story > picture::after,
-  .product-viewport .rail > .story:has(> img.bg:hover)::after {
-    content: "View Product Details";
-    position: absolute;
-    z-index: 4;
-    right: 12px;
-    bottom: 12px;
+  .product-viewport .rail > .story img.bg { cursor: none !important; }
+  .product-viewport .rail > .story > picture { cursor: none !important; }
+  .product-card-cursor-hint {
+    position: fixed;
+    z-index: 100010;
+    left: 0;
+    top: 0;
     display: inline-flex;
     align-items: center;
-    padding: 7px 11px;
-    border: 1px solid rgba(255,255,255,.2);
+    gap: 9px;
+    padding: 8px 13px 8px 10px;
+    border: 1px solid rgba(255,255,255,.22);
     border-radius: 999px;
-    background: rgba(13, 35, 51, .86);
+    background: rgba(13,35,51,.94);
     color: #fff;
-    font: 500 10px/1.2 Poppins, system-ui, sans-serif;
-    letter-spacing: .025em;
-    box-shadow: 0 3px 12px rgba(0,0,0,.16);
-    opacity: 0;
-    transform: translateY(4px);
-    pointer-events: none;
-    transition: opacity 180ms ease, transform 180ms ease;
+    font: 500 11px/1.2 Poppins, system-ui, sans-serif;
+    letter-spacing: .015em;
     white-space: nowrap;
+    box-shadow: 0 5px 18px rgba(0,0,0,.24);
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(17px, 17px) scale(.96);
+    transition: opacity 100ms ease, transform 100ms ease;
+    will-change: left, top;
   }
-  .product-viewport .rail > .story > picture:hover::after,
-  .product-viewport .rail > .story:has(> img.bg:hover)::after {
+  .product-card-cursor-hint.is-visible {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate(17px, 17px) scale(1);
+  }
+  .product-card-cursor-hint::before {
+    content: "";
+    width: 11px;
+    height: 11px;
+    flex: 0 0 11px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-sizing: border-box;
+    background: transparent;
+    box-shadow: 5px 5px 0 -3px #fff;
+    transform: translate(-1px,-1px);
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .product-viewport .rail > .story > picture::after,
-  .product-viewport .rail > .story:has(> img.bg:hover)::after {
-    transition: none;
-    transform: none;
-  }
+@media (max-width: 900px), (hover: none), (pointer: coarse) {
+  .product-card-cursor-hint { display: none !important; }
 }
