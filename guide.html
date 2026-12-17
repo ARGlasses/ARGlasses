@@ -390,7 +390,27 @@ body.guide-page #navbar .hamburger span {
 
     /* Favicon-blue outline for the five main Guide page tiles */
     section.guide-tiles > article.guide-card{border:1px solid #087db5 !important}
-  </style>
+  
+
+/* Place the larger brand mark in the open right-hand side of the lead AR tile. */
+.guide-page .guide-tiles > .guide-ar-card { position: relative !important; }
+.guide-page .guide-tiles > .guide-ar-card ul { max-width: 68% !important; }
+.guide-page .guide-tiles > .guide-ar-card .guide-ar-mark {
+  position: absolute !important;
+  display: block !important;
+  width: clamp(112px, 12vw, 152px) !important;
+  height: auto !important;
+  object-fit: contain;
+  right: clamp(2rem, 8vw, 7rem) !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+@media (max-width: 700px) {
+  .guide-page .guide-tiles > .guide-ar-card ul { max-width: none !important; }
+  .guide-page .guide-tiles > .guide-ar-card .guide-ar-mark { display: none !important; }
+}
+
+</style>
   <script src="./header.js?v=6" defer></script>
 <script type="application/ld+json">
 {
@@ -459,20 +479,3 @@ body.guide-page #navbar .hamburger span {
   <script src="cookie-consent.js" defer></script>
 </body>
 </html>
-
-/* Use the open space in the lead AR tile for a larger, crisp brand mark. */
-.guide-page .guide-tiles > .guide-ar-card { position: relative; }
-.guide-page .guide-tiles > .guide-ar-card ul { max-width: 72%; }
-.guide-page .guide-ar-mark {
-  position: absolute;
-  width: clamp(112px, 12vw, 152px);
-  height: auto;
-  object-fit: contain;
-  right: clamp(2rem, 8vw, 7rem);
-  top: 50%;
-  transform: translateY(-50%);
-}
-@media (max-width: 700px) {
-  .guide-page .guide-tiles > .guide-ar-card ul { max-width: none; }
-  .guide-page .guide-ar-mark { display: none; }
-}
