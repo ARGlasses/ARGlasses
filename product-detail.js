@@ -651,7 +651,7 @@
         if (hoveredCursorImage === image && cardCursorHint.classList.contains("is-visible") && !layer.classList.contains("is-active")) {
           cardCursorHint.classList.add("is-label-visible");
         }
-      }, 1000);
+      }, 500);
     });
     rail.addEventListener("pointermove", event => {
       if (!cardCursorHint.classList.contains("is-visible")) return;
@@ -668,7 +668,7 @@
           if (hoveredCursorImage === image && cardCursorHint.classList.contains("is-visible") && !layer.classList.contains("is-active")) {
             cardCursorHint.classList.add("is-label-visible");
           }
-        }, 1000);
+        }, 500);
       }
       moveCardCursorHint(event);
     });
