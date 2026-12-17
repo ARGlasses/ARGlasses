@@ -176,7 +176,7 @@ body.news-hub .hub-topic p {
   color:#607584 !important;
 }
 body.news-hub .hub-card {
-  border-color:#075b91 !important;
+  border-color:#dce7ec !important;
   box-shadow:0 5px 18px rgba(25,67,89,.04);
 }
 body.news-hub .hub-card h3 { color:#18384d !important; }
@@ -299,7 +299,7 @@ html body.news-article .story-body section {
 
 html body.news-article .story-body section:first-child {
   padding-top:1.65rem;
-  border-top:1px solid #075b91;
+  border-top:1px solid #e1ebef;
 }
 
 html body.news-article .article-hero-image,
@@ -486,4 +486,10 @@ body.news-hub .professional-footer .footer-logo-group h4,
 body.news-article .professional-footer .footer-logo-group h4 {
   color: #1f1f1f !important;
   font-weight: 500 !important;
+}
+
+
+/* News hub: use the favicon blue only on the ten featured article card borders. */
+body.news-hub .latest-card {
+  border-color:#075b91 !important;
 }
