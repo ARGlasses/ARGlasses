@@ -5,7 +5,7 @@
   const css = [
     '#arg-assistant-launch{position:fixed!important;left:auto!important;right:22px!important;top:auto!important;bottom:22px!important;z-index:2147483000!important;width:58px!important;min-width:58px!important;max-width:58px!important;height:58px!important;min-height:58px!important;max-height:58px!important;flex:0 0 58px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important;box-sizing:border-box!important;border:0;border-radius:50%!important;background:#075b91;color:#fff;padding:0!important;font:600 13px/1.2 Poppins,system-ui,sans-serif;box-shadow:0 8px 28px rgba(4,42,70,.25);cursor:pointer;visibility:visible!important;opacity:1!important}',
     '#arg-assistant-launch:hover{background:#064773;transform:translateY(-1px)}',
-    '#arg-contact-wrap{position:fixed!important;left:22px!important;right:auto!important;top:auto!important;bottom:22px!important;z-index:2147483000!important;display:block!important}#arg-contact-link{position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-width:126px!important;height:58px!important;margin:0!important;padding:0 20px!important;border:0!important;border-radius:999px!important;background:#075b91!important;color:#fff!important;font:600 13px/1.2 Poppins,system-ui,sans-serif!important;text-decoration:none!important;white-space:nowrap!important;box-shadow:0 8px 28px rgba(4,42,70,.25)!important;cursor:pointer!important}#arg-contact-link:hover{background:#064773!important;transform:translateY(-1px)}#arg-contact-link:focus-visible{outline:3px solid rgba(7,91,145,.35);outline-offset:3px}#arg-contact-dismiss{position:absolute!important;top:-7px!important;right:-7px!important;display:flex!important;align-items:center!important;justify-content:center!important;width:21px!important;height:21px!important;min-width:21px!important;min-height:21px!important;margin:0!important;padding:0!important;border:1px solid #fff!important;border-radius:50%!important;background:#263746!important;color:#fff!important;font-size:0!important;box-shadow:0 2px 7px rgba(0,0,0,.25)!important;cursor:pointer!important}#arg-contact-dismiss:before,#arg-contact-dismiss:after{content:"";position:absolute;width:10px;height:1.5px;background:#fff;border-radius:0;transform:rotate(45deg)}#arg-contact-dismiss:after{transform:rotate(-45deg)}#arg-contact-dismiss:hover{background:#064773!important}','#arg-assistant-launch svg{display:block;width:29px;height:29px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}',
+    '#arg-contact-wrap{position:fixed!important;left:22px!important;right:auto!important;top:auto!important;bottom:22px!important;z-index:2147483000!important;display:block!important}#arg-contact-wrap.arg-contact-enter{transform:translateX(calc(-100% - 30px));opacity:0;visibility:hidden;transition:transform .7s ease,opacity .7s ease,visibility 0s linear .7s}#arg-contact-wrap.arg-contact-enter.arg-contact-visible{transform:translateX(0);opacity:1;visibility:visible;transition:transform .7s ease,opacity .7s ease,visibility 0s}#arg-contact-link{position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-width:126px!important;height:58px!important;margin:0!important;padding:0 20px!important;border:0!important;border-radius:999px!important;background:#075b91!important;color:#fff!important;font:600 13px/1.2 Poppins,system-ui,sans-serif!important;text-decoration:none!important;white-space:nowrap!important;box-shadow:0 8px 28px rgba(4,42,70,.25)!important;cursor:pointer!important}#arg-contact-link:hover{background:#064773!important;transform:translateY(-1px)}#arg-contact-link:focus-visible{outline:3px solid rgba(7,91,145,.35);outline-offset:3px}#arg-contact-dismiss{position:absolute!important;top:-7px!important;right:-7px!important;display:flex!important;align-items:center!important;justify-content:center!important;width:21px!important;height:21px!important;min-width:21px!important;min-height:21px!important;margin:0!important;padding:0!important;border:1px solid #fff!important;border-radius:50%!important;background:#263746!important;color:#fff!important;font-size:0!important;box-shadow:0 2px 7px rgba(0,0,0,.25)!important;cursor:pointer!important}#arg-contact-dismiss:before,#arg-contact-dismiss:after{content:"";position:absolute;width:10px;height:1.5px;background:#fff;border-radius:0;transform:rotate(45deg)}#arg-contact-dismiss:after{transform:rotate(-45deg)}#arg-contact-dismiss:hover{background:#064773!important}','#arg-assistant-launch svg{display:block;width:29px;height:29px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}',
     '#arg-assistant-panel{position:fixed;right:22px;bottom:82px;z-index:2147483000;width:min(340px,calc(100vw - 28px));height:min(590px,calc(100svh - 115px));display:none;flex-direction:column;background:#fff;border:1px solid #d8e1e9;border-radius:18px;box-shadow:0 18px 60px rgba(12,38,60,.24);overflow:hidden;font-family:Poppins,system-ui,sans-serif;color:#182636}',
     '#arg-assistant-panel.open{display:flex}',
     '#arg-assistant-panel *{box-sizing:border-box}',
@@ -89,6 +89,9 @@
     if (!document.getElementById('arg-contact-wrap')) {
       const wrap = document.createElement('div');
       wrap.id = 'arg-contact-wrap';
+      const pagePath = window.location.pathname.toLowerCase();
+      const isHomePage = pagePath === '/' || pagePath.endsWith('/index.html');
+      if (isHomePage) wrap.classList.add('arg-contact-enter');
       const contact = document.createElement('a');
       contact.id = 'arg-contact-link';
       contact.href = '/contact.html';
@@ -110,6 +113,13 @@
         if (sessionStorage.getItem('argContactButtonDismissed') === '1') wrap.hidden = true;
       } catch (_) {}
       document.body.appendChild(wrap);
+      if (isHomePage && !wrap.hidden) {
+        const revealContact = () => window.setTimeout(() => wrap.classList.add('arg-contact-visible'), 6000);
+        if (document.readyState === 'complete') revealContact();
+        else window.addEventListener('load', revealContact, { once: true });
+      } else if (!isHomePage) {
+        wrap.classList.add('arg-contact-visible');
+      }
     }
   }
   mount();
