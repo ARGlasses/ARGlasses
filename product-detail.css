@@ -1122,49 +1122,79 @@ html body .product-viewport .rail > .story > picture > img.bg {
 
 
 
-/* Desktop catalogue cursor: the magnifier and hint travel together with the pointer. */
+/* Desktop catalogue cursor: standalone magnifier with a separate lower-right hint bubble. */
 @media screen and (min-width: 901px) and (hover: hover) and (pointer: fine) {
-  .product-viewport .rail > .story img.bg { cursor: none !important; }
+  .product-viewport .rail > .story img.bg,
   .product-viewport .rail > .story > picture { cursor: none !important; }
+
   .product-card-cursor-hint {
     position: fixed;
     z-index: 100010;
     left: 0;
     top: 0;
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 11px 9px;
-    border: 1px solid rgba(255,255,255,.22);
-    border-radius: 999px;
-    background: rgba(13,35,51,.94);
-    color: #fff;
-    font: 500 11px/1.2 Poppins, system-ui, sans-serif;
-    letter-spacing: .015em;
-    white-space: nowrap;
-    box-shadow: 0 5px 18px rgba(0,0,0,.24);
+    width: 0;
+    height: 0;
     pointer-events: none;
     opacity: 0;
-    transform: translate(10px, 25px) scale(.96);
-    transition: opacity 100ms ease, transform 100ms ease;
+    transform: translate(0, 0);
+    transition: opacity 100ms ease;
     will-change: left, top;
   }
-  .product-card-cursor-hint.is-visible {
-    opacity: 1;
-    transform: translate(10px, 25px) scale(1);
-  }
+  .product-card-cursor-hint.is-visible { opacity: 1; }
+
+  /* The magnifier is the cursor itself, independent of the text bubble. */
   .product-card-cursor-hint::before {
     content: "";
-    width: 13px;
-    height: 13px;
-    flex: 0 0 13px;
-    border: 2px solid #fff;
-    border-radius: 50%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 16px;
+    height: 16px;
     box-sizing: border-box;
-    background: transparent;
-    box-shadow: 5px 5px 0 -3px #fff;
-    transform: translate(-1px,-1px);
+    border: 2px solid #102f43;
+    border-radius: 50%;
+    background: rgba(255,255,255,.94);
+    box-shadow: 0 1px 4px rgba(0,0,0,.3);
+  }
+  .product-card-cursor-hint::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    width: 8px;
+    height: 2px;
+    border-radius: 2px;
+    background: #102f43;
+    box-shadow: 0 1px 3px rgba(0,0,0,.22);
+    transform: rotate(45deg);
+    transform-origin: left center;
+  }
+  .product-card-cursor-label {
+    position: absolute;
+    left: 25px;
+    top: 22px;
+    display: block;
+    padding: 7px 10px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 8px;
+    background: rgba(13,35,51,.96);
+    color: #fff;
+    font: 500 11px/1.25 Poppins, system-ui, sans-serif;
+    letter-spacing: .01em;
+    white-space: nowrap;
+    box-shadow: 0 5px 18px rgba(0,0,0,.24);
+  }
+  .product-card-cursor-label::before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: 5px;
+    width: 8px;
+    height: 8px;
+    background: rgba(13,35,51,.96);
+    border-left: 1px solid rgba(255,255,255,.25);
+    border-bottom: 1px solid rgba(255,255,255,.25);
+    transform: rotate(45deg);
   }
 }
 @media (max-width: 900px), (hover: none), (pointer: coarse) {
