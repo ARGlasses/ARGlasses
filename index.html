@@ -4661,9 +4661,12 @@
     const duration = 900;
     const began = performance.now();
     transitioning = true;
+    // Progress is stored on the dots container and inherited by whichever dot
+    // becomes active during scrolling. Clear it before the active dot can change,
+    // otherwise the incoming pill briefly renders with the outgoing pill's 100%.
+    updateProgress(0);
 
-    // Keep the completed pill steady while the card moves. Start the next
-    // pill's timer only after the new card is centred and its active dot is in sync.
+    // Start the next pill's timer only after the new card is centred and its active dot is in sync.
     const finishTransition = () => {
       slideFrame = 0;
       transitioning = false;
