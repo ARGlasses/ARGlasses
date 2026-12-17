@@ -105,19 +105,18 @@
       dismiss.setAttribute('title', 'Hide Contact Us button');
       dismiss.addEventListener('click', function () {
         wrap.remove();
-        try { sessionStorage.setItem('argContactButtonDismissed', '1'); } catch (_) {}
       });
       wrap.appendChild(contact);
       wrap.appendChild(dismiss);
-      try {
-        if (sessionStorage.getItem('argContactButtonDismissed') === '1') wrap.hidden = true;
-      } catch (_) {}
       document.body.appendChild(wrap);
-      if (isHomePage && !wrap.hidden) {
-        const revealContact = () => window.setTimeout(() => wrap.classList.add('arg-contact-visible'), 6000);
-        if (document.readyState === 'complete') revealContact();
-        else window.addEventListener('load', revealContact, { once: true });
-      } else if (!isHomePage) {
+      if (isHomePage) {
+        // Start the six-second delay as soon as the element has had a chance to paint.
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            window.setTimeout(() => wrap.classList.add('arg-contact-visible'), 6000);
+          });
+        });
+      } else {
         wrap.classList.add('arg-contact-visible');
       }
     }
