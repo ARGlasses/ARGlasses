@@ -1120,3 +1120,47 @@ html body .product-viewport .rail > .story > picture > img.bg {
   transition: opacity .36s ease !important;
 }
 
+
+
+/* Desktop image affordance: reveal a quiet label when a product photo is hovered. */
+@media screen and (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  .product-viewport .rail > .story > picture {
+    position: absolute;
+  }
+  .product-viewport .rail > .story > picture::after,
+  .product-viewport .rail > .story:has(> img.bg:hover)::after {
+    content: "View Product Details";
+    position: absolute;
+    z-index: 4;
+    right: 12px;
+    bottom: 12px;
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 11px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 999px;
+    background: rgba(13, 35, 51, .86);
+    color: #fff;
+    font: 500 10px/1.2 Poppins, system-ui, sans-serif;
+    letter-spacing: .025em;
+    box-shadow: 0 3px 12px rgba(0,0,0,.16);
+    opacity: 0;
+    transform: translateY(4px);
+    pointer-events: none;
+    transition: opacity 180ms ease, transform 180ms ease;
+    white-space: nowrap;
+  }
+  .product-viewport .rail > .story > picture:hover::after,
+  .product-viewport .rail > .story:has(> img.bg:hover)::after {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-viewport .rail > .story > picture::after,
+  .product-viewport .rail > .story:has(> img.bg:hover)::after {
+    transition: none;
+    transform: none;
+  }
+}
