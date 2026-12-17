@@ -4629,7 +4629,7 @@
   const desktopQuery = window.matchMedia("(min-width: 901px)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const INTERVAL = 4000;
-  let rail, viewport, dotsWrap, timer = 0, raf = 0, slideFrame = 0, logoSpinTimer = 0, startTime = 0, userClicked = false;
+  let rail, viewport, dotsWrap, timer = 0, raf = 0, slideFrame = 0, logoSpinTimer = 0, startTime = 0, userClicked = false, transitioning = false;
   let slides = [], current = 0;
 
   function stop() {
@@ -4638,6 +4638,7 @@
     if (slideFrame) cancelAnimationFrame(slideFrame);
     clearTimeout(logoSpinTimer);
     timer = raf = slideFrame = logoSpinTimer = 0;
+    transitioning = false;
   }
 
   function updateProgress(value) {
@@ -4652,12 +4653,23 @@
   function goTo(index) {
     current = (index + slides.length) % slides.length;
     const slide = slides[current];
+    if (!slide) return;
     if (slideFrame) cancelAnimationFrame(slideFrame);
     const from = rail.scrollLeft;
     const to = slide.offsetLeft - (rail.clientWidth - slide.clientWidth) / 2;
     const distance = to - from;
     const duration = 900;
     const began = performance.now();
+    transitioning = true;
+
+    // Keep the completed pill steady while the card moves. Start the next
+    // pill's timer only after the new card is centred and its active dot is in sync.
+    const finishTransition = () => {
+      slideFrame = 0;
+      transitioning = false;
+      startTime = performance.now();
+      updateProgress(0);
+    };
     const animateSlide = now => {
       const progress = Math.min(1, (now - began) / duration);
       const eased = progress < 0.5
@@ -4665,30 +4677,35 @@
         : 1 - Math.pow(-2 * progress + 2, 3) / 2;
       rail.scrollLeft = from + distance * eased;
       if (progress < 1) slideFrame = requestAnimationFrame(animateSlide);
-      else slideFrame = 0;
+      else finishTransition();
     };
-    if (reducedMotion.matches) rail.scrollLeft = to;
-    else slideFrame = requestAnimationFrame(animateSlide);
-    updateProgress(0);
+    if (reducedMotion.matches) {
+      rail.scrollLeft = to;
+      finishTransition();
+    } else {
+      slideFrame = requestAnimationFrame(animateSlide);
+    }
   }
 
   function tick(now) {
     if (!allowed()) { stop(); return; }
-    const progress = Math.min((now - startTime) / INTERVAL, 1);
-    updateProgress(progress);
-    if (progress >= 1) {
-      const brandMark = document.querySelector("#navbar .logo img");
-      goTo(current + 1);
-      if (brandMark && !reducedMotion.matches) {
-        brandMark.classList.remove("auto-carousel-logo-spin");
-        void brandMark.offsetWidth;
-        // Start the logo spin halfway through the 900ms slide transition.
-        logoSpinTimer = setTimeout(() => {
-          brandMark.classList.add("auto-carousel-logo-spin");
-          logoSpinTimer = 0;
-        }, 450);
+    if (!transitioning) {
+      const progress = Math.min((now - startTime) / INTERVAL, 1);
+      updateProgress(progress);
+      if (progress >= 1) {
+        updateProgress(1);
+        const brandMark = document.querySelector("#navbar .logo img");
+        goTo(current + 1);
+        if (brandMark && !reducedMotion.matches) {
+          brandMark.classList.remove("auto-carousel-logo-spin");
+          void brandMark.offsetWidth;
+          // Start the logo spin halfway through the 900ms slide transition.
+          logoSpinTimer = setTimeout(() => {
+            brandMark.classList.add("auto-carousel-logo-spin");
+            logoSpinTimer = 0;
+          }, 450);
+        }
       }
-      startTime = now;
     }
     raf = requestAnimationFrame(tick);
   }
