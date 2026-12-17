@@ -1180,7 +1180,7 @@ html body .product-viewport .rail > .story > picture > img.bg {
     padding: 7px 10px;
     border: 1px solid rgba(255,255,255,.25);
     border-radius: 8px;
-    background: rgba(13,35,51,.96);
+    background: #075b91;
     color: #fff;
     font: 500 11px/1.25 Poppins, system-ui, sans-serif;
     letter-spacing: .01em;
@@ -1199,7 +1199,7 @@ html body .product-viewport .rail > .story > picture > img.bg {
     top: 5px;
     width: 8px;
     height: 8px;
-    background: rgba(13,35,51,.96);
+    background: #075b91;
     border-left: 1px solid rgba(255,255,255,.25);
     border-bottom: 1px solid rgba(255,255,255,.25);
     transform: rotate(45deg);
