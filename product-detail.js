@@ -616,6 +616,37 @@
     }
     syncImageAccessibility();
 
+    // Keep the magnifier and its instruction attached to the pointer on catalogue photos.
+    const cardCursorHint = document.createElement("div");
+    cardCursorHint.className = "product-card-cursor-hint";
+    cardCursorHint.textContent = "View Product Details";
+    cardCursorHint.setAttribute("aria-hidden", "true");
+    document.body.appendChild(cardCursorHint);
+    function moveCardCursorHint(event) {
+      cardCursorHint.style.left = event.clientX + "px";
+      cardCursorHint.style.top = event.clientY + "px";
+      cardCursorHint.classList.add("is-visible");
+    }
+    rail.addEventListener("pointerover", event => {
+      if (isMobile() || !window.matchMedia("(min-width: 901px) and (hover: hover) and (pointer: fine)").matches) return;
+      const image = event.target.closest && event.target.closest(".story img.bg");
+      if (image && !layer.classList.contains("is-active")) moveCardCursorHint(event);
+    });
+    rail.addEventListener("pointermove", event => {
+      if (!cardCursorHint.classList.contains("is-visible")) return;
+      const image = event.target.closest && event.target.closest(".story img.bg");
+      if (!image || layer.classList.contains("is-active")) {
+        cardCursorHint.classList.remove("is-visible");
+        return;
+      }
+      moveCardCursorHint(event);
+    });
+    rail.addEventListener("pointerout", event => {
+      const fromImage = event.target.closest && event.target.closest(".story img.bg");
+      const toImage = event.relatedTarget && event.relatedTarget.closest && event.relatedTarget.closest(".story img.bg");
+      if (fromImage && !toImage) cardCursorHint.classList.remove("is-visible");
+    });
+
     // Delegate keyboard handling so rebuilt carousel cards remain interactive.
     rail.addEventListener("keydown", event => {
       const image = event.target.closest && event.target.closest(".story img.bg");
@@ -642,6 +673,7 @@
 
     window.addEventListener("resize", () => {
       hideImageZoom();
+      cardCursorHint.classList.remove("is-visible");
       syncImageAccessibility();
       if (morphImage && layer.classList.contains("is-active")) setImageRect(morphImage, targetImageRect());
     });
