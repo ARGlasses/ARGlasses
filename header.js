@@ -192,7 +192,7 @@
   const isHomepage = currentPath === '/' || currentPath === '/index.html';
   if (isHomepage && !document.querySelector('script[data-arg-assistant]')) {
     const assistantScript = document.createElement('script');
-    assistantScript.src = '/ask-assistant.js?v=7';
+    assistantScript.src = '/ask-assistant.js?v=8';
     assistantScript.defer = true;
     assistantScript.dataset.argAssistant = '1';
     document.head.appendChild(assistantScript);
