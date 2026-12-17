@@ -619,7 +619,10 @@
     // Keep the magnifier and its instruction attached to the pointer on catalogue photos.
     const cardCursorHint = document.createElement("div");
     cardCursorHint.className = "product-card-cursor-hint";
-    cardCursorHint.textContent = "View Product Details";
+    const cardCursorLabel = document.createElement("span");
+    cardCursorLabel.className = "product-card-cursor-label";
+    cardCursorLabel.textContent = "Click to view product details";
+    cardCursorHint.appendChild(cardCursorLabel);
     cardCursorHint.setAttribute("aria-hidden", "true");
     document.body.appendChild(cardCursorHint);
     function moveCardCursorHint(event) {
