@@ -1170,6 +1170,9 @@ html body .product-viewport .rail > .story > picture > img.bg {
     transform-origin: left center;
   }
   .product-card-cursor-label {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 140ms ease, visibility 0s linear 140ms;
     position: absolute;
     left: 25px;
     top: 22px;
@@ -1183,6 +1186,11 @@ html body .product-viewport .rail > .story > picture > img.bg {
     letter-spacing: .01em;
     white-space: nowrap;
     box-shadow: 0 5px 18px rgba(0,0,0,.24);
+  }
+  .product-card-cursor-hint.is-label-visible .product-card-cursor-label {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 140ms ease, visibility 0s;
   }
   .product-card-cursor-label::before {
     content: "";
