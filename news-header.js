@@ -70,7 +70,7 @@
   const isHomepage = location.pathname === '/' || location.pathname === '/index.html';
   if (isHomepage && !document.querySelector('script[data-arg-assistant]')) {
     const assistantScript = document.createElement('script');
-    assistantScript.src = '/ask-assistant.js?v=2';
+    assistantScript.src = '/ask-assistant.js?v=3';
     assistantScript.defer = true;
     assistantScript.dataset.argAssistant = '1';
     document.head.appendChild(assistantScript);
