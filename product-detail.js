@@ -387,6 +387,23 @@
       originImageRect = startRect;
       setImageRect(morphImage, startRect);
       layer.appendChild(morphImage);
+      // Keep the detail hero on this exact product if any remote image fails.
+      // Retry only this product's declared fallback/gallery assets; never substitute another model.
+      const imageCandidates = [image.dataset.fallbackSrc, ...(extraProductImages[card.dataset.productId] || [])].filter(Boolean);
+      const attemptedImageUrls = new Set([morphImage.src]);
+      morphImage.addEventListener("error", () => {
+        const next = imageCandidates.find(src => {
+          const normalized = new URL(src, document.baseURI).href;
+          if (attemptedImageUrls.has(normalized)) return false;
+          attemptedImageUrls.add(normalized);
+          return true;
+        });
+        if (next) {
+          morphImage.src = next;
+        } else {
+          morphImage.style.opacity = "0";
+        }
+      });
 
       if (zoomLens) zoomLens.remove();
       zoomLens = document.createElement("div");
