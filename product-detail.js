@@ -378,7 +378,9 @@
       activeUrlProduct = card.dataset.productId || "";
       if (!fromHistory && activeUrlProduct) {
         const url = new URL(window.location.href);
-        url.searchParams.set("product", activeUrlProduct);
+        url.pathname = "/products/" + encodeURIComponent(activeUrlProduct);
+        url.search = "";
+        url.hash = "";
         window.history.pushState({ ...(window.history.state || {}), argProductDetail: activeUrlProduct }, "", url);
       }
       renderDetails(card);
@@ -578,7 +580,9 @@
           return;
         }
         const url = new URL(window.location.href);
-        url.searchParams.delete("product");
+        url.pathname = "/";
+        url.search = "";
+        url.hash = "";
         window.history.replaceState(window.history.state, "", url);
       }
       activeUrlProduct = null;
@@ -739,7 +743,9 @@
     closeButton.addEventListener("click", () => closeDetails());
 
     window.addEventListener("popstate", () => {
-      const productId = new URL(window.location.href).searchParams.get("product");
+      const currentUrl = new URL(window.location.href);
+      const productPathMatch = currentUrl.pathname.match(/^\/products\/([^/]+)\/?$/);
+      const productId = productPathMatch ? decodeURIComponent(productPathMatch[1]) : currentUrl.searchParams.get("product");
       if (layer.classList.contains("is-active")) {
         if (productId && selectedCard && selectedCard.dataset.productId === productId) return;
         closeDetails(true);
@@ -751,7 +757,9 @@
     });
 
     // A shared product URL opens the existing detail transition after the catalogue is ready.
-    const initialProductId = new URL(window.location.href).searchParams.get("product");
+    const initialUrl = new URL(window.location.href);
+    const initialProductPath = initialUrl.pathname.match(/^\/products\/([^/]+)\/?$/);
+    const initialProductId = initialProductPath ? decodeURIComponent(initialProductPath[1]) : initialUrl.searchParams.get("product");
     if (initialProductId) {
       const initialCard = Array.from(rail.querySelectorAll(":scope > .story")).find(item => item.dataset.productId === initialProductId);
       if (initialCard) requestAnimationFrame(() => openDetails(initialCard, true));
