@@ -182,7 +182,7 @@
 
   function fieldAnswer(product, query) {
     const checks = [
-      [['price', 'cost', 'how much', '£'], ['priceText', 'price']],
+      [['price', 'cost', 'how much', '$'], ['priceText', 'price']],
       [['weight', 'heavy', 'light'], ['weight']],
       [['resolution', 'pixels', 'display quality'], ['resolution']],
       [['field of view', 'fov', 'viewing angle'], ['fov']],
@@ -208,7 +208,7 @@
 
   let activeCarouselFilter = null;
   function applyCarouselFilter(query, products) {
-    const q = query.toLowerCase().replace(/[^a-z0-9+£. ]/g, ' ').replace(/\s+/g, ' ').trim();
+    const q = query.toLowerCase().replace(/[^a-z0-9+\$. ]/g, ' ').replace(/\s+/g, ' ').trim();
     if (typeof window.__setGalleryAssistantFilter !== 'function') return null;
     const reset = /\b(clear|remove|reset)\b.*\b(filters?|filtering)\b|\b(show|display)\s+(me\s+)?(all|everything)\b|\ball products\b/.test(q);
     if (reset) {
@@ -281,7 +281,7 @@
     ai: /\b(ai|camera|photo|video|assistant|voice|translation|translate|smart|hands free|handsfree|ray ban|rayban)\b/,
     enterprise: /\b(enterprise|industrial|work|business|field|training|safety)\b/,
     lightweight: /\b(light|lightweight|weight|comfortable|comfort|all day|everyday|daily)\b/,
-    budget: /\b(cheap|budget|affordable|price|cost|under|£|\\$|expensive|value)\b/,
+    budget: /\b(cheap|budget|affordable|price|cost|under|\$|expensive|value)\b/,
     latest: /\b(latest|newest|new|2026|upcoming|launch|released|release|roadmap|future|news|update)\b/,
     guide: /\b(guide|explain|how|technology|optics|waveguide|microled|micro oled|fov|field of view|tracking|prescription|lens|compatibility|phone|android|iphone|battery)\b/
   };
@@ -296,7 +296,7 @@
   function norm(value) {
     return String(value || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
       .replace(/\b(ray\s*ban)\b/g,'rayban').replace(/\b(x real)\b/g,'xreal')
-      .replace(/[^a-z0-9£$+ ]/g,' ').replace(/\s+/g,' ').trim();
+      .replace(/[^a-z0-9\$+ ]/g,' ').replace(/\s+/g,' ').trim();
   }
   function topicScore(product, query) {
     const q=norm(query), hay=norm([product.brand,product.name,product.category,product.summary,product.overview,
