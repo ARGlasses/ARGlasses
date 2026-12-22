@@ -1,0 +1,3 @@
+[build]
+  command = "node scripts/generate-product-pages.mjs"
+  publish = "."
