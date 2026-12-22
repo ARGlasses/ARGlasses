@@ -5178,4 +5178,21 @@ body.comparison-page #navbar .logo img.auto-carousel-logo-spin {
 })();
 </script>
 
+
+  <style id="homepage-gutter-controls-lower-v1">
+    /* Keep the reset control clear of the always-visible company list. */
+    @media screen and (min-width: 901px) {
+      html body .product-viewport .manufacturer-filter .manufacturer-clear {
+        margin-top: 42px !important;
+        position: relative !important;
+        z-index: 91 !important;
+      }
+      /* Lower both carousel navigation arrows to make room for the taller gutter selector. */
+      html body .product-viewport > .arrow {
+        top: calc(50% + 42px) !important;
+        transform: translateY(-50%) !important;
+      }
+    }
+  </style>
+
 </body></html>
