@@ -2964,13 +2964,17 @@
         if (/entertainment|video/.test(text)) return "Video & entertainment";
         return "Everyday smart glasses";
       };
+      const formatUSD = value => "$" + Number(value).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       const makePrice = product => {
+        if (product.price != null && Number.isFinite(Number(product.price))) return formatUSD(product.price);
         const raw = String(product.priceText || "").trim();
-        if (raw) return raw;
-        if (product.price != null && Number.isFinite(Number(product.price))) {
-          return "$" + Number(product.price).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        }
-        return "US price unavailable";
+        if (/historical|launch price|no longer for sale|legacy model|price unavailable|could not be verified|not verified|does not publish|contact .*pricing|unavailable/i.test(raw)) return "Unavailable";
+        const amounts = [...raw.matchAll(/\$\s*([\d,]+(?:\.\d{1,2})?)(?:\s*[–-]\s*\$?\s*([\d,]+(?:\.\d{1,2})?))?/g)];
+        if (!amounts.length) return "Unavailable";
+        return amounts.map(match => {
+          const first = formatUSD(Number(match[1].replace(/,/g, "")));
+          return match[2] ? first + "–" + formatUSD(Number(match[2].replace(/,/g, ""))) : first;
+        }).join(" · ");
       };
       document.querySelectorAll(".product-viewport .product-card[data-product-id]").forEach(card => {
         const product = byId.get(card.dataset.productId);
@@ -2997,7 +3001,7 @@
         specs.forEach(([className, label, value]) => {
           const line = document.createElement("span");
           line.className = className;
-          line.textContent = "• " + label + ": " + value;
+          line.textContent = key === "price" ? value : "• " + label + ": " + value;
           teaser.appendChild(line);
         });
         teaser.setAttribute("aria-label", specs.map(([, label, value]) => label + ": " + value).join(". "));
