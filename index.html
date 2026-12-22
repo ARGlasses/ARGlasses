@@ -2966,7 +2966,7 @@
       };
       const makePrice = product => {
         const raw = String(product.priceText || "").trim();
-        const approximateNote = /approx\\. USD equivalent/i.test(raw) ? " · approx." : "";
+        const approximateNote = /approx\. USD equivalent/i.test(raw) ? " · approx." : "";
         const stockNote = /(check stock|out of stock|availability restricted|register for stock notification|backordered)/i.test(raw)
           ? " · check availability" : "";
         const usdMatch = raw.match(/\$\s?([\d,]+(?:\.\d{2})?)/);
