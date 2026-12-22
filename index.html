@@ -2998,7 +2998,7 @@
           ["spec-line", "Rx", shortCapability("prescription", clean(product.prescription) || "Not stated"), "prescription"]
         ];
         teaser.textContent = "";
-        specs.forEach(([className, label, value]) => {
+        specs.forEach(([className, label, value, key]) => {
           const line = document.createElement("span");
           line.className = className;
           line.textContent = key === "price" ? value : "• " + label + ": " + value;
