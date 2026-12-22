@@ -5349,73 +5349,7 @@ body.comparison-page #navbar .logo img.auto-carousel-logo-spin {
   }
 </style>
 
-<script id="arglasses-product-image-recovery-v1">
-(function () {
-  "use strict";
-  var fallbackByBrand = [
-    [/Ray-Ban|Meta|Oakley/i, "/images/metaglasses2.webp"],
-    [/RayNeo/i, "/images/rayneo2.webp"],
-    [/Vuzix/i, "/images/vuzix3.webp"],
-    [/Rokid/i, "/images/rokid2.webp"],
-    [/VITURE/i, "/images/viture.webp"],
-    [/XREAL|ASUS ROG XREAL/i, "/images/xreal.webp"],
-    [/Magic Leap/i, "/images/magicleap.webp"],
-    [/Apple Vision/i, "/images/visionpro2.webp"],
-    [/RealWear/i, "/images/realwear.webp"],
-    [/Snap Specs/i, "/images/snap.webp"],
-    [/Google|Samsung|Warby Parker/i, "/images/google.webp"]
-  ];
-  var universalFallback = "/images/ar-glasses.png";
-  function recover(img) {
-    if (!img || img.dataset.imageRecoveryTried === "universal") return;
-    var label = (img.getAttribute("alt") || "") + " " + (img.closest(".product-card")?.dataset.brand || "");
-    var match = fallbackByBrand.find(function (entry) { return entry[0].test(label); });
-    var brandFallback = match ? match[1] : universalFallback;
-    if (img.dataset.imageRecoveryTried !== "brand" && brandFallback !== universalFallback) {
-      img.dataset.imageRecoveryTried = "brand";
-      img.src = brandFallback;
-      return;
-    }
-    img.dataset.imageRecoveryTried = "universal";
-    if (img.src.indexOf(universalFallback) === -1) {
-      img.src = universalFallback;
-      return;
-    }
-    img.hidden = true;
-    var note = img.parentElement && img.parentElement.querySelector(".arg-image-unavailable");
-    if (!note && img.parentElement) {
-      note = document.createElement("span");
-      note.className = "arg-image-unavailable";
-      note.textContent = "Product image temporarily unavailable";
-      note.setAttribute("role", "img");
-      note.setAttribute("aria-label", img.alt || "Product image unavailable");
-      note.style.cssText = "position:absolute;inset:0;display:grid;place-items:center;padding:1rem;text-align:center;color:#65717d;font:500 13px/1.4 system-ui,sans-serif;background:#f5f7f9;z-index:1";
-      img.parentElement.appendChild(note);
-    }
-  }
-  function watch(img) {
-    if (!img || img.dataset.imageRecoveryBound === "true") return;
-    img.dataset.imageRecoveryBound = "true";
-    img.addEventListener("error", function () { recover(img); });
-    if (img.complete && img.naturalWidth === 0) recover(img);
-  }
-  function init() {
-    document.querySelectorAll("#products img.bg, .product-viewport img.bg").forEach(watch);
-    var root = document.querySelector("#products") || document.body;
-    new MutationObserver(function (records) {
-      records.forEach(function (record) {
-        record.addedNodes.forEach(function (node) {
-          if (node.nodeType !== 1) return;
-          if (node.matches && node.matches("img.bg")) watch(node);
-          if (node.querySelectorAll) node.querySelectorAll("img.bg").forEach(watch);
-        });
-      });
-    }).observe(root, { childList: true, subtree: true });
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
-  else init();
-})();
-</script>
+
 </body></html>
 
 
