@@ -113,7 +113,7 @@
         // Start the six-second delay as soon as the element has had a chance to paint.
         window.requestAnimationFrame(() => {
           window.requestAnimationFrame(() => {
-            window.setTimeout(() => wrap.classList.add('arg-contact-visible'), 6000);
+            window.setTimeout(() => wrap.classList.add('arg-contact-visible'), 10000);
           });
         });
       } else {
