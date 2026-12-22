@@ -63,6 +63,7 @@
     const specs = layer.querySelector(".product-detail-specs");
     const visual = layer.querySelector(".product-detail-visual");
     let selectedCard = null;
+    let activeUrlProduct = null;
     let selectedImage = null;
     let morphImage = null;
     let zoomLens = null;
@@ -367,13 +368,19 @@
       });
     }
 
-    function openDetails(card) {
+    function openDetails(card, fromHistory = false) {
       if (closing || layer.classList.contains("is-active")) return;
       cancelGalleryReveal();
       const image = card.querySelector("img.bg");
       if (!image) return;
       selectedCard = card;
       selectedImage = image;
+      activeUrlProduct = card.dataset.productId || "";
+      if (!fromHistory && activeUrlProduct) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("product", activeUrlProduct);
+        window.history.pushState({ ...(window.history.state || {}), argProductDetail: activeUrlProduct }, "", url);
+      }
       renderDetails(card);
       renderImageChoices(card);
       layer.classList.remove("is-image-settled");
@@ -563,8 +570,18 @@
       });
     }
 
-    function closeDetails() {
+    function closeDetails(fromHistory = false) {
       if (!layer.classList.contains("is-active") || closing) return;
+      if (!fromHistory && activeUrlProduct) {
+        if (window.history.state && window.history.state.argProductDetail === activeUrlProduct) {
+          window.history.back();
+          return;
+        }
+        const url = new URL(window.location.href);
+        url.searchParams.delete("product");
+        window.history.replaceState(window.history.state, "", url);
+      }
+      activeUrlProduct = null;
       closing = true;
       if (imageSettleTimer) window.clearTimeout(imageSettleTimer);
       imageSettleTimer = 0;
@@ -719,7 +736,26 @@
       openDetails(image.closest(".story"));
     });
 
-    closeButton.addEventListener("click", closeDetails);
+    closeButton.addEventListener("click", () => closeDetails());
+
+    window.addEventListener("popstate", () => {
+      const productId = new URL(window.location.href).searchParams.get("product");
+      if (layer.classList.contains("is-active")) {
+        if (productId && selectedCard && selectedCard.dataset.productId === productId) return;
+        closeDetails(true);
+      }
+      if (productId) {
+        const card = Array.from(rail.querySelectorAll(":scope > .story")).find(item => item.dataset.productId === productId);
+        if (card) openDetails(card, true);
+      }
+    });
+
+    // A shared product URL opens the existing detail transition after the catalogue is ready.
+    const initialProductId = new URL(window.location.href).searchParams.get("product");
+    if (initialProductId) {
+      const initialCard = Array.from(rail.querySelectorAll(":scope > .story")).find(item => item.dataset.productId === initialProductId);
+      if (initialCard) requestAnimationFrame(() => openDetails(initialCard, true));
+    }
     layer.addEventListener("click", event => {
       if (event.target === layer || event.target === visual || event.target === content || event.target.classList.contains("product-detail-backdrop")) closeDetails();
     });
