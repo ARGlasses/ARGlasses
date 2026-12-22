@@ -2966,16 +2966,21 @@
       };
       const makePrice = product => {
         const raw = String(product.priceText || "").trim();
+        const stockNote = /(check stock status|out of stock|availability restricted|register for stock notification)/i.test(raw)
+          ? " · check stock" : "";
+        // Prices stay in the currency/market where they were actually verified.
+        // Never relabel a UK GBP amount as USD or imply that a US price is UK-specific.
+        const usdMatch = raw.match(/US\$\s?([\d,]+(?:\.\d{2})?)/i);
+        if (usdMatch) return "US$" + usdMatch[1] + " · US price" + stockNote;
+        const gbpMatch = raw.match(/£\s?([\d,]+(?:\.\d{2})?)/);
+        if (gbpMatch) return "UK: £" + gbpMatch[1] + stockNote;
         if (product.price != null && Number.isFinite(Number(product.price))) {
-          return "£" + Number(product.price).toLocaleString("en-GB") +
-            (/(check stock status|out of stock|availability restricted|register for stock notification)/i.test(raw) ? " · check stock" : "");
+          return "UK: £" + Number(product.price).toLocaleString("en-GB") + stockNote;
         }
-        if (/US\$([\d,]+)/.test(raw)) return "US$" + raw.match(/US\$([\d,]+)/)[1] + " · UK TBC";
-        if (/£\s?[\d,]+(?:\.\d{2})?/.test(raw)) return raw.match(/£\s?[\d,]+(?:\.\d{2})?/)[0].replace(/\s/g, "") + " · check price";
-        if (/business|enterprise|channel/i.test(raw)) return "Business pricing";
-        if (/announced|not confirmed|not disclosed/i.test(raw)) return "Price TBC";
-        if (/check|regional|UK price|store/i.test(raw)) return "UK price TBC";
-        return "Not listed";
+        if (/business|enterprise|channel/i.test(raw)) return "Business pricing varies by region";
+        if (/announced|not confirmed|not disclosed/i.test(raw)) return "Regional pricing not confirmed";
+        if (/check|regional|UK price|UK store|store/i.test(raw)) return "Check local store";
+        return "Price not listed";
       };
       document.querySelectorAll(".product-viewport .product-card[data-product-id]").forEach(card => {
         const product = byId.get(card.dataset.productId);
