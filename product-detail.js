@@ -10,6 +10,14 @@
     const products = Array.isArray(window.ARG_PRODUCTS) ? window.ARG_PRODUCTS : [];
     const productsById = new Map(products.map(product => [product.id, product]));
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const faviconLink = document.querySelector('link[rel~="icon"]');
+    const originalFaviconHref = faviconLink && faviconLink.getAttribute("href");
+    function setProductFaviconSpinning(active) {
+      if (!faviconLink || !originalFaviconHref) return;
+      faviconLink.setAttribute("href", active && !reducedMotion.matches
+        ? "/images/favicon-spin.svg"
+        : originalFaviconHref);
+    }
     const isMobile = () => window.matchMedia("(max-width: 700px)").matches;
     const motionTime = () => reducedMotion.matches ? 40 : 980;
     const known = value => {
@@ -375,6 +383,7 @@
       if (!image) return;
       selectedCard = card;
       selectedImage = image;
+      setProductFaviconSpinning(true);
       activeUrlProduct = card.dataset.productId || "";
       if (!fromHistory && activeUrlProduct) {
         const url = new URL(window.location.href);
@@ -455,6 +464,7 @@
       thumbnailTray.replaceChildren();
       layer.classList.remove("is-active", "is-closing");
       layer.setAttribute("aria-hidden", "true");
+      setProductFaviconSpinning(false);
       if (morphImage) morphImage.remove();
       morphImage = null;
       if (zoomLens) zoomLens.remove();
@@ -786,6 +796,7 @@
       if (morphImage && layer.classList.contains("is-active")) setImageRect(morphImage, targetImageRect());
     });
     window.addEventListener("pagehide", () => {
+      setProductFaviconSpinning(false);
       if (closeTimer) window.clearTimeout(closeTimer);
       if (returnPreviewTimer) window.clearTimeout(returnPreviewTimer);
       if (imageSettleTimer) window.clearTimeout(imageSettleTimer);
