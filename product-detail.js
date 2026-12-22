@@ -24,7 +24,7 @@
       enterprise: "Enterprise AR"
     };
     const sections = [
-      { title: "Overview", fields: [["Price / availability", "priceText"]] },
+      { title: "Overview", fields: [["Price / availability", "priceText"], ["US price source", "priceSource"], ["Price checked", "priceCheckedAt"]] },
       { title: "Display & optics", fields: [["Display technology", "display"], ["Resolution", "resolution"], ["Field of view", "fov"], ["Refresh rate", "refresh"], ["Brightness", "brightness"]] },
       { title: "Tracking & sensors", fields: [["Tracking", "tracking"]] },
       { title: "Cameras & audio", fields: [["Camera", "camera"], ["Audio", "audio"]] },
@@ -103,7 +103,16 @@
         name.textContent = label;
         const value = document.createElement("span");
         value.className = "product-detail-spec-value";
-        value.textContent = String(product[key]).trim();
+        if (key === "priceSource") {
+          const link = document.createElement("a");
+          link.href = String(product[key]).trim();
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Open US manufacturer / store page";
+          value.appendChild(link);
+        } else {
+          value.textContent = String(product[key]).trim();
+        }
         row.append(name, value);
         sectionElement.appendChild(row);
       });
@@ -135,7 +144,7 @@
       "viture-luma-ultra": ["https://cdn.shopify.com/s/files/1/0762/8760/7065/files/P6S_16.jpg?v=1762503453", "https://www.viture.com/_next/image?q=90&url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0762%2F8760%2F7065%2Ffiles%2FP6C_01_0bfbcccb-1195-4569-bb18-be9ef72fcf7c.jpg%3Fv%3D1761020832&w=3840"],
       "rog-xreal-r1": ["https://prcdn.freetls.fastly.net/release_image/70978/276/70978-276-ea5b84ddd303144d25424baa903335fe-1920x1280.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950", "https://mma.prnewswire.com/media/2854635/XREAL__ROG_XREAL_R1_AR_Gaming_Glasses.jpg?p=twitter"],
       "rokid-ai-style": ["https://gizmodo.com/app/uploads/2025/12/Rokid-Ai-Glasses-Style-1-960x648.jpg", "https://global.rokid.com/cdn/shop/files/001_4.jpg?v=1768896250&width=533", "https://bigmag.ua/image/cache/catalog/image/Product/Smart%20glasses/Rokid%20AI%20Glasses%20Style/1-2000x2000.jpg"],
-      "rayban-meta-gen2": ["https://www.abbotoptical.com/cdn/shop/files/0RW4006__601_71__P21__shad__qt_1280x640.png?v=1743624799", "https://www.shadestation.co.uk/media/thumbs/920x920/media/product_images/ray-ban-sunglasses-RW4012-601SSB-Cfw920fh920.png"],
+      "rayban-meta-gen2": ["https://www.abbotoptical.com/cdn/shop/files/0RW4006__601_71__P21__shad__qt_1280x640.png?v=1743624799"],
       "rayban-meta-gen3": ["https://images2.ray-ban.com/prod-onecp-record-files/pieyewear/376018dd-5ec1-4bee-9875-b475007820b9/0RW4011__601S1M__P21__shad__al31.png?bgc=%23f2f2f2&impolicy=RB_Product_clone&width=720", "https://cdn.prod.website-files.com/6a6047da360d49e73ae73b1d/6ab47d7dbeb68199ac8ddbb9_6ab47cd9f376968df63f1166_company-ray-ban-meta-gen3-wayfarer.webp"],
       "google-samsung-intelligent-eyewear": ["https://img.republicworld.com/all_images/2026/05/google-1779268857346-1280x720.webp", "https://pbs.twimg.com/media/HItnZRua0AADhmk.jpg"],
       "vuzix-z100": ["https://cdn.document360.io/145d3e98-f261-4647-862d-3fcef675637b/Images/Documentation/Z100.jpg", "https://www.notebookcheck.org/fileadmin/Notebooks/News/_nc4/2024-01-11-Vuzix-Z100-b.jpg"],
