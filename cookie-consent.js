@@ -41,7 +41,7 @@
           '<ul class="cookie-benefits">' +
             '<li>Remember your privacy preference on this device.</li>' +
             '<li>Support the core features of this website.</li>' +
-            '<li>Load external resources such as fonts and map data.</li>' +
+            '<li>Load external resources such as web fonts and stylesheets.</li>' +
             '<li>Receive messages submitted through our contact form.</li>' +
           '</ul>' +
           '<p class="cookie-choice-hint">We do not currently use analytics or advertising trackers on this website.</p>' +
