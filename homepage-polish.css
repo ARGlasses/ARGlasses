@@ -68,22 +68,22 @@ body.comparison-page .catalogue-title h1 {
 }
 
 
-/* Place the complete manufacturer filter panel in the right gutter.
-   Position the panel, not an individual button, so it remains inside the viewport.
-   Mirror the dropdown anchor so its menu opens inward from the right edge. */
+/* Anchor the manufacturer controls inside the visible right gutter.
+   Use an inset from the viewport edge; negative offsets push the panel off-canvas. */
 @media screen and (min-width: 901px) {
-  body.comparison-page #products.product-viewport .manufacturer-filter {
+  html body.comparison-page #products.product-viewport .manufacturer-filter {
     left: auto !important;
-    right: calc(-10vw + 24px) !important;
+    right: clamp(16px, 2.5vw, 36px) !important;
   }
 
-  body.comparison-page #products.product-viewport .manufacturer-filter .manufacturer-clear {
+  html body.comparison-page #products.product-viewport .manufacturer-filter .manufacturer-clear {
     position: static !important;
     left: auto !important;
   }
 
-  body.comparison-page #products.product-viewport .manufacturer-filter .manufacturer-options {
+  html body.comparison-page #products.product-viewport .manufacturer-filter .manufacturer-options {
     left: auto !important;
-    right: calc(10vw + 24px) !important;
+    right: 0 !important;
+    max-width: min(820px, calc(100vw - 32px)) !important;
   }
 }
