@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 40 40" width="40" height="40">
-  <g>
-    <image href="/images/logo40x40.webp" xlink:href="/images/logo40x40.webp" x="0" y="0" width="40" height="40" preserveAspectRatio="xMidYMid meet"/>
-    <animateTransform attributeName="transform" type="rotate" from="0 20 20" to="360 20 20" dur="1.2s" repeatCount="indefinite"/>
-  </g>
-</svg>
