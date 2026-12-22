@@ -36,12 +36,8 @@
   }
   function numericPrice(p) { return Number.isFinite(p.price) && p.price >= 0 ? p.price : null; }
   function sortablePriceUSD(p) {
-    const storedUSD = numericPrice(p);
-    if (storedUSD !== null) return storedUSD;
-    const text = String(p.priceText || "");
-    const usd = text.match(/\$\s*([\d,]+(?:\.\d+)?)/);
-    if (usd) return Number(usd[1].replace(/,/g, ""));
-    return null;
+    // Only use a verified USD numeric field; never infer a price from descriptive text.
+    return numericPrice(p);
   }
   function useScore(p, use) {
     if (use === "all" || !useCases[use]) return 0;
