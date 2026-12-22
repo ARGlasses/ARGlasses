@@ -4854,7 +4854,7 @@
     body.comparison-page #products.product-viewport > .manufacturer-filter {
       left: calc(-10vw + 24px) !important;
       right: auto !important;
-      top: 12% !important;
+      top: calc(12% - 130px) !important;
       width: clamp(76px, 7.5vw, 145px) !important;
       transform: none !important;
     }
@@ -5285,11 +5285,11 @@ body.comparison-page #navbar .logo img.auto-carousel-logo-spin {
 </body></html>
 
 
-<style id="homepage-brand-filter-final-position-v2">
-  /* Final override: the later always-visible rule sets top:12%, so apply the intended lift here. */
+<style id="homepage-brand-filter-final-position-v3">
+  /* Keep the Brand filter aligned with the controlling homepage position rule. */
   @media screen and (min-width: 901px) {
     body.comparison-page #products.product-viewport > .manufacturer-filter {
-      top: calc(12% - 156px) !important;
+      top: calc(12% - 130px) !important;
     }
   }
 </style>
