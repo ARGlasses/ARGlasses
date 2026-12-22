@@ -1259,7 +1259,32 @@
   }
 </style>
 
-  </head>
+  
+  <style id="homepage-company-checkbox-list-v1">
+    @media screen and (min-width: 901px) {
+      html body .product-viewport .manufacturer-filter .manufacturer-options {
+        position: relative !important; inset: auto !important; width: 100% !important;
+        max-width: 100% !important; max-height: min(260px, 42vh) !important;
+        overflow-y: auto !important; overflow-x: hidden !important; overscroll-behavior: contain;
+        display: flex !important; flex-direction: column !important; gap: 2px !important;
+        box-sizing: border-box; padding: 3px 0 !important;
+        border: 0 !important; border-radius: 0 !important; background: transparent !important;
+        box-shadow: none !important;
+      }
+      html body .product-viewport .manufacturer-filter .manufacturer-option {
+        flex: 0 0 auto; min-height: 26px !important; padding: 2px 0 !important;
+        gap: 7px !important; font-size: .65rem !important; line-height: 1.25 !important;
+        white-space: nowrap !important; overflow-wrap: normal !important;
+      }
+      html body .product-viewport .manufacturer-filter .manufacturer-option input {
+        width: 18px !important; height: 18px !important; margin: 0 !important;
+      }
+      html body .product-viewport .manufacturer-filter .manufacturer-clear {
+        margin-top: 5px; min-height: 30px !important; justify-content: center !important;
+      }
+    }
+  </style>
+</head>
 <body class="comparison-page">
   <!-- Shared header is rendered in the initial HTML on the homepage to prevent a late-appearing navigation bar. Keep in sync with header.html. -->
 <nav class="container-fluid dark-nav" id="navbar" role="navigation">
@@ -2210,10 +2235,8 @@
           .sort((a, b) => a.localeCompare(b));
         const manufacturerFilter = document.createElement('div');
         manufacturerFilter.className = 'manufacturer-filter';
-        manufacturerFilter.innerHTML = '<label id="gallery-manufacturer-label">Filters</label><button type="button" class="manufacturer-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="gallery-manufacturer-label gallery-manufacturer-value"><span id="gallery-manufacturer-value">Company</span><span class="manufacturer-chevron" aria-hidden="true">⌄</span></button><button type="button" class="manufacturer-clear">Reset/Clear</button><div class="manufacturer-options" role="group" aria-label="Filter by companies" hidden></div>';
-        const manufacturerTrigger = manufacturerFilter.querySelector('.manufacturer-trigger');
+        manufacturerFilter.innerHTML = '<label id="gallery-manufacturer-label">BRAND</label><div class="manufacturer-options" role="group" aria-label="Filter by companies"></div><button type="button" class="manufacturer-clear">Reset/Clear</button>';
         const manufacturerClear = manufacturerFilter.querySelector('.manufacturer-clear');
-        const manufacturerValue = manufacturerFilter.querySelector('#gallery-manufacturer-value');
         const manufacturerOptions = manufacturerFilter.querySelector('.manufacturer-options');
         const selectedManufacturers = new Set();
         manufacturerClear.addEventListener('click', () => {
@@ -2235,44 +2258,11 @@
           checkbox.addEventListener('change', () => {
             if (checkbox.checked) selectedManufacturers.add(name);
             else selectedManufacturers.delete(name);
-            manufacturerValue.textContent = selectedManufacturers.size
-              ? selectedManufacturers.size + (selectedManufacturers.size === 1 ? ' company' : ' companies')
-              : 'Company';
             refreshVisibleProducts();
           });
           manufacturerOptions.appendChild(option);
         });
-        const manufacturerOk = document.createElement('button');
-        manufacturerOk.type = 'button';
-        manufacturerOk.className = 'manufacturer-ok';
-        manufacturerOk.textContent = 'OK';
-        // Spin the homepage header logo once when the homepage finishes loading or refreshing.
-  // Logo rotation is now reserved for automatic carousel advances only.
-
-        manufacturerOk.addEventListener('click', () => {
-          manufacturerOptions.hidden = true;
-          manufacturerTrigger.setAttribute('aria-expanded', 'false');
-          manufacturerTrigger.focus();
-        });
-        manufacturerOptions.appendChild(manufacturerOk);
-        manufacturerTrigger.addEventListener('click', () => {
-          const isOpening = manufacturerOptions.hidden;
-          manufacturerOptions.hidden = !isOpening;
-          manufacturerTrigger.setAttribute('aria-expanded', String(isOpening));
-        });
-        document.addEventListener('click', event => {
-          if (!manufacturerFilter.contains(event.target)) {
-            manufacturerOptions.hidden = true;
-            manufacturerTrigger.setAttribute('aria-expanded', 'false');
-          }
-        });
-        manufacturerFilter.addEventListener('keydown', event => {
-          if (event.key === 'Escape') {
-            manufacturerOptions.hidden = true;
-            manufacturerTrigger.setAttribute('aria-expanded', 'false');
-            manufacturerTrigger.focus();
-          }
-        });
+        // Company checkboxes stay visible; each change immediately applies the existing filter.
         viewport.appendChild(manufacturerFilter);
         let count = filteredOriginals.length;
         if (!count) return;
