@@ -157,6 +157,7 @@
       "viture-beast": ["https://dl.lnwfile.com/it8jb7.webp", "https://cdn.shopify.com/s/files/1/0762/8760/7065/files/R6_19_aa54ec49-46ec-4a92-a115-9fd3381f5e5e.jpg?v=1754188686"],
       "viture-luma-cyber": ["https://cdn.shopify.com/s/files/1/0024/9803/5810/files/890768-Product-0-I-639093139208111694.jpg?v=1773717185", "https://bigmag.ua/image/cache/catalog/image/Product/Smart%20glasses/VITURE%20x%20Cyberpunk%202077%20Luma%20Cyber%20XR%20Glasses/1-2000x2000.jpg"],
       "viture-luma": ["https://shop.viture.com/cdn/shop/files/P6C_10.jpg?v=1754122996"],
+      "viture-pro-xr": ["https://cdn.shopify.com/s/files/1/0762/8760/7065/files/N6P_15.jpg?v=1737536566", "https://cdn.shopify.com/s/files/1/0762/8760/7065/files/N6P_17.jpg?v=1737536566"],
       "even-g1": ["https://ifdalivestorage.blob.core.windows.net/user-uploads/1141323/680098/aa8ee79a-4283-43a2-b5ed-88e4191681f7/er_web_desktop_-_model_1000.png", "https://aitooltesting.com/_astro/even-realities-g1.DQ-t1LY5_ZsSq1J.webp"],
       "vive-eagle": ["https://myhtcstore.vive.com/media/catalog/product/cache/c0ccb1ce4a3eb7021046f367f29b30ff/e/a/eae_l6_black_clearlens_2.png"],
       "rayneo-x2": ["https://www.rayneo.com/cdn/shop/products/Untitleddesign_6.jpg?v=1774235512&width=800", "https://www.rayneo.com/cdn/shop/products/Untitleddesign_7.jpg?v=1754463491&width=800"],
