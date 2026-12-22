@@ -60,5 +60,14 @@ https://arglasses.com/*    https://www.arglasses.com/:splat    301!
 /news/even-realities-ar-glasses-roadmap    /news/even-realities-ar-glasses-roadmap/index.html    200!
 /news/xreal-ar-glasses-roadmap    /news/xreal-ar-glasses-roadmap/index.html    200!
 
+# Retired duplicate pages now route to the homepage comparison experience.
+/compare.html    /    301!
+/discover.html   /    301!
+
+# Retired Future page redirects to the homepage.
+/future       /       301!
+/future/      /       301!
+/future.html  /       301!
+
 # Product pages are generated as physical /products/<id>/index.html files at build time.
 # Do not rewrite /products/* to the homepage: the homepage app is embedded in each page.
