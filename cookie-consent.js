@@ -32,7 +32,7 @@
         '<div class="cookie-dialog-top">' +
           '<span class="cookie-language-label">Language</span>' +
           '<label class="cookie-language-select"><span class="sr-only">Language</span>' +
-            '<select id="cookie-language" aria-label="Language"><option value="en" selected>English (UK)</option></select>' +
+            '<select id="cookie-language" aria-label="Language"><option value="en" selected>English (US)</option></select>' +
           '</label>' +
         '</div>' +
         '<div class="cookie-dialog-content">' +
