@@ -5006,7 +5006,7 @@ body.comparison-page #navbar .logo img.auto-carousel-logo-spin {
   if (window.__arglassesHomeSearchInit) return;
   window.__arglassesHomeSearchInit = true;
   const desktop = window.matchMedia("(min-width: 901px)");
-  const normalise = value => String(value || "").toLocaleLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9£$€+.%\\s-]/g, " ").replace(/\\s+/g, " ").trim();
+  const normalise = value => String(value || "").toLocaleLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9$+.%\\s-]/g, " ").replace(/\\s+/g, " ").trim();
   const escapeHTML = value => String(value || "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
   const init = () => {
     if (!desktop.matches || !document.body.classList.contains("comparison-page")) return;
