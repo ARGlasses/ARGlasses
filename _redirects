@@ -68,3 +68,6 @@ https://arglasses.com/*    https://www.arglasses.com/:splat    301!
 /future       /       301!
 /future/      /       301!
 /future.html  /       301!
+
+# Serve product detail deep links through the existing catalogue app.
+/products/*    /    200!
