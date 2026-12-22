@@ -5317,6 +5317,26 @@ body.comparison-page #navbar .logo img.auto-carousel-logo-spin {
   }
 </style>
 
+
+<style id="homepage-responsive-gutter-arrow-clearance-v1">
+  /*
+    Keep the carousel arrows outside the Brand filter's horizontal footprint.
+    The filter starts at -10vw + 24px and is at least 120px wide;
+    align each arrow 12px farther outward than that footprint.
+    This scales with the viewport instead of relying on a fixed pixel offset.
+  */
+  @media screen and (min-width: 901px) {
+    html body .product-viewport > .arrow.left {
+      left: calc(-10vw - 30px) !important;
+      right: auto !important;
+    }
+    html body .product-viewport > .arrow.right {
+      right: calc(-10vw - 30px) !important;
+      left: auto !important;
+    }
+  }
+</style>
+
 </body></html>
 
 
