@@ -13,11 +13,14 @@
     const isMobile = () => window.matchMedia("(max-width: 700px)").matches;
     const motionTime = () => reducedMotion.matches ? 40 : 980;
     function spinHeaderLogo() {
-      const logo = document.querySelector("#navbar .logo img");
-      if (!logo || reducedMotion.matches) return;
-      logo.classList.remove("logo-intro-spin");
-      void logo.offsetWidth;
-      logo.classList.add("logo-intro-spin");
+      // Let the product-detail transition begin, then spin the header logo.
+      window.setTimeout(() => {
+        const logo = document.querySelector("#navbar .logo img");
+        if (!logo || reducedMotion.matches) return;
+        logo.classList.remove("logo-intro-spin");
+        void logo.offsetWidth;
+        logo.classList.add("logo-intro-spin");
+      }, 500);
     }
     const known = value => {
       if (value == null) return false;
