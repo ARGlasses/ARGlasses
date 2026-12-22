@@ -5331,15 +5331,18 @@ body.comparison-page #navbar .logo img.auto-carousel-logo-spin {
   }
 </style>
 
-<style id="homepage-carousel-arrows-double-outward-v1">
-  /* Move desktop carousel arrows twice as far outward again, closer to the screen edges. */
+<style id="homepage-carousel-arrows-actually-in-side-gutters-v1">
+  /* Position desktop arrows outside the carousel container, centred in the side gutters. */
   @media screen and (min-width: 901px) {
+    html body .product-viewport {
+      overflow: visible !important;
+    }
     html body .product-viewport > .arrow.left {
-      left: 1vw !important;
+      left: calc(-6vw - 1.3rem) !important;
       right: auto !important;
     }
     html body .product-viewport > .arrow.right {
-      right: 1vw !important;
+      right: calc(-6vw - 1.3rem) !important;
       left: auto !important;
     }
   }
