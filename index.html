@@ -4621,15 +4621,14 @@
   const desktopQuery = window.matchMedia("(min-width: 901px)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const INTERVAL = 4000;
-  let rail, viewport, dotsWrap, timer = 0, raf = 0, slideFrame = 0, logoSpinTimer = 0, startTime = 0, userClicked = false, transitioning = false;
+  let rail, viewport, dotsWrap, timer = 0, raf = 0, slideFrame = 0, startTime = 0, userClicked = false, transitioning = false;
   let slides = [], current = 0;
 
   function stop() {
     clearTimeout(timer);
     if (raf) cancelAnimationFrame(raf);
     if (slideFrame) cancelAnimationFrame(slideFrame);
-    clearTimeout(logoSpinTimer);
-    timer = raf = slideFrame = logoSpinTimer = 0;
+    timer = raf = slideFrame = 0;
     transitioning = false;
   }
 
@@ -4689,17 +4688,7 @@
       updateProgress(progress);
       if (progress >= 1) {
         updateProgress(1);
-        const brandMark = document.querySelector("#navbar .logo img");
         goTo(current + 1);
-        if (brandMark && !reducedMotion.matches) {
-          brandMark.classList.remove("auto-carousel-logo-spin");
-          void brandMark.offsetWidth;
-          // Start the logo spin halfway through the 900ms slide transition.
-          logoSpinTimer = setTimeout(() => {
-            brandMark.classList.add("auto-carousel-logo-spin");
-            logoSpinTimer = 0;
-          }, 450);
-        }
       }
     }
     raf = requestAnimationFrame(tick);
@@ -4871,20 +4860,6 @@
     }
   }</style>
 
-
-<style id="homepage-auto-carousel-logo-spin-v1">
-@keyframes autoCarouselLogoSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-body.comparison-page #navbar .logo img.auto-carousel-logo-spin {
-  transform-origin: 50% 50%;
-  animation: autoCarouselLogoSpin 800ms cubic-bezier(.22,.68,.28,1) both;
-}
-@media (prefers-reduced-motion: reduce) {
-  body.comparison-page #navbar .logo img.auto-carousel-logo-spin { animation: none !important; }
-}
-</style>
 
 <style id="homepage-disable-intro-logo-spin">
   body.comparison-page #navbar .logo img.logo-intro-spin { animation: none !important; }
