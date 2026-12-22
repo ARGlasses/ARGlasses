@@ -120,7 +120,7 @@
   </style>
   <link rel="icon" href="images/logo40x40.webp" type="image/webp">
   <script src="./header.js?v=14" defer></script><script src="./products-data.js?v=23" defer></script><script src="/ask-assistant.js?v=20" defer></script>
-  <script src="./compare.js?v=15" defer></script><script src="./product-detail.js?v=59" defer></script>
+  <script src="./compare.js?v=15" defer></script><script src="./product-detail.js?v=60" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -899,16 +899,15 @@
 
 
 <style id="homepage-header-logo-spin">
-  /* The homepage renders its header inline, so it needs the shared logo animation CSS here too. */
-  @media (min-width: 769px) {
-    #navbar .logo img.logo-intro-spin {
-      transform-origin: 50% 50%;
-      animation: arglasses-logo-intro-spin 850ms cubic-bezier(.2,.75,.25,1) both;
-    }
-    @keyframes arglasses-logo-intro-spin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
+  /* Keep the header-logo spin available at every viewport size. */
+  #navbar .logo img.logo-intro-spin {
+    display: inline-block;
+    transform-origin: 50% 50%;
+    animation: arglasses-logo-intro-spin 850ms cubic-bezier(.2,.75,.25,1) both !important;
+  }
+  @keyframes arglasses-logo-intro-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
   }
   @media (prefers-reduced-motion: reduce) {
     #navbar .logo img { animation: none !important; }
@@ -4861,9 +4860,7 @@
   }</style>
 
 
-<style id="homepage-disable-intro-logo-spin">
-  body.comparison-page #navbar .logo img.logo-intro-spin { animation: none !important; }
-</style>
+
 
 
 <style id="compact-laptop-hide-final-two-product-specs-v1">
