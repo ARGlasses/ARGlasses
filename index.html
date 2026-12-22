@@ -5390,3 +5390,15 @@ body.comparison-page #navbar .logo img.auto-carousel-logo-spin {
     }
   }
 </style>
+
+
+<style id="homepage-responsive-product-cards-1-percent-shorter-v1">
+  /* Make product cards 1% shorter on smaller screens and laptop-sized viewports.
+     The independent scale property preserves existing carousel transforms and widths. */
+  @media screen and (max-width: 1600px) {
+    html body .product-viewport .rail > .story {
+      scale: 1 0.99 !important;
+      transform-origin: center center !important;
+    }
+  }
+</style>
