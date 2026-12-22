@@ -68,11 +68,22 @@ body.comparison-page .catalogue-title h1 {
 }
 
 
-/* Move only the homepage Reset/Clear control to the mirrored right-hand gutter.
-   Keep its existing vertical position, sizing and click behaviour unchanged. */
+/* Place the complete manufacturer filter panel in the right gutter.
+   Position the panel, not an individual button, so it remains inside the viewport.
+   Mirror the dropdown anchor so its menu opens inward from the right edge. */
 @media screen and (min-width: 901px) {
+  body.comparison-page #products.product-viewport .manufacturer-filter {
+    left: auto !important;
+    right: calc(-10vw + 24px) !important;
+  }
+
   body.comparison-page #products.product-viewport .manufacturer-filter .manufacturer-clear {
-    position: relative;
-    left: calc(100vw - 48px);
+    position: static !important;
+    left: auto !important;
+  }
+
+  body.comparison-page #products.product-viewport .manufacturer-filter .manufacturer-options {
+    left: auto !important;
+    right: calc(10vw + 24px) !important;
   }
 }
