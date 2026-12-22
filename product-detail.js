@@ -123,6 +123,7 @@
     // The carousel image remains the PDP's default and is never overwritten.
     const extraProductImages = {
       "xreal-one-pro": ["https://cdn.shopify.com/s/files/1/0832/0486/6336/files/R-6V-N-Gina-04.png?v=1750831818&width=1946", "https://digitalwalker.ph/cdn/shop/files/ginee_20251021121716489_1221937467_1000x563.jpg?v=1764814565", "https://eu.shop.xreal.com/cdn/shop/files/00-_-1_e7ca4bcd-92b8-4c9d-b4c2-b4caf5a90d6e.jpg?v=1736747719&width=1426"],
+      "xreal-1-pro-plus": ["https://cdn.shopify.com/s/files/1/0832/4671/1067/files/6bbc8dab2a5135ee002f9abe639bf58f.jpg?v=1792049592", "https://cdn.shopify.com/s/files/1/0832/4671/1067/files/20261012-100844.jpg?v=1792049592", "https://cdn.shopify.com/s/files/1/0832/4671/1067/files/49c4a9f2d22c00f14c82fb4293fb62cc.jpg?v=1792049612"],
       "rayneo-x3-pro": ["https://prcdn.freetls.fastly.net/release_image/90434/14/90434-14-e82f89bd9bb8ecd954f84e33e20da1fe-750x946.jpg?auto=webp&fit=bounds&format=jpeg&height=1260&width=2400", "https://jp.rayneo.com/cdn/shop/files/51475.png?v=1768876138"],
       "meta-rayban-display": ["https://d29szjachogqwa.cloudfront.net/videos/user-uploaded/meta_display_group_black.jpg", "https://cdn.mgig.fr/2026/01/mg-91343b6d-w2504-w828-w1300.jpg"],
       "snap-specs-2026": ["https://resizer.mail.ru/p/ac909786-5938-557e-afb7-20d735dcb17b/AQAKasuNfW99QGVlRdND-U-Tm2xB6eaMOVYYEUjs3dk4_iCTo8UgwntLUVixrY8eH5-q8qQJLa5YQxZdoIHrtl2i1O8.jpg", "https://media.wareable.com/images/featured-big/2026/06/snap-specs-2026.jpg"],
@@ -130,7 +131,7 @@
       "halliday-g2": ["https://cdn.shopify.com/s/files/1/0885/7557/4317/files/og.jpg?v=1784615431", "https://down-tw.img.susercontent.com/file/tw-11134207-820lf-mmlbxthxvbba0d"],
       "xreal-project-aura": ["https://cdn.mos.cms.futurecdn.net/ZMnVe2ZdCf8TYieDQSfoKZ-1280-80.jpg", "https://www.ces.tech/media/bwipdjhs/v2_2026_xrealprojectaura-confidential-project-aura-xreal-tt-1.jpg?format=webp&height=843&quality=80&width=1500"],
       "rayneo-air-4-pro": ["https://eu.rayneo.com/cdn/shop/files/air-4-pro.png?v=1782963757&width=2000", "https://www.powerplanetonline.com/cdnassets/products/105353/rayneo-air-4-pro-ar-glasses-vista-6_ad_l.webp"],
-      "rayneo-gt-max": ["https://img6.donews.com/img/2026/05/20/img_pic_241779244508.jpeg", "https://nghenhinvietnam.vn/uploads/global/tunglampv/2026/t05/27/rayneo/rayneo_gt_max_003.jpg"],
+      "rayneo-gt-max": ["https://www.rayneo.com/cdn/shop/files/Frame_214721141954.png?v=1787908592&width=1280", "https://www.rayneo.com/cdn/shop/files/Frame_2147242414.png?v=1787910289&width=1280", "https://www.rayneo.com/cdn/shop/files/Frame_2147241954_4_370ecf4b-1f06-42fa-8476-be0b2c9452ba.png?v=1787817846&width=1280", "https://www.rayneo.com/cdn/shop/files/Frame_2147241954_2_4d044a04-5f46-4449-a7f4-bf85eb9aa6e3.png?v=1787193291&width=1280", "https://www.rayneo.com/cdn/shop/files/Frame_2147241954_3_10bb1467-54af-4132-8863-5a1f3022cc58.png?v=1787193290&width=1280"],
       "rokid-max-2": ["https://global.rokid.com/cdn/shop/files/002_83168caf-e375-4705-bad4-7cbeedc9a275_1440x.jpg?v=1750232620", "https://gadgets.com.ua/files/products/615nAJRDTAL.1000x.webp"],
       "xreal-1s": ["https://jp.shop.xreal.com/cdn/shop/files/20251125-194157.jpg?v=1769655186&width=990", "https://unboundxr.nl/media/catalog/product/cache/00b36ac9b7793203443e8a5a49fd8f5f/1/0/1000.webp"],
       "xreal-one": ["https://jp.shop.xreal.com/cdn/shop/files/00_be6c9df7-b1c4-4490-82fd-d10d37e8bbe9.jpg?v=1755171464&width=1066", "https://jp.shop.xreal.com/cdn/shop/files/R-6V-N-GF-02.png?v=1733476121"],
@@ -138,7 +139,7 @@
       "solos-airgo-v2": ["https://solosglasses.com/cdn/shop/files/1_3_99a0c5ed-6100-499d-be54-d0a5910e5784.png?v=1776418484&width=1214", "https://solosglasses.com/cdn/shop/files/1_3_7.png?v=1776418484&width=1214", "https://solosglasses.com/cdn/shop/files/1_4_2.png?v=1782706780&width=1214"],
       "meta-glasses": ["https://cdn.sanity.io/images/r9400t60/production/f91ef4c0f9863cd40cf53bd1701532ba43b746d9-1936x1046.webp?auto=format&fit=max&q=75&w=3840", "https://www.notebookcheck.com/fileadmin/Notebooks/News/_nc5/Meta-Glasses-in-capri-and-Nova-styles.jpg"],
       "rokid-glasses": ["https://ksp.co.il/shop/items/512/465044.jpg", "https://thumb.pccomponentes.com/w-530-530/articles/1102/11024605/6637-rokid-gafas-inteligentes-realidad-aumentada-pantalla-optica-dual-camara-integrada-interaccion-manos-libres-impulsada-por-ia-5fdd8a9f-f5f4-4b74-b0a0-06d82b60f068.jpg"],
-      "rayneo-io": ["https://cdn.tomshw.it/storage/media/2026/08/108781/Frame_2_966b3926-0472-41a2-8210-ee0f97caa3a8-png.webp", "https://eu.rayneo.com/cdn/shop/files/51476.png?v=1765775093&width=728"],
+      "rayneo-io": ["https://www.rayneo.com/cdn/shop/files/iO_e2fc2f59-9c58-4ee0-a9e7-e4fa37159020.png?v=1792571647&width=1200", "https://www.rayneo.com/cdn/shop/files/iO_35d556fc-4a3b-459f-838b-dd37aad44fc3.png?v=1788345969&width=1200", "https://www.rayneo.com/cdn/shop/files/iO_71f69756-8c51-4d7e-b075-dfa2b8ad5ffb.png?v=1788345969&width=1200"],
       "realwear-navigator-520": ["https://d2j6dbq0eux0bg.cloudfront.net/images/74295016/3456736463.jpg", "https://xrshop.store/cdn/shop/files/thumb-RealWearNavigator520_StandardCamera_Angle.png?v=1714734125&width=1946"],
       "magic-leap-2": ["https://immersive-display.com/5115-home_default/magic-leap-2.jpg", "https://vr-expert.com/wp-content/uploads/2022/10/Magic-Leap-2-VR-Expert-Front.png.webp", "https://images.squarespace-cdn.com/content/v1/51d0810fe4b09d5758470dbc/f19f8c0f-f8d5-4252-a112-3136501fd6de/ML_Generic_Hero_Jessica_035_v006.jpg?format=1500w"],
       "viture-luma-ultra": ["https://cdn.shopify.com/s/files/1/0762/8760/7065/files/P6S_16.jpg?v=1762503453", "https://www.viture.com/_next/image?q=90&url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0762%2F8760%2F7065%2Ffiles%2FP6C_01_0bfbcccb-1195-4569-bb18-be9ef72fcf7c.jpg%3Fv%3D1761020832&w=3840"],
@@ -232,6 +233,11 @@
         thumb.src = choice.src;
         thumb.alt = choice.alt;
         thumb.loading = "lazy";
+        // Remove failed thumbnails instead of leaving broken image tiles in the detail gallery.
+        thumb.addEventListener("error", () => {
+          button.remove();
+          if (!tray.querySelector(".product-detail-thumbnail")) tray.hidden = true;
+        }, { once: true });
         button.appendChild(thumb);
         button.addEventListener("pointerenter", event => {
           if (event.pointerType === "mouse" || event.pointerType === "pen") showImage(choice.src);
