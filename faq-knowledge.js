@@ -4101,103 +4101,103 @@ window.ARG_FAQ=[
     "answer": "Check official specs, device compatibility, availability and warranty. Features vary by model and accessories."
   },
   {
-    "q": "How do I choose UK availability?",
-    "topic": "UK availability",
+    "q": "How do I choose US availability?",
+    "topic": "US availability",
     "answer": "Check official specs, device compatibility, availability and warranty. Features vary by model and accessories."
   },
   {
-    "q": "What should I know about UK availability?",
-    "topic": "UK availability",
+    "q": "What should I know about US availability?",
+    "topic": "US availability",
     "answer": "Check official specs, device compatibility, availability and warranty. Features vary by model and accessories."
   },
   {
-    "q": "Can you explain UK availability?",
-    "topic": "UK availability",
+    "q": "Can you explain US availability?",
+    "topic": "US availability",
     "answer": "Check official specs, device compatibility, availability and warranty. Features vary by model and accessories."
   },
   {
-    "q": "What matters most for UK availability?",
-    "topic": "UK availability",
+    "q": "What matters most for US availability?",
+    "topic": "US availability",
     "answer": "Check official specs, device compatibility, availability and warranty. Features vary by model and accessories."
   },
   {
-    "q": "Is UK availability a good option?",
-    "topic": "UK availability",
+    "q": "Is US availability a good option?",
+    "topic": "US availability",
     "answer": "Check official specs, device compatibility, availability and warranty. Features vary by model and accessories."
   },
   {
-    "q": "What should I check before buying for UK availability?",
-    "topic": "UK availability",
+    "q": "What should I check before buying for US availability?",
+    "topic": "US availability",
     "answer": "Check official specs, device compatibility, availability and warranty. Features vary by model and accessories."
   },
   {
-    "q": "Tell me about UK availability.",
-    "topic": "UK availability",
+    "q": "Tell me about US availability.",
+    "topic": "US availability",
     "answer": "Check official specs, device compatibility, availability and warranty. Features vary by model and accessories."
   },
   {
-    "q": "Which features matter for UK availability?",
-    "topic": "UK availability",
+    "q": "Which features matter for US availability?",
+    "topic": "US availability",
     "answer": "Check official specs, device compatibility, availability and warranty. Features vary by model and accessories."
   },
   {
-    "q": "Any advice on UK availability?",
-    "topic": "UK availability",
+    "q": "Any advice on US availability?",
+    "topic": "US availability",
     "answer": "Check official specs, device compatibility, availability and warranty. Features vary by model and accessories."
   },
   {
-    "q": "What are the main things to consider with UK availability?",
-    "topic": "UK availability",
+    "q": "What are the main things to consider with US availability?",
+    "topic": "US availability",
     "answer": "Check official specs, device compatibility, availability and warranty. Features vary by model and accessories."
   },
   {
-    "q": "How does UK availability work?",
-    "topic": "UK availability",
+    "q": "How does US availability work?",
+    "topic": "US availability",
     "answer": "Check official specs, device compatibility, availability and warranty. Features vary by model and accessories."
   },
   {
-    "q": "What are the limitations of UK availability?",
-    "topic": "UK availability",
+    "q": "What are the limitations of US availability?",
+    "topic": "US availability",
     "answer": "Check official specs, device compatibility, availability and warranty. Features vary by model and accessories."
   },
   {
-    "q": "Is UK availability supported by all glasses?",
-    "topic": "UK availability",
+    "q": "Is US availability supported by all glasses?",
+    "topic": "US availability",
     "answer": "Check official specs, device compatibility, availability and warranty. Features vary by model and accessories."
   },
   {
-    "q": "How can I compare models for UK availability?",
-    "topic": "UK availability",
+    "q": "How can I compare models for US availability?",
+    "topic": "US availability",
     "answer": "Check official specs, device compatibility, availability and warranty. Features vary by model and accessories."
   },
   {
-    "q": "What is important when researching UK availability?",
-    "topic": "UK availability",
+    "q": "What is important when researching US availability?",
+    "topic": "US availability",
     "answer": "Check official specs, device compatibility, availability and warranty. Features vary by model and accessories."
   },
   {
-    "q": "Give me a buyer tip about UK availability.",
-    "topic": "UK availability",
+    "q": "Give me a buyer tip about US availability.",
+    "topic": "US availability",
     "answer": "Check official specs, device compatibility, availability and warranty. Features vary by model and accessories."
   },
   {
-    "q": "What should I ask a seller about UK availability?",
-    "topic": "UK availability",
+    "q": "What should I ask a seller about US availability?",
+    "topic": "US availability",
     "answer": "Check official specs, device compatibility, availability and warranty. Features vary by model and accessories."
   },
   {
-    "q": "Can you help me understand UK availability?",
-    "topic": "UK availability",
+    "q": "Can you help me understand US availability?",
+    "topic": "US availability",
     "answer": "Check official specs, device compatibility, availability and warranty. Features vary by model and accessories."
   },
   {
-    "q": "What should I verify about UK availability in 2026?",
-    "topic": "UK availability",
+    "q": "What should I verify about US availability in 2026?",
+    "topic": "US availability",
     "answer": "Check official specs, device compatibility, availability and warranty. Features vary by model and accessories."
   },
   {
-    "q": "What is the best way to evaluate UK availability?",
-    "topic": "UK availability",
+    "q": "What is the best way to evaluate US availability?",
+    "topic": "US availability",
     "answer": "Check official specs, device compatibility, availability and warranty. Features vary by model and accessories."
   },
   {
