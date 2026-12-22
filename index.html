@@ -1386,7 +1386,7 @@
             <div class="story-kicker">Google / Samsung <span class="product-category">AI smart glasses</span></div>
             <h2 class="story-title">Intelligent Eyewear</h2>
             <p class="story-teaser">Display-free Gemini smart glasses with a 12 MP camera, open-ear audio and designs by Warby Parker and Gentle Monster.</p>
-            <p class="product-price">US launch from $395 (Warby Parker); Gentle Monster $449–489. Launched 10 December 2026 in the US and South Korea; UK availability not announced.</p>
+            <p class="product-price">US launch from $395 (Warby Parker); Gentle Monster $449–489. Launched 10 December 2026 in the US and South Korea; availability not announced.</p>
             <div class="story-actions">
               <a href="#gallery-compare-dialog" onclick="return window.arglassesGalleryComparePick(event, this)" class="amazon-button">Compare models →</a>
               <a href="https://news.samsung.com/us/samsung-announces-u-s-release-intelligent-eyewear-bringing-smart-way-world/" class="amazon-button" target="_blank" rel="noopener noreferrer">Company info ↗</a>
@@ -1419,7 +1419,7 @@
             <div class="story-kicker">Rokid <span class="product-category">AI smart glasses</span></div>
             <h2 class="story-title">AI Glasses Style</h2>
             <p class="story-teaser">Display-free everyday AI eyewear with first-person camera, voice assistance, translation and open-ear audio.</p>
-            <p class="product-price">$254.12 UK sale price (regular $509.52) on Rokid; checked 16 Dec 2026</p>
+            <p class="product-price">$254.12 sale price (regular $509.52) on Rokid; checked 16 Dec 2026</p>
             <div class="story-actions">
               <a href="#gallery-compare-dialog" onclick="return window.arglassesGalleryComparePick(event, this)" class="amazon-button">Compare models →</a>
               <a href="https://gb.rokid.com/products/rokid-ai-glasses-style-non-display" class="amazon-button" target="_blank" rel="noopener noreferrer">Company info ↗</a>
@@ -1448,7 +1448,7 @@
             <div class="story-kicker">HTC VIVE <span class="product-category">AI smart glasses</span></div>
             <h2 class="story-title">VIVE Eagle</h2>
             <p class="story-teaser">Everyday AI eyewear with camera capture, voice assistance, translation, Bluetooth and open-ear audio; verify country availability.</p>
-            <p class="product-price">Check regional availability; USD pricing not confirmed</p>
+            <p class="product-price">Check regional availability; Price unavailable</p>
             <div class="story-actions">
               <a href="#gallery-compare-dialog" onclick="return window.arglassesGalleryComparePick(event, this)" class="amazon-button">Compare models →</a>
               <a href="https://www.vive.com/hk/product/vive-eagle/spec/" class="amazon-button" target="_blank" rel="noopener noreferrer">Company info ↗</a>
@@ -1535,7 +1535,7 @@
             <div class="story-kicker">Rokid <span class="product-category">AI smart glasses</span></div>
             <h2 class="story-title">Glasses</h2>
             <p class="story-teaser">Lightweight AI glasses with a discreet information display, camera, translation, navigation, teleprompter and meeting notes.</p>
-            <p class="product-price">$726.61 UK sale price (regular $892.62) on Rokid; checked 16 Dec 2026</p>
+            <p class="product-price">$726.61 sale price (regular $892.62) on Rokid; checked 16 Dec 2026</p>
             <div class="story-actions">
               <a href="#gallery-compare-dialog" onclick="return window.arglassesGalleryComparePick(event, this)" class="amazon-button">Compare models →</a>
               <a href="https://gb.rokid.com/products/rokid-glasses" class="amazon-button" target="_blank" rel="noopener noreferrer">Company info ↗</a>
@@ -2966,12 +2966,13 @@
       };
       const makePrice = product => {
         const raw = String(product.priceText || "").trim();
+        const approximateNote = /approx\\. USD equivalent/i.test(raw) ? " · approx." : "";
         const stockNote = /(check stock|out of stock|availability restricted|register for stock notification|backordered)/i.test(raw)
           ? " · check availability" : "";
         const usdMatch = raw.match(/\$\s?([\d,]+(?:\.\d{2})?)/);
-        if (usdMatch) return "$" + usdMatch[1] + stockNote;
+        if (usdMatch) return "$" + usdMatch[1] + approximateNote + stockNote;
         if (product.price != null && Number.isFinite(Number(product.price))) {
-          return "$" + Number(product.price).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + stockNote;
+          return "$" + Number(product.price).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + approximateNote + stockNote;
         }
         return "Price unavailable";
       };
