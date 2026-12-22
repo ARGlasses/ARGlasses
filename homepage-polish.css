@@ -66,24 +66,3 @@ body.comparison-page .catalogue-list-heading {
 body.comparison-page .catalogue-title h1 {
   text-decoration-color: #075b91;
 }
-
-
-/* Anchor the manufacturer controls inside the visible right gutter.
-   Use an inset from the viewport edge; negative offsets push the panel off-canvas. */
-@media screen and (min-width: 901px) {
-  html body.comparison-page #products.product-viewport .manufacturer-filter {
-    left: auto !important;
-    right: clamp(16px, 2.5vw, 36px) !important;
-  }
-
-  html body.comparison-page #products.product-viewport .manufacturer-filter .manufacturer-clear {
-    position: static !important;
-    left: auto !important;
-  }
-
-  html body.comparison-page #products.product-viewport .manufacturer-filter .manufacturer-options {
-    left: auto !important;
-    right: 0 !important;
-    max-width: min(820px, calc(100vw - 32px)) !important;
-  }
-}
