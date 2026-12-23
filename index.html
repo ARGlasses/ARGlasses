@@ -2419,7 +2419,8 @@
         }
         function sortMetric(card, key) {
           const product = getProductDataById().get(card.dataset.productId) || {};
-          if (key === 'name') return String(product.name || card.dataset.productName || card.querySelector('.story-title')?.textContent || '').trim();
+          // Name (A-Z) is a manufacturer/company sort, not a product-model sort.
+          if (key === 'name') return String(product.brand || card.dataset.brand || '').trim();
           if (key === 'price-low' || key === 'price-high') {
             const value = product.price;
             if (value != null && Number.isFinite(Number(value)) && Number(value) >= 0) return Number(value);
