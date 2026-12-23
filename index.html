@@ -2451,7 +2451,22 @@
           return null;
         }
 
+        let sortTransitionTimer = 0;
+        let sortTransitionToken = 0;
         function rebuildSortedRail(key) {
+          // Fade the cards away before touching the rail. This avoids showing
+          // the carousel racing through intermediate positions as its cycles
+          // are rebuilt and the new start position is calculated.
+          const token = ++sortTransitionToken;
+          if (sortTransitionTimer) clearTimeout(sortTransitionTimer);
+          rail.classList.add('sort-rebuilding');
+          sortTransitionTimer = setTimeout(() => {
+            if (token !== sortTransitionToken) return;
+            performSortedRailRebuild(key, token);
+          }, 130);
+        }
+
+        function performSortedRailRebuild(key, transitionToken) {
           const ordered = key === 'default'
             ? defaultOriginals.slice()
             : defaultOriginals.slice().sort((a, b) => {
@@ -2518,6 +2533,11 @@
               programmatic = false;
             }
             updateUI();
+            // Only reveal after the rail has completed its layout and final
+            // scroll position is already applied (no visible sliding).
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+              if (transitionToken === sortTransitionToken) rail.classList.remove('sort-rebuilding');
+            }));
           })));
         }
 
@@ -5763,5 +5783,22 @@
     outline: none !important;
     outline-offset: 0 !important;
     box-shadow: 0 3px 12px rgba(25,45,65,.08) !important;
+  }
+</style>
+
+<style id="homepage-sort-fade-rebuild-v1">
+  /* Hide cards while their order and carousel loop positions are rebuilt.
+     Reveal only after the new order is fully laid out and positioned. */
+  html body .product-viewport .rail {
+    transition: opacity 150ms ease-out;
+  }
+  html body .product-viewport .rail.sort-rebuilding {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html body .product-viewport .rail {
+      transition: none !important;
+    }
   }
 </style>
