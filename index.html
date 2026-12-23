@@ -45,14 +45,16 @@
     /* Keep controls and progress indicators hidden until the carousel has its final geometry and centred scroll position. */
     .product-viewport > .arrow,
     .product-viewport > .dots,
-    .product-viewport > .manufacturer-filter {
+    .product-viewport > .manufacturer-filter,
+    .product-viewport > .gallery-sort-filter {
       visibility: hidden !important;
       opacity: 0 !important;
       pointer-events: none !important;
     }
     .product-viewport.is-carousel-ready > .arrow,
     .product-viewport.is-carousel-ready > .dots,
-    .product-viewport.is-carousel-ready > .manufacturer-filter {
+    .product-viewport.is-carousel-ready > .manufacturer-filter,
+    .product-viewport.is-carousel-ready > .gallery-sort-filter {
       visibility: visible !important;
       opacity: 1 !important;
       pointer-events: auto !important;
@@ -2226,7 +2228,9 @@
         const dotsWrap = document.querySelector('.product-viewport .dots');
         if (!rail || !prev || !next || !dotsWrap) return;
 
-        const originals = Array.from(rail.querySelectorAll('.story'));
+        let originals = Array.from(rail.querySelectorAll('.story'));
+        const defaultOriginals = originals.slice();
+        const defaultPosition = new Map(defaultOriginals.map((card, index) => [card, index]));
         let filteredOriginals = originals.slice();
 
         // Desktop manufacturer filter lives in the empty left-hand gallery gutter.
@@ -2266,6 +2270,15 @@
         });
         // Company checkboxes stay visible; each change immediately applies the existing filter.
         viewport.appendChild(manufacturerFilter);
+
+        // Sorting is opt-in: the untouched catalogue order remains the default.
+        const sortFilter = document.createElement('div');
+        sortFilter.className = 'gallery-sort-filter';
+        sortFilter.innerHTML = '<label for="gallery-sort-select">Sort By</label><select id="gallery-sort-select" aria-label="Sort products"><option value="default" selected>Default order</option><option value="name">Name (A-Z)</option><option value="price-low">Price (Low-High)</option><option value="price-high">Price (High-Low)</option><option value="weight">Weight (Lightest)</option><option value="fov">FOV (Widest)</option><option value="newest">Newest First</option></select>';
+        viewport.appendChild(sortFilter);
+        const sortSelect = sortFilter.querySelector('#gallery-sort-select');
+        const productDataById = new Map((Array.isArray(window.ARG_PRODUCTS) ? window.ARG_PRODUCTS : []).map(product => [String(product.id), product]));
+
         let count = filteredOriginals.length;
         if (!count) return;
 
@@ -2396,6 +2409,73 @@
             next.disabled = true;
           }
         }
+        function sortMetric(card, key) {
+          const product = productDataById.get(card.dataset.productId) || {};
+          if (key === 'name') return String(product.name || card.dataset.productName || card.querySelector('.story-title')?.textContent || '').trim();
+          if (key === 'price-low' || key === 'price-high') {
+            const value = product.price;
+            return value != null && Number.isFinite(Number(value)) && Number(value) >= 0 ? Number(value) : null;
+          }
+          if (key === 'weight') {
+            const match = String(product.weight || '').match(/(\\d+(?:\\.\\d+)?)\\s*g\\b/i);
+            return match ? Number(match[1]) : null;
+          }
+          if (key === 'fov') {
+            const match = String(product.fov || '').match(/(\\d+(?:\\.\\d+)?)\\s*°/);
+            return match ? Number(match[1]) : null;
+          }
+          if (key === 'newest') {
+            const year = Number(product.year);
+            return Number.isFinite(year) && year > 0 ? year : null;
+          }
+          return null;
+        }
+
+        function rebuildSortedRail(key) {
+          const ordered = key === 'default'
+            ? defaultOriginals.slice()
+            : defaultOriginals.slice().sort((a, b) => {
+                const av = sortMetric(a, key), bv = sortMetric(b, key);
+                const missingA = av == null || (typeof av === 'number' && !Number.isFinite(av));
+                const missingB = bv == null || (typeof bv === 'number' && !Number.isFinite(bv));
+                if (missingA !== missingB) return missingA ? 1 : -1;
+                if (!missingA && !missingB) {
+                  let result = 0;
+                  if (key === 'name') result = String(av).localeCompare(String(bv), undefined, {sensitivity:'base', numeric:true});
+                  else result = key === 'price-high' || key === 'newest' || key === 'fov' ? Number(bv) - Number(av) : Number(av) - Number(bv);
+                  if (result) return result;
+                }
+                // Stable ties always return to the original catalogue order.
+                return defaultPosition.get(a) - defaultPosition.get(b);
+              });
+
+          // Rebuild all five cycles together so carousel clones, keyboard arrows,
+          // dots, comparison selection and wrap-around all use the same new order.
+          rail.querySelectorAll('.story[data-loop-clone="true"]').forEach(card => card.remove());
+          originals.splice(0, originals.length, ...ordered);
+          originals.forEach(card => rail.appendChild(card));
+          for (let copy = -2; copy < 0; copy++) {
+            const fragment = document.createDocumentFragment();
+            originals.forEach((card, index) => fragment.appendChild(makeClone(card, index, copy)));
+            rail.insertBefore(fragment, rail.firstChild);
+          }
+          for (let copy = 1; copy <= 2; copy++) {
+            const fragment = document.createDocumentFragment();
+            originals.forEach((card, index) => fragment.appendChild(makeClone(card, index, copy)));
+            rail.appendChild(fragment);
+          }
+          allCards = Array.from(rail.querySelectorAll('.story'));
+          refreshVisibleProducts();
+          // Put the first result in the centre after the filter/layout refresh.
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            refreshCardCenters();
+            if (filteredOriginals.length) centerOn(filteredOriginals[0], false);
+            updateUI();
+          }));
+        }
+
+        sortSelect.addEventListener('change', () => rebuildSortedRail(sortSelect.value));
+
         function applyComparisonFilter(ids) {
           const desktop = !window.matchMedia('(max-width: 760px)').matches;
           const wanted = desktop && Array.isArray(ids) && ids.length >= 2 ? new Set(ids) : null;
@@ -5447,4 +5527,55 @@
   }
 </style>
 
+
+<style id="homepage-gallery-sort-filter-v1">
+  @media screen and (min-width: 901px) {
+    html body .product-viewport > .gallery-sort-filter {
+      position: absolute;
+      z-index: 85;
+      left: auto;
+      right: calc(-10vw + 24px);
+      top: 12%;
+      width: clamp(120px, 8vw, 145px);
+      display: flex;
+      flex-direction: column;
+      gap: .45rem;
+      color: #25313d;
+      font-family: inherit;
+    }
+    html body .product-viewport > .gallery-sort-filter label {
+      margin: 0;
+      color: #25313d;
+      font-size: .76rem;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+    html body .product-viewport > .gallery-sort-filter select {
+      width: 100%;
+      min-width: 0;
+      min-height: 42px;
+      height: auto;
+      box-sizing: border-box;
+      margin: 0;
+      padding: .55rem 1.8rem .55rem .65rem;
+      border: 1px solid #b9c6d2;
+      border-radius: 11px;
+      background-color: #fff;
+      color: #202830;
+      font: inherit;
+      font-size: .67rem;
+      line-height: 1.3;
+      box-shadow: 0 3px 12px rgba(25,45,65,.08);
+      cursor: pointer;
+    }
+    html body .product-viewport > .gallery-sort-filter select:focus-visible {
+      outline: 2px solid #397eb8;
+      outline-offset: 2px;
+    }
+  }
+  @media screen and (max-width: 900px) {
+    html body .product-viewport > .gallery-sort-filter { display: none !important; }
+  }
+</style>
 </body></html>
