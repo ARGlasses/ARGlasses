@@ -5423,4 +5423,28 @@
     display: none !important;
   }
 </style>
+
+<style id="homepage-carousel-arrows-below-gallery-v1">
+  /* Move only the desktop carousel arrows to the highlighted positions beside the progress dots. */
+  @media screen and (min-width: 901px) {
+    html body .product-viewport > .arrow {
+      top: auto !important;
+      bottom: 2rem !important;
+      translate: 0 0 !important;
+      transform: none !important;
+    }
+    html body .product-viewport > .arrow.left {
+      left: 23.25vw !important;
+      right: auto !important;
+    }
+    html body .product-viewport > .arrow.right {
+      right: 21.25vw !important;
+      left: auto !important;
+    }
+    html body .product-viewport > .arrow:hover {
+      transform: scale(1.05) !important;
+    }
+  }
+</style>
+
 </body></html>
