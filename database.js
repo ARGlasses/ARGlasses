@@ -2,7 +2,7 @@ const DB_PRODUCTS = window.ARG_PRODUCTS.map(p => ({
   id: p.id,
   name: p.name,
   brand: p.brand,
-  cat: ({display:"Display glasses",ai:"AI smart glasses",spatial:"Spatial / true AR",enterprise:"Enterprise AR"})[p.category] || p.category,
+  cat: ({display:"Display glasses","ai-display":"AI display glasses",ai:"AI smart glasses (no display)",spatial:"Spatial / true AR",enterprise:"Enterprise AR"})[p.category] || p.category,
   year: p.year,
   price: p.priceText,
   weight: p.weight,
