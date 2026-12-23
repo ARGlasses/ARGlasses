@@ -2299,6 +2299,7 @@
           checkbox.addEventListener('change', () => {
             if (checkbox.checked) selectedCategories.add(value);
             else selectedCategories.delete(value);
+            manufacturerClear.hidden = selectedManufacturers.size === 0 && selectedCategories.size === 0;
             refreshManufacturerFilterWithFade();
           });
           productTypeOptions.appendChild(option);
@@ -2325,7 +2326,7 @@
           checkbox.addEventListener('change', () => {
             if (checkbox.checked) selectedManufacturers.add(name);
             else selectedManufacturers.delete(name);
-            manufacturerClear.hidden = selectedManufacturers.size === 0;
+            manufacturerClear.hidden = selectedManufacturers.size === 0 && selectedCategories.size === 0;
             if (selectedManufacturers.size === 0) {
               // When the final Brand checkbox is cleared, restore the catalogue's
               // original default ordering as well as showing every manufacturer.
@@ -2339,6 +2340,8 @@
         });
         // Keep Product Type directly below the Brand Filter, using the same label and checkbox styles.
         manufacturerFilter.appendChild(productTypeFilter);
+        // Place Reset/Clear immediately beneath Product Type.
+        manufacturerFilter.appendChild(manufacturerClear);
         // Company checkboxes stay visible; each change immediately applies the existing filter.
         viewport.appendChild(manufacturerFilter);
 
@@ -5713,7 +5716,7 @@
 
 
 <style id="brand-filter-clear-visibility-v1">
-  /* Keep the reset control absent until a BRAND checkbox is selected. */
+  /* Keep Reset/Clear hidden until a Brand or Product Type checkbox is selected. */
   html body .product-viewport .manufacturer-filter .manufacturer-clear[hidden] {
     display: none !important;
   }
@@ -5965,12 +5968,12 @@
   }
 </style>
 
-<style id="homepage-reset-clear-moved-down-150px-v1">
-  /* Move only the Reset/Clear control down by 150px on desktop. */
+<style id="homepage-reset-clear-below-product-type-v1">
+  /* Align Reset/Clear below Product Type, following its 40px desktop offset. */
   @media screen and (min-width: 901px) {
     html body .product-viewport .manufacturer-filter .manufacturer-clear {
       position: relative !important;
-      top: 150px !important;
+      top: 40px !important;
     }
   }
 </style>
