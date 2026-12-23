@@ -2336,7 +2336,12 @@
             priceMaxInput.setCustomValidity('');
           }
           manufacturerClear.hidden = !isAnyCatalogFilterActive();
-          refreshManufacturerFilterWithFade();
+          if (!isAnyCatalogFilterActive()) {
+            sortSelect.value = 'default';
+            rebuildSortedRail('default');
+          } else {
+            refreshManufacturerFilterWithFade();
+          }
         }
         priceMinInput.addEventListener('input', updatePriceRangeFilter);
         priceMaxInput.addEventListener('input', updatePriceRangeFilter);
