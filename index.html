@@ -5400,12 +5400,17 @@
       return {news, guides};
     };
     const score = (haystack, query) => {
-      const words = normalise(query).split(" ").filter(Boolean);
+      // Treat intent words such as "news" as a request for a content type,
+      // not as literal words that must appear in every article or product.
+      // Match complete words and require every remaining query term, so
+      // "snap" cannot accidentally match "Snapdragon" and one hit cannot
+      // make an unrelated product appear for a multi-word search.
+      const intentWords = new Set(["news", "latest", "update", "updates", "article", "articles", "guide", "guides", "product", "products"]);
+      const words = normalise(query).split(" ").filter(word => word && !intentWords.has(word));
       if (!words.length) return 0;
-      const text = normalise(haystack);
-      const all = words.every(word => text.includes(word));
-      if (all) return 100 + words.length;
-      return words.reduce((total, word) => total + (text.includes(word) ? 1 : 0), 0);
+      const textWords = new Set(normalise(haystack).split(" ").filter(Boolean));
+      const all = words.every(word => textWords.has(word));
+      return all ? 100 + words.length : 0;
     };
     const section = (title, rows) => rows.length ? '<section class="arg-search-section"><p class="arg-search-section-title">' + title + '</p>' + rows.join("") + '</section>' : "";
     const resultButton = (title, meta, icon, action, index) =>
