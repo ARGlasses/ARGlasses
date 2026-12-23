@@ -2273,7 +2273,7 @@
         const productTypeLabels = {
           display: 'Display glasses',
           'ai-display': 'AI display glasses',
-          ai: 'AI smart glasses (no display)',
+          ai: 'AI smart glasses',
           spatial: 'Spatial AR glasses',
           enterprise: 'Enterprise smart glasses'
         };
@@ -5443,7 +5443,7 @@
       const productRows = [];
       productMatches.forEach(item => {
         const index = currentResults.push({type:"product",item})-1;
-        productRows.push(resultButton(item.title, item.brand + " · " + (item.category === "display" ? "Display glasses" : item.category === "ai-display" ? "AI display glasses" : item.category === "ai" ? "AI smart glasses (no display)" : item.category === "spatial" ? "Spatial / true AR" : item.category === "enterprise" ? "Enterprise AR" : "Product"), "◈", "", index));
+        productRows.push(resultButton(item.title, item.brand + " · " + (item.category === "display" ? "Display glasses" : item.category === "ai-display" ? "AI display glasses" : item.category === "ai" ? "AI smart glasses" : item.category === "spatial" ? "Spatial / true AR" : item.category === "enterprise" ? "Enterprise AR" : "Product"), "◈", "", index));
         productRows.push('<div class="arg-search-actions"><button type="button" class="arg-search-action" data-search-action="detail" data-search-product="' + escapeHTML(item.id) + '">View details</button><button type="button" class="arg-search-action" data-search-action="compare" data-search-product="' + escapeHTML(item.id) + '">Add to compare</button></div>');
       });
       const newsRows = newsMatches.map(item => {
