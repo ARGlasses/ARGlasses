@@ -2331,6 +2331,8 @@
           if (min !== null && max !== null && min > max) {
             priceMaxInput.setCustomValidity('Maximum price must be greater than or equal to minimum price.');
             priceMinInput.setCustomValidity('');
+            manufacturerClear.hidden = !isAnyCatalogFilterActive();
+            return; // Keep the last valid results until the range is corrected.
           } else {
             priceMinInput.setCustomValidity('');
             priceMaxInput.setCustomValidity('');
@@ -2367,8 +2369,8 @@
           checkbox.addEventListener('change', () => {
             if (checkbox.checked) selectedManufacturers.add(name);
             else selectedManufacturers.delete(name);
-            manufacturerClear.hidden = selectedManufacturers.size === 0 && selectedCategories.size === 0;
-            if (selectedManufacturers.size === 0 && selectedCategories.size === 0) {
+            manufacturerClear.hidden = !isAnyCatalogFilterActive();
+            if (!isAnyCatalogFilterActive()) {
               // Restore the default order only when the final Brand AND Product Type
               // filters have both been cleared. Clearing Brand alone must not discard
               // a sort while a Product Type filter is still active.
@@ -2714,8 +2716,8 @@
               // the previous sorted scrollLeft happened to leave the rail.
               // When filters are active, retain refreshVisibleProducts()'s
               // filtered-group centring instead of targeting a hidden product.
-              const hasActiveFilter = selectedManufacturers.size > 0 ||
-                selectedCategories.size > 0 || !!comparisonFilterKey || !!assistantFilterKey;
+              const hasActiveFilter = isAnyCatalogFilterActive() ||
+                !!comparisonFilterKey || !!assistantFilterKey;
               if (!hasActiveFilter) {
                 destination = defaultOriginals.find(card => card.dataset.productId === 'snap-specs-2026') || defaultOriginals[0];
               } else if (filteredOriginals.length) {
@@ -2724,8 +2726,8 @@
                 destination = filteredOriginals[Math.floor(filteredOriginals.length / 2)];
               }
             } else if (filteredOriginals.length) {
-              const hasActiveFilter = selectedManufacturers.size > 0 ||
-                selectedCategories.size > 0 || !!comparisonFilterKey || !!assistantFilterKey;
+              const hasActiveFilter = isAnyCatalogFilterActive() ||
+                !!comparisonFilterKey || !!assistantFilterKey;
               if (hasActiveFilter) {
                 // Filtering and sorting are cumulative: centre the middle result
                 // in the newly sorted, filtered sequence rather than using a
