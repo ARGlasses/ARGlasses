@@ -5732,3 +5732,14 @@
     }
   }
 </style>
+
+
+<style id="homepage-sort-filter-no-extra-focus-outline-v1">
+  /* Keep the favicon-blue control border, but remove the second outline shown on click/focus. */
+  html body .product-viewport > .gallery-sort-filter select:focus,
+  html body .product-viewport > .gallery-sort-filter select:focus-visible {
+    outline: none !important;
+    outline-offset: 0 !important;
+    box-shadow: 0 3px 12px rgba(25,45,65,.08) !important;
+  }
+</style>
