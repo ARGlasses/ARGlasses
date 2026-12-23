@@ -2466,22 +2466,25 @@
               const lastRect = lastCard.getBoundingClientRect();
               const groupWidth = lastRect.right - firstRect.left;
 
-              if (selectedManufacturers.size && groupWidth < rail.clientWidth) {
+              if ((selectedManufacturers.size || selectedCategories.size) && groupWidth < rail.clientWidth) {
+                // Give short filtered sets equal leading/trailing space so their
+                // centre product can sit exactly in the middle of the viewport.
                 const sideSpace = Math.max(0, (rail.clientWidth - groupWidth) / 2);
                 rail.style.setProperty('padding-inline', sideSpace + 'px', 'important');
               } else {
                 rail.style.removeProperty('padding-inline');
               }
 
-              // Wait for the new padding to reflow the flex row, then centre
-              // the actual visible group using viewport-relative coordinates.
+              // Centre the middle matching product, not the midpoint of the
+              // entire filtered set. This preserves the normal five-card view:
+              // two matching products either side of the centred product.
               requestAnimationFrame(() => {
                 refreshCardCenters();
-                const first = firstCard.getBoundingClientRect();
-                const last = lastCard.getBoundingClientRect();
-                const groupMidpoint = (first.left + last.right) / 2;
+                const centreCard = filteredOriginals[Math.floor(filteredOriginals.length / 2)];
+                const centreRect = centreCard.getBoundingClientRect();
                 const railRect = rail.getBoundingClientRect();
-                const desiredLeft = rail.scrollLeft + groupMidpoint - (railRect.left + rail.clientWidth / 2);
+                const cardMidpoint = (centreRect.left + centreRect.right) / 2;
+                const desiredLeft = rail.scrollLeft + cardMidpoint - (railRect.left + rail.clientWidth / 2);
                 const maxLeft = Math.max(0, rail.scrollWidth - rail.clientWidth);
                 rail.scrollLeft = Math.max(0, Math.min(maxLeft, desiredLeft));
                 updateUI();
