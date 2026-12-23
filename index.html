@@ -2300,7 +2300,14 @@
             if (checkbox.checked) selectedCategories.add(value);
             else selectedCategories.delete(value);
             manufacturerClear.hidden = selectedManufacturers.size === 0 && selectedCategories.size === 0;
-            refreshManufacturerFilterWithFade();
+            if (selectedManufacturers.size === 0 && selectedCategories.size === 0) {
+              // Once the final Brand or Product Type selection is cleared,
+              // restore the catalogue's default ordering as well as all products.
+              sortSelect.value = 'default';
+              rebuildSortedRail('default');
+            } else {
+              refreshManufacturerFilterWithFade();
+            }
           });
           productTypeOptions.appendChild(option);
         });
