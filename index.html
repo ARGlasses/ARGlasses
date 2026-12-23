@@ -2482,7 +2482,7 @@
           };
           rail.addEventListener('transitionend', onFadeEnd);
           // Fallback for browsers that suppress transitionend (e.g. reduced motion).
-          sortTransitionTimer = setTimeout(finishFade, 420);
+          sortTransitionTimer = setTimeout(finishFade, 340);
           // Ensure the browser paints the visible state before starting opacity transition.
           void rail.offsetWidth;
         }
@@ -5819,7 +5819,7 @@
      Sorting waits for the opacity transition to finish before DOM/scroll changes. */
   html body .product-viewport .rail {
     opacity: 1;
-    transition: opacity 320ms ease-in-out !important;
+    transition: opacity 240ms ease-in-out !important;
     will-change: opacity;
   }
   html body .product-viewport .rail.sort-rebuilding {
