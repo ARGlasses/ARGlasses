@@ -12,7 +12,7 @@
     ["Camera", "camera"], ["Audio", "audio"], ["Compatibility", "compatibility"],
     ["Prescription support", "prescription"], ["Overview", "summary"]
   ];
-  const categoryNames = {display:"Display glasses", "ai-display":"AI display glasses", ai:"AI smart glasses (no display)", spatial:"Spatial / true AR", enterprise:"Enterprise AR"};
+  const categoryNames = {display:"Display glasses", "ai-display":"AI display glasses", ai:"AI smart glasses", spatial:"Spatial / true AR", enterprise:"Enterprise AR"};
   const useCases = {
     everyday: {label:"Everyday wear", categories:["ai","ai-display"], terms:["lightweight","camera-free","everyday","notifications","translation","open-ear"]},
     gaming: {label:"Gaming & entertainment", categories:["display"], terms:["micro-oled","120 hz","120hz","refresh","gaming","console","bose","harman","hdr"]},
