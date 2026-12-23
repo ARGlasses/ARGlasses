@@ -29,7 +29,8 @@
     };
     const categoryLabels = {
       display: "Display glasses",
-      ai: "AI smart glasses",
+      "ai-display": "AI display glasses",
+      ai: "AI smart glasses (no display)",
       spatial: "Spatial / true AR",
       enterprise: "Enterprise AR"
     };
