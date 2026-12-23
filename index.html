@@ -5654,5 +5654,15 @@
   html body .product-viewport > .gallery-sort-filter select option {
     font-size: 11px !important;
   }
+
+
+<style id="homepage-sort-filter-up-25px-v1">
+  /* Raise the desktop Sort By control 25px without changing its size or behaviour. */
+  @media screen and (min-width: 901px) {
+    html body .product-viewport > .gallery-sort-filter {
+      top: calc(12% - 25px) !important;
+    }
+  }
+</style>
 </style>
 </body></html>
