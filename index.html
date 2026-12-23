@@ -2264,7 +2264,7 @@
             if (checkbox.checked) selectedManufacturers.add(name);
             else selectedManufacturers.delete(name);
             manufacturerClear.hidden = selectedManufacturers.size === 0;
-            refreshVisibleProducts();
+            refreshManufacturerFilterWithFade();
           });
           manufacturerOptions.appendChild(option);
         });
@@ -2453,6 +2453,49 @@
 
         let sortTransitionTimer = 0;
         let sortTransitionToken = 0;
+
+        // Apply Brand changes using the same fade-out / invisible-update / fade-in
+        // sequence as sorting, so filtered cards never visibly jump into position.
+        function refreshManufacturerFilterWithFade() {
+          const token = ++sortTransitionToken;
+          if (sortTransitionTimer) clearTimeout(sortTransitionTimer);
+          if (slideAnimationFrame) cancelAnimationFrame(slideAnimationFrame);
+          slideAnimationFrame = 0;
+          programmatic = false;
+          rail.style.setProperty('scroll-behavior', 'auto', 'important');
+          rail.style.setProperty('overflow-anchor', 'none', 'important');
+          rail.classList.remove('sort-layout-lock');
+          rail.classList.add('sort-rebuilding');
+
+          let finished = false;
+          const finishFade = () => {
+            if (finished || token !== sortTransitionToken) return;
+            finished = true;
+            rail.removeEventListener('transitionend', onFadeEnd);
+            if (sortTransitionTimer) clearTimeout(sortTransitionTimer);
+            rail.classList.add('sort-layout-lock');
+            refreshVisibleProducts();
+            // refreshVisibleProducts centres the filtered group in its own
+            // animation frames. Keep the rail hidden until that work is complete.
+            requestAnimationFrame(() => requestAnimationFrame(() =>
+              requestAnimationFrame(() => requestAnimationFrame(() => {
+                if (token !== sortTransitionToken) return;
+                rail.classList.remove('sort-layout-lock');
+                void rail.offsetWidth;
+                requestAnimationFrame(() => {
+                  if (token === sortTransitionToken) rail.classList.remove('sort-rebuilding');
+                });
+              }))
+            ));
+          };
+          const onFadeEnd = event => {
+            if (event.target === rail && event.propertyName === 'opacity') finishFade();
+          };
+          rail.addEventListener('transitionend', onFadeEnd);
+          sortTransitionTimer = setTimeout(finishFade, 340);
+          void rail.offsetWidth;
+        }
+
         function rebuildSortedRail(key) {
           // Finish any in-flight carousel motion before fading. The rebuild
           // must not compete with an old smooth-scroll animation or momentum.
