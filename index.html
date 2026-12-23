@@ -2538,18 +2538,13 @@
               // two matching products either side of the centred product.
               requestAnimationFrame(() => {
                 refreshCardCenters();
-                // Centre the gap between the two middle cards for even-sized
-                // result sets, rather than biasing the view toward the fourth card.
-                const middle = (filteredOriginals.length - 1) / 2;
-                const lowerCard = filteredOriginals[Math.floor(middle)];
-                const upperCard = filteredOriginals[Math.ceil(middle)];
-                const lowerRect = lowerCard.getBoundingClientRect();
-                const upperRect = upperCard.getBoundingClientRect();
-                const lowerMid = (lowerRect.left + lowerRect.right) / 2;
-                const upperMid = (upperRect.left + upperRect.right) / 2;
-                const groupMidpoint = (lowerMid + upperMid) / 2;
+                // Keep the first matching product two card positions left
+                // of centre: centre result index 2 (or the last available if fewer).
+                const centreCard = filteredOriginals[Math.min(2, filteredOriginals.length - 1)];
+                const centreRect = centreCard.getBoundingClientRect();
                 const railRect = rail.getBoundingClientRect();
-                const desiredLeft = rail.scrollLeft + groupMidpoint - (railRect.left + rail.clientWidth / 2);
+                const cardMidpoint = (centreRect.left + centreRect.right) / 2;
+                const desiredLeft = rail.scrollLeft + cardMidpoint - (railRect.left + rail.clientWidth / 2);
                 const maxLeft = Math.max(0, rail.scrollWidth - rail.clientWidth);
                 rail.scrollLeft = Math.max(0, Math.min(maxLeft, desiredLeft));
                 updateUI();
@@ -2729,23 +2724,17 @@
               if (!hasActiveFilter) {
                 destination = defaultOriginals.find(card => card.dataset.productId === 'snap-specs-2026') || defaultOriginals[0];
               } else if (filteredOriginals.length) {
-                // Keep the middle result of the active filtered set centred after
-                // returning to Default order, including Product Type-only filters.
-                const middle = (filteredOriginals.length - 1) / 2;
-                const lower = filteredOriginals[Math.floor(middle)];
-                const upper = filteredOriginals[Math.ceil(middle)];
-                destination = lower === upper
-                  ? lower
-                  : { left: (targetLeft(lower) + targetLeft(upper)) / 2 };
+                // Keep the first matching result two card positions left of
+                // centre after returning to Default order.
+                destination = filteredOriginals[Math.min(2, filteredOriginals.length - 1)];
               }
             } else if (filteredOriginals.length) {
               const hasActiveFilter = isAnyCatalogFilterActive() ||
                 !!comparisonFilterKey || !!assistantFilterKey;
               if (hasActiveFilter) {
-                // Filtering and sorting are cumulative: centre the middle result
-                // in the newly sorted, filtered sequence rather than using a
-                // stale two-card offset from the unfiltered catalogue.
-                destination = filteredOriginals[Math.floor(filteredOriginals.length / 2)];
+                // Filtering and sorting are cumulative: keep result index 2
+                // centred in the newly sorted, filtered sequence.
+                destination = filteredOriginals[Math.min(2, filteredOriginals.length - 1)];
               } else {
                 // Preserve the normal five-card starting view when unfiltered.
                 const first = filteredOriginals[0];
