@@ -2431,7 +2431,9 @@
             return match ? Number(match[1].replace(/,/g, '')) : null;
           }
           if (key === 'weight') {
-            const match = String(product.weight || '').match(/(\d+(?:\.\d+)?)\s*g\b/i);
+            // Read the primary stated weight, not an uncertainty (e.g. "76 ± 1 g")
+            // or the upper end of a range (e.g. "38–40 g").
+            const match = String(product.weight || '').match(/^\s*(?:Approx\.?\s*)?(\d+(?:\.\d+)?)\s*(?:(?:±|[-–])\s*\d+(?:\.\d+)?\s*)?g\b/i);
             return match ? Number(match[1]) : null;
           }
           if (key === 'fov') {
