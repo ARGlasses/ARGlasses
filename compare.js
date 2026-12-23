@@ -12,12 +12,12 @@
     ["Camera", "camera"], ["Audio", "audio"], ["Compatibility", "compatibility"],
     ["Prescription support", "prescription"], ["Overview", "summary"]
   ];
-  const categoryNames = {display:"Display glasses", ai:"AI smart glasses", spatial:"Spatial / true AR", enterprise:"Enterprise AR"};
+  const categoryNames = {display:"Display glasses", "ai-display":"AI display glasses", ai:"AI smart glasses (no display)", spatial:"Spatial / true AR", enterprise:"Enterprise AR"};
   const useCases = {
-    everyday: {label:"Everyday wear", categories:["ai"], terms:["lightweight","camera-free","everyday","notifications","translation","open-ear"]},
+    everyday: {label:"Everyday wear", categories:["ai","ai-display"], terms:["lightweight","camera-free","everyday","notifications","translation","open-ear"]},
     gaming: {label:"Gaming & entertainment", categories:["display"], terms:["micro-oled","120 hz","120hz","refresh","gaming","console","bose","harman","hdr"]},
-    productivity: {label:"Work & virtual monitors", categories:["display","ai"], terms:["productivity","virtual-screen","virtual screen","teleprompter","notes","usb-c","ultrawide","notifications"]},
-    filming: {label:"Photo & video capture", categories:["ai"], terms:["camera-equipped","camera-equipped;","12 mp","3k video","video at","capture specification"]},
+    productivity: {label:"Work & virtual monitors", categories:["display","ai","ai-display"], terms:["productivity","virtual-screen","virtual screen","teleprompter","notes","usb-c","ultrawide","notifications"]},
+    filming: {label:"Photo & video capture", categories:["ai","ai-display"], terms:["camera-equipped","camera-equipped;","12 mp","3k video","video at","capture specification"]},
     spatial: {label:"Spatial / room-anchored AR", categories:["spatial"], terms:["6dof","6-dof","slam","spatial mapping","hand tracking","spatial positioning"]},
     enterprise: {label:"Enterprise & field work", categories:["enterprise"], terms:["enterprise","industrial","workflow","rugged","sdk","field"]},
     prescription: {label:"Prescription-friendly", categories:[], terms:["prescription","diopter","optical insert","lens options"]}
@@ -74,7 +74,7 @@
     state.sort = ["brand","price-low","price-high","weight","newest"].includes(sort) ? sort : "brand";
 
     const category = params.get("category") || "all";
-    state.category = ["all","display","ai","spatial","enterprise"].includes(category) ? category : "all";
+    state.category = ["all","display","ai-display","ai","spatial","enterprise"].includes(category) ? category : "all";
 
     const brand = params.get("brand") || "all";
     const validBrands = new Set(PRODUCTS.map(product => product.brand).filter(Boolean));
