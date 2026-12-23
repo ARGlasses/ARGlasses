@@ -2422,7 +2422,12 @@
           if (key === 'name') return String(product.name || card.dataset.productName || card.querySelector('.story-title')?.textContent || '').trim();
           if (key === 'price-low' || key === 'price-high') {
             const value = product.price;
-            return value != null && Number.isFinite(Number(value)) && Number(value) >= 0 ? Number(value) : null;
+            if (value != null && Number.isFinite(Number(value)) && Number(value) >= 0) return Number(value);
+            // Fall back to the price actually printed on the product card when
+            // the reference record has no numeric price (for example, a sold-out listing).
+            const displayedPrice = card.querySelector('.product-price')?.textContent || '';
+            const match = displayedPrice.match(/\$\s*([\d,]+(?:\.\d+)?)/);
+            return match ? Number(match[1].replace(/,/g, '')) : null;
           }
           if (key === 'weight') {
             const match = String(product.weight || '').match(/(\d+(?:\.\d+)?)\s*g\b/i);
@@ -2474,10 +2479,22 @@
           }
           allCards = Array.from(rail.querySelectorAll('.story'));
           refreshVisibleProducts();
-          // Put the first result in the centre after the filter/layout refresh.
+          // Start the cheapest/highest-ranked result two card positions
+          // to the left of the viewport centre, so the sorted run reads left-to-right.
           requestAnimationFrame(() => requestAnimationFrame(() => {
             refreshCardCenters();
-            if (filteredOriginals.length) centerOn(filteredOriginals[0], false);
+            if (filteredOriginals.length) {
+              const first = filteredOriginals[0];
+              const pitch = cardCenters.length > 1
+                ? Math.abs(cardCenters[1] - cardCenters[0])
+                : first.offsetWidth;
+              const max = Math.max(0, rail.scrollWidth - rail.clientWidth);
+              const left = Math.max(0, Math.min(max, targetLeft(first) + pitch * 2));
+              if (slideAnimationFrame) cancelAnimationFrame(slideAnimationFrame);
+              programmatic = true;
+              rail.scrollLeft = left;
+              programmatic = false;
+            }
             updateUI();
           }));
         }
