@@ -2430,9 +2430,13 @@
           if (key === 'name') return String(product.brand || card.dataset.brand || '').trim();
           if (key === 'price-low' || key === 'price-high') {
             const value = product.price;
-            if (value != null && Number.isFinite(Number(value)) && Number(value) >= 0) return Number(value);
-            // Fall back to the price actually printed on the product card when
-            // the reference record has no numeric price (for example, a sold-out listing).
+            // An explicit null means the current price is unavailable. Do not
+            // mistake a historical launch price in the card copy for a live price.
+            if (value === null) return null;
+            if (value !== undefined) {
+              return Number.isFinite(Number(value)) && Number(value) >= 0 ? Number(value) : null;
+            }
+            // Only use card text when the product record has no price field at all.
             const displayedPrice = card.querySelector('.product-price')?.textContent || '';
             const match = displayedPrice.match(/\$\s*([\d,]+(?:\.\d+)?)/);
             return match ? Number(match[1].replace(/,/g, '')) : null;
