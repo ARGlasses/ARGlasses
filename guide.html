@@ -410,6 +410,18 @@ body.guide-page #navbar .hamburger span {
   .guide-page .guide-tiles > .guide-ar-card .guide-ar-mark { display: none !important; }
 }
 
+
+/* Fold and tablet Guide: remove the hero media entirely to avoid partial/cropped imagery. */
+@media screen and (max-width: 1024px) {
+  body.guide-page .guide-hero-feature {
+    background: #061426 !important;
+  }
+  body.guide-page .guide-hero-video,
+  body.guide-page .guide-hero-aurora {
+    display: none !important;
+  }
+}
+
 </style>
   <script src="./header.js?v=6" defer></script>
 <script type="application/ld+json">
