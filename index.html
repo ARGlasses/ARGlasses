@@ -2264,7 +2264,14 @@
             if (checkbox.checked) selectedManufacturers.add(name);
             else selectedManufacturers.delete(name);
             manufacturerClear.hidden = selectedManufacturers.size === 0;
-            refreshManufacturerFilterWithFade();
+            if (selectedManufacturers.size === 0) {
+              // When the final Brand checkbox is cleared, restore the catalogue's
+              // original default ordering as well as showing every manufacturer.
+              sortSelect.value = 'default';
+              rebuildSortedRail('default');
+            } else {
+              refreshManufacturerFilterWithFade();
+            }
           });
           manufacturerOptions.appendChild(option);
         });
