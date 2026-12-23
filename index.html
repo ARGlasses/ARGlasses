@@ -2538,11 +2538,18 @@
               // two matching products either side of the centred product.
               requestAnimationFrame(() => {
                 refreshCardCenters();
-                const centreCard = filteredOriginals[Math.floor(filteredOriginals.length / 2)];
-                const centreRect = centreCard.getBoundingClientRect();
+                // Centre the gap between the two middle cards for even-sized
+                // result sets, rather than biasing the view toward the fourth card.
+                const middle = (filteredOriginals.length - 1) / 2;
+                const lowerCard = filteredOriginals[Math.floor(middle)];
+                const upperCard = filteredOriginals[Math.ceil(middle)];
+                const lowerRect = lowerCard.getBoundingClientRect();
+                const upperRect = upperCard.getBoundingClientRect();
+                const lowerMid = (lowerRect.left + lowerRect.right) / 2;
+                const upperMid = (upperRect.left + upperRect.right) / 2;
+                const groupMidpoint = (lowerMid + upperMid) / 2;
                 const railRect = rail.getBoundingClientRect();
-                const cardMidpoint = (centreRect.left + centreRect.right) / 2;
-                const desiredLeft = rail.scrollLeft + cardMidpoint - (railRect.left + rail.clientWidth / 2);
+                const desiredLeft = rail.scrollLeft + groupMidpoint - (railRect.left + rail.clientWidth / 2);
                 const maxLeft = Math.max(0, rail.scrollWidth - rail.clientWidth);
                 rail.scrollLeft = Math.max(0, Math.min(maxLeft, desiredLeft));
                 updateUI();
@@ -2724,7 +2731,12 @@
               } else if (filteredOriginals.length) {
                 // Keep the middle result of the active filtered set centred after
                 // returning to Default order, including Product Type-only filters.
-                destination = filteredOriginals[Math.floor(filteredOriginals.length / 2)];
+                const middle = (filteredOriginals.length - 1) / 2;
+                const lower = filteredOriginals[Math.floor(middle)];
+                const upper = filteredOriginals[Math.ceil(middle)];
+                destination = lower === upper
+                  ? lower
+                  : { left: (targetLeft(lower) + targetLeft(upper)) / 2 };
               }
             } else if (filteredOriginals.length) {
               const hasActiveFilter = isAnyCatalogFilterActive() ||
