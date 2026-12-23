@@ -2479,11 +2479,12 @@
           }
           allCards = Array.from(rail.querySelectorAll('.story'));
           refreshVisibleProducts();
-          // Start the cheapest/highest-ranked result two card positions
-          // to the left of the viewport centre, so the sorted run reads left-to-right.
+          // Keep the untouched catalogue's original centred starting position.
+          // The two-card offset is only for an actively sorted result; applying it
+          // to Default order made the restored catalogue look like a different order.
           requestAnimationFrame(() => requestAnimationFrame(() => {
             refreshCardCenters();
-            if (filteredOriginals.length) {
+            if (key !== 'default' && filteredOriginals.length) {
               const first = filteredOriginals[0];
               const pitch = cardCenters.length > 1
                 ? Math.abs(cardCenters[1] - cardCenters[0])
