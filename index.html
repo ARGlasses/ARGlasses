@@ -2299,8 +2299,8 @@
           checkbox.addEventListener('change', () => {
             if (checkbox.checked) selectedCategories.add(value);
             else selectedCategories.delete(value);
-            manufacturerClear.hidden = selectedManufacturers.size === 0 && selectedCategories.size === 0;
-            if (selectedManufacturers.size === 0 && selectedCategories.size === 0) {
+            manufacturerClear.hidden = !isAnyCatalogFilterActive();
+            if (!isAnyCatalogFilterActive()) {
               // Once the final Brand or Product Type selection is cleared,
               // restore the catalogue's default ordering as well as all products.
               sortSelect.value = 'default';
@@ -2312,7 +2312,36 @@
           productTypeOptions.appendChild(option);
         });
         productTypeFilter.appendChild(productTypeOptions);
-        // Reset/Clear is only relevant while at least one BRAND checkbox is selected.
+
+        // Optional USD price bounds; blank inputs leave that side of the range open.
+        const priceRangeFilter = document.createElement('div');
+        priceRangeFilter.className = 'product-price-filter';
+        priceRangeFilter.innerHTML = '<label class="product-price-heading">Price Range (USD)</label><div class="product-price-inputs"><label><span>Min</span><input class="product-price-min" type="number" min="0" step="1" inputmode="decimal" aria-label="Minimum price in US dollars" placeholder="Min"></label><span class="product-price-separator">–</span><label><span>Max</span><input class="product-price-max" type="number" min="0" step="1" inputmode="decimal" aria-label="Maximum price in US dollars" placeholder="Max"></label></div>';
+        const priceMinInput = priceRangeFilter.querySelector('.product-price-min');
+        const priceMaxInput = priceRangeFilter.querySelector('.product-price-max');
+        function isPriceRangeActive() {
+          return priceMinInput.value.trim() !== '' || priceMaxInput.value.trim() !== '';
+        }
+        function isAnyCatalogFilterActive() {
+          return selectedManufacturers.size > 0 || selectedCategories.size > 0 || isPriceRangeActive();
+        }
+        function updatePriceRangeFilter() {
+          const min = priceMinInput.value.trim() === '' ? null : Number(priceMinInput.value);
+          const max = priceMaxInput.value.trim() === '' ? null : Number(priceMaxInput.value);
+          if (min !== null && max !== null && min > max) {
+            priceMaxInput.setCustomValidity('Maximum price must be greater than or equal to minimum price.');
+            priceMinInput.setCustomValidity('');
+          } else {
+            priceMinInput.setCustomValidity('');
+            priceMaxInput.setCustomValidity('');
+          }
+          manufacturerClear.hidden = !isAnyCatalogFilterActive();
+          refreshManufacturerFilterWithFade();
+        }
+        priceMinInput.addEventListener('input', updatePriceRangeFilter);
+        priceMaxInput.addEventListener('input', updatePriceRangeFilter);
+
+        // Reset/Clear is only relevant while any catalogue filter is active.
         manufacturerClear.hidden = true;
         manufacturerClear.addEventListener('click', () => {
           // Clear Compare Models picks before the single full-page navigation.
@@ -2348,7 +2377,8 @@
         });
         // Keep Product Type directly below the Brand Filter, using the same label and checkbox styles.
         manufacturerFilter.appendChild(productTypeFilter);
-        // Place Reset/Clear immediately beneath Product Type.
+        // Price Range sits directly beneath Product Type and above Reset/Clear.
+        manufacturerFilter.appendChild(priceRangeFilter);
         manufacturerFilter.appendChild(manufacturerClear);
         // Company checkboxes stay visible; each change immediately applies the existing filter.
         viewport.appendChild(manufacturerFilter);
@@ -2434,7 +2464,7 @@
           if (gallery) {
             gallery.classList.toggle('comparison-filter-active', !!wanted);
             // Keep the assistant available only on the complete, unfiltered catalogue.
-            gallery.classList.toggle('arg-assistant-filtered', !!wanted || selectedManufacturers.size > 0 || selectedCategories.size > 0);
+            gallery.classList.toggle('arg-assistant-filtered', !!wanted || isAnyCatalogFilterActive());
           }
           rail.querySelectorAll('.story').forEach(card => {
             const isLoopClone = card.dataset.loopClone === 'true';
@@ -2443,11 +2473,17 @@
             const isManufacturerMatch = !selectedManufacturers.size ||
               Array.from(selectedManufacturers).some(name => name.toLocaleLowerCase() === cardBrand);
             const isProductTypeMatch = !selectedCategories.size || selectedCategories.has(card.dataset.category || '');
-            // Show loop clones only when no company, product type or comparison filter is active.
+            const product = getProductDataById().get(card.dataset.productId) || {};
+            const price = product.price === null || product.price === undefined || product.price === '' ? null : Number(product.price);
+            const minPrice = priceMinInput.value.trim() === '' ? null : Number(priceMinInput.value);
+            const maxPrice = priceMaxInput.value.trim() === '' ? null : Number(priceMaxInput.value);
+            const isPriceMatch = !isPriceRangeActive() || (Number.isFinite(price) &&
+              (minPrice === null || price >= minPrice) && (maxPrice === null || price <= maxPrice));
+            // Show loop clones only when no catalogue or comparison filter is active.
             // The compact desktop card rules set display:block!important, so a
             // normal inline display:none is not strong enough to hide unselected cards.
-            const shouldShow = (!isLoopClone || (!wanted && selectedManufacturers.size === 0 && selectedCategories.size === 0)) &&
-              isSelected && isManufacturerMatch && isProductTypeMatch;
+            const shouldShow = (!isLoopClone || (!wanted && !isAnyCatalogFilterActive())) &&
+              isSelected && isManufacturerMatch && isProductTypeMatch && isPriceMatch;
             if (shouldShow) card.style.removeProperty('display');
             else card.style.setProperty('display', 'none', 'important');
           });
@@ -2457,7 +2493,13 @@
             const isManufacturerMatch = !selectedManufacturers.size ||
               Array.from(selectedManufacturers).some(name => name.toLocaleLowerCase() === cardBrand);
             const isProductTypeMatch = !selectedCategories.size || selectedCategories.has(card.dataset.category || '');
-            return isSelected && isManufacturerMatch && isProductTypeMatch;
+            const product = getProductDataById().get(card.dataset.productId) || {};
+            const price = product.price === null || product.price === undefined || product.price === '' ? null : Number(product.price);
+            const minPrice = priceMinInput.value.trim() === '' ? null : Number(priceMinInput.value);
+            const maxPrice = priceMaxInput.value.trim() === '' ? null : Number(priceMaxInput.value);
+            const isPriceMatch = !isPriceRangeActive() || (Number.isFinite(price) &&
+              (minPrice === null || price >= minPrice) && (maxPrice === null || price <= maxPrice));
+            return isSelected && isManufacturerMatch && isProductTypeMatch && isPriceMatch;
           });
           count = filteredOriginals.length;
           allCards = Array.from(rail.querySelectorAll('.story')).filter(card => card.style.display !== 'none');
@@ -2474,7 +2516,7 @@
               const lastRect = lastCard.getBoundingClientRect();
               const groupWidth = lastRect.right - firstRect.left;
 
-              if ((selectedManufacturers.size || selectedCategories.size) && groupWidth < rail.clientWidth) {
+              if (isAnyCatalogFilterActive() && groupWidth < rail.clientWidth) {
                 // Give short filtered sets equal leading/trailing space so their
                 // centre product can sit exactly in the middle of the viewport.
                 const sideSpace = Math.max(0, (rail.clientWidth - groupWidth) / 2);
@@ -5927,6 +5969,68 @@
     html body .product-viewport > .gallery-sort-filter {
       top: calc(12% - 55px) !important;
     }
+  }
+</style>
+
+<style id="homepage-product-price-range-filter-v1">
+  /* Compact two-field price range, directly below Product Type. */
+  html body .product-viewport .manufacturer-filter .product-price-filter {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    margin-top: 7px !important;
+    padding-top: 7px !important;
+    border-top: 1px solid #d7dee5 !important;
+  }
+  html body .product-viewport .manufacturer-filter .product-price-heading {
+    color: #087db5 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+  }
+  html body .product-viewport .manufacturer-filter .product-price-inputs {
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    width: 100% !important;
+  }
+  html body .product-viewport .manufacturer-filter .product-price-inputs label {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    color: #666 !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+  }
+  html body .product-viewport .manufacturer-filter .product-price-inputs input {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    margin: 0 !important;
+    padding: 4px 6px !important;
+    border: 1px solid #087db5 !important;
+    border-radius: 6px !important;
+    background: #fff !important;
+    color: #202830 !important;
+    font: 400 11px/1.2 inherit !important;
+    box-shadow: none !important;
+  }
+  html body .product-viewport .manufacturer-filter .product-price-inputs input:focus,
+  html body .product-viewport .manufacturer-filter .product-price-inputs input:focus-visible {
+    border-color: #087db5 !important;
+    outline: none !important;
+    box-shadow: 0 0 0 1px #087db5 !important;
+  }
+  html body .product-viewport .manufacturer-filter .product-price-separator {
+    align-self: flex-end !important;
+    padding-bottom: 8px !important;
+    color: #666 !important;
+    font-size: 11px !important;
   }
 </style>
 </body></html>
