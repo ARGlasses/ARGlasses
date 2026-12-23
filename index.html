@@ -1169,6 +1169,32 @@
       margin: 0;
       accent-color: #087db5;
     }
+    html body .product-viewport .manufacturer-filter .product-type-filter {
+      display: flex;
+      flex-direction: column;
+      gap: .35rem;
+      margin-top: .25rem;
+      padding-top: .55rem;
+      border-top: 1px solid #d7dee5;
+    }
+    html body .product-viewport .manufacturer-filter .product-type-heading {
+      font-size: .76rem;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+    html body .product-viewport .manufacturer-filter .product-type-options {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    html body .product-viewport .manufacturer-filter .product-type-options .manufacturer-option {
+      font-size: .65rem !important;
+      min-height: 26px !important;
+      padding: 2px 0 !important;
+      gap: 7px !important;
+      white-space: normal !important;
+    }
     html body .product-viewport .manufacturer-filter .manufacturer-ok {
       grid-column: 1 / -1;
       justify-self: end;
@@ -2242,6 +2268,42 @@
         const manufacturerClear = manufacturerFilter.querySelector('.manufacturer-clear');
         const manufacturerOptions = manufacturerFilter.querySelector('.manufacturer-options');
         const selectedManufacturers = new Set();
+        const selectedCategories = new Set();
+        // Product types use the four existing, dataset-backed category values.
+        const productTypeLabels = {
+          display: 'Display glasses',
+          ai: 'AI smart glasses',
+          spatial: 'Spatial AR glasses',
+          enterprise: 'Enterprise smart glasses'
+        };
+        const productTypeFilter = document.createElement('div');
+        productTypeFilter.className = 'product-type-filter';
+        const productTypeHeading = document.createElement('label');
+        productTypeHeading.className = 'product-type-heading';
+        productTypeHeading.textContent = 'Product Type';
+        productTypeFilter.appendChild(productTypeHeading);
+        const productTypeOptions = document.createElement('div');
+        productTypeOptions.className = 'product-type-options';
+        productTypeOptions.setAttribute('role', 'group');
+        productTypeOptions.setAttribute('aria-label', 'Filter by product type');
+        Object.entries(productTypeLabels).forEach(([value, labelText]) => {
+          const option = document.createElement('label');
+          option.className = 'manufacturer-option';
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.value = value;
+          checkbox.checked = false;
+          const text = document.createElement('span');
+          text.textContent = labelText;
+          option.append(checkbox, text);
+          checkbox.addEventListener('change', () => {
+            if (checkbox.checked) selectedCategories.add(value);
+            else selectedCategories.delete(value);
+            refreshManufacturerFilterWithFade();
+          });
+          productTypeOptions.appendChild(option);
+        });
+        productTypeFilter.appendChild(productTypeOptions);
         // Reset/Clear is only relevant while at least one BRAND checkbox is selected.
         manufacturerClear.hidden = true;
         manufacturerClear.addEventListener('click', () => {
@@ -2275,6 +2337,8 @@
           });
           manufacturerOptions.appendChild(option);
         });
+        // Keep Product Type directly below the Brand Filter, using the same label and checkbox styles.
+        manufacturerFilter.appendChild(productTypeFilter);
         // Company checkboxes stay visible; each change immediately applies the existing filter.
         viewport.appendChild(manufacturerFilter);
 
@@ -2359,7 +2423,7 @@
           if (gallery) {
             gallery.classList.toggle('comparison-filter-active', !!wanted);
             // Keep the assistant available only on the complete, unfiltered catalogue.
-            gallery.classList.toggle('arg-assistant-filtered', !!wanted || selectedManufacturers.size > 0);
+            gallery.classList.toggle('arg-assistant-filtered', !!wanted || selectedManufacturers.size > 0 || selectedCategories.size > 0);
           }
           rail.querySelectorAll('.story').forEach(card => {
             const isLoopClone = card.dataset.loopClone === 'true';
@@ -2367,11 +2431,12 @@
             const cardBrand = (card.dataset.brand || '').trim().toLocaleLowerCase();
             const isManufacturerMatch = !selectedManufacturers.size ||
               Array.from(selectedManufacturers).some(name => name.toLocaleLowerCase() === cardBrand);
-            // Show loop clones only when no company or comparison filter is active.
+            const isProductTypeMatch = !selectedCategories.size || selectedCategories.has(card.dataset.category || '');
+            // Show loop clones only when no company, product type or comparison filter is active.
             // The compact desktop card rules set display:block!important, so a
             // normal inline display:none is not strong enough to hide unselected cards.
-            const shouldShow = (!isLoopClone || (!wanted && selectedManufacturers.size === 0)) &&
-              isSelected && isManufacturerMatch;
+            const shouldShow = (!isLoopClone || (!wanted && selectedManufacturers.size === 0 && selectedCategories.size === 0)) &&
+              isSelected && isManufacturerMatch && isProductTypeMatch;
             if (shouldShow) card.style.removeProperty('display');
             else card.style.setProperty('display', 'none', 'important');
           });
@@ -2380,7 +2445,8 @@
             const cardBrand = (card.dataset.brand || '').trim().toLocaleLowerCase();
             const isManufacturerMatch = !selectedManufacturers.size ||
               Array.from(selectedManufacturers).some(name => name.toLocaleLowerCase() === cardBrand);
-            return isSelected && isManufacturerMatch;
+            const isProductTypeMatch = !selectedCategories.size || selectedCategories.has(card.dataset.category || '');
+            return isSelected && isManufacturerMatch && isProductTypeMatch;
           });
           count = filteredOriginals.length;
           allCards = Array.from(rail.querySelectorAll('.story')).filter(card => card.style.display !== 'none');
