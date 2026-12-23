@@ -5429,7 +5429,8 @@
       }
       const budgetMatch = normalise(q).match(/\\b(?:under|below|less than|max|maximum|up to)\\s*\$?\\s*(\\d{2,5})\\b/);
       const budgetLimit = budgetMatch ? Number(budgetMatch[1]) : null;
-      const productMatches = productIndex().map(item => {
+      const contentIntent = /\b(news|latest|updates?|articles?|guides?)\b/.test(normalise(q));
+      const productMatches = contentIntent ? [] : productIndex().map(item => {
         const textScore = score(item.copy,q);
         const budgetScore = budgetLimit !== null && item.price !== null && item.price <= budgetLimit ? 160 : 0;
         return {...item, score:Math.max(textScore,budgetScore)};
