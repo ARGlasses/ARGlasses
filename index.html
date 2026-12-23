@@ -6191,3 +6191,28 @@
     }
   }
 </style>
+
+
+<style id="homepage-filter-fluid-typography-v1">
+  /* Scale filter text down smoothly on laptop-width desktops, while preserving
+     the existing layout, control widths and full-size typography on large monitors. */
+  @media screen and (min-width: 901px) {
+    html body .product-viewport .manufacturer-filter .manufacturer-trigger,
+    html body .product-viewport .manufacturer-filter .manufacturer-clear,
+    html body .product-viewport .manufacturer-filter .manufacturer-options .manufacturer-option,
+    html body .product-viewport .manufacturer-filter .manufacturer-options .manufacturer-option span,
+    html body .product-viewport .manufacturer-filter .product-type-heading,
+    html body .product-viewport .manufacturer-filter .product-type-options .manufacturer-option,
+    html body .product-viewport .manufacturer-filter .product-type-options .manufacturer-option span,
+    html body .product-viewport .manufacturer-filter .product-price-heading,
+    html body .product-viewport .manufacturer-filter .product-price-inputs label,
+    html body .product-viewport .manufacturer-filter .product-price-inputs label span,
+    html body .product-viewport .manufacturer-filter .product-price-inputs input,
+    html body .product-viewport .manufacturer-filter .product-price-separator,
+    html body .product-viewport > .gallery-sort-filter label,
+    html body .product-viewport > .gallery-sort-filter select,
+    html body .product-viewport > .gallery-sort-filter select option {
+      font-size: clamp(9px, 0.6875vw, 11px) !important;
+    }
+  }
+</style>
