@@ -2441,8 +2441,12 @@
             return match ? Number(match[1]) : null;
           }
           if (key === 'newest') {
-            const year = Number(product.year);
-            return Number.isFinite(year) && year > 0 ? year : null;
+            // Sort by the researched first-availability date, not the broad launch year.
+            // Null dates (e.g. announced concepts not yet released) are placed last.
+            const releaseDate = String(product.releaseDate || '').trim();
+            if (!releaseDate) return null;
+            const timestamp = Date.parse(releaseDate + 'T00:00:00Z');
+            return Number.isFinite(timestamp) ? timestamp : null;
           }
           return null;
         }
