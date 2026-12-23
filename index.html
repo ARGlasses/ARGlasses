@@ -2454,16 +2454,37 @@
         let sortTransitionTimer = 0;
         let sortTransitionToken = 0;
         function rebuildSortedRail(key) {
-          // Fade the cards away before touching the rail. This avoids showing
-          // the carousel racing through intermediate positions as its cycles
-          // are rebuilt and the new start position is calculated.
+          // Finish any in-flight carousel motion before fading. The rebuild
+          // must not compete with an old smooth-scroll animation or momentum.
           const token = ++sortTransitionToken;
           if (sortTransitionTimer) clearTimeout(sortTransitionTimer);
+          if (slideAnimationFrame) cancelAnimationFrame(slideAnimationFrame);
+          slideAnimationFrame = 0;
+          programmatic = false;
+          rail.style.setProperty('scroll-behavior', 'auto', 'important');
+          rail.style.setProperty('overflow-anchor', 'none', 'important');
+
+          // Do not rebuild on a guessed delay. Wait until the fade-out has
+          // actually completed, then mutate/reposition the invisible carousel.
+          rail.classList.remove('sort-layout-lock');
           rail.classList.add('sort-rebuilding');
-          sortTransitionTimer = setTimeout(() => {
-            if (token !== sortTransitionToken) return;
+          let finished = false;
+          const finishFade = () => {
+            if (finished || token !== sortTransitionToken) return;
+            finished = true;
+            rail.removeEventListener('transitionend', onFadeEnd);
+            if (sortTransitionTimer) clearTimeout(sortTransitionTimer);
+            rail.classList.add('sort-layout-lock');
             performSortedRailRebuild(key, token);
-          }, 130);
+          };
+          const onFadeEnd = event => {
+            if (event.target === rail && event.propertyName === 'opacity') finishFade();
+          };
+          rail.addEventListener('transitionend', onFadeEnd);
+          // Fallback for browsers that suppress transitionend (e.g. reduced motion).
+          sortTransitionTimer = setTimeout(finishFade, 420);
+          // Ensure the browser paints the visible state before starting opacity transition.
+          void rail.offsetWidth;
         }
 
         function performSortedRailRebuild(key, transitionToken) {
@@ -2536,7 +2557,14 @@
             // Only reveal after the rail has completed its layout and final
             // scroll position is already applied (no visible sliding).
             requestAnimationFrame(() => requestAnimationFrame(() => {
-              if (transitionToken === sortTransitionToken) rail.classList.remove('sort-rebuilding');
+              if (transitionToken !== sortTransitionToken) return;
+              // The rail is already at its final scrollLeft. Re-enable card
+              // effects while still invisible, then fade the finished layout in.
+              rail.classList.remove('sort-layout-lock');
+              void rail.offsetWidth;
+              requestAnimationFrame(() => {
+                if (transitionToken === sortTransitionToken) rail.classList.remove('sort-rebuilding');
+              });
             }));
           })));
         }
@@ -5786,19 +5814,33 @@
   }
 </style>
 
-<style id="homepage-sort-fade-rebuild-v1">
-  /* Hide cards while their order and carousel loop positions are rebuilt.
-     Reveal only after the new order is fully laid out and positioned. */
+<style id="homepage-sort-fade-rebuild-v2">
+  /* The whole product rail fades as one surface: cards never travel visibly.
+     Sorting waits for the opacity transition to finish before DOM/scroll changes. */
   html body .product-viewport .rail {
-    transition: opacity 150ms ease-out;
+    opacity: 1;
+    transition: opacity 320ms ease-in-out !important;
+    will-change: opacity;
   }
   html body .product-viewport .rail.sort-rebuilding {
     opacity: 0 !important;
     pointer-events: none !important;
   }
+  /* While the rail is invisible, prevent card hover/entrance effects or smooth
+     scrolling from animating intermediate geometry during the rebuild. */
+  html body .product-viewport .rail.sort-layout-lock,
+  html body .product-viewport .rail.sort-layout-lock * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  html body .product-viewport .rail.sort-layout-lock {
+    opacity: 0 !important;
+    overflow-anchor: none !important;
+  }
   @media (prefers-reduced-motion: reduce) {
     html body .product-viewport .rail {
-      transition: none !important;
+      transition-duration: 1ms !important;
     }
   }
 </style>
