@@ -30,7 +30,7 @@
     const categoryLabels = {
       display: "Display glasses",
       "ai-display": "AI display glasses",
-      ai: "AI smart glasses (no display)",
+      ai: "AI smart glasses",
       spatial: "Spatial / true AR",
       enterprise: "Enterprise AR"
     };
