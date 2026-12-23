@@ -2277,7 +2277,15 @@
         sortFilter.innerHTML = '<label for="gallery-sort-select">Sort By</label><select id="gallery-sort-select" aria-label="Sort products"><option value="default" selected>Default order</option><option value="name">Name (A-Z)</option><option value="price-low">Price (Low-High)</option><option value="price-high">Price (High-Low)</option><option value="weight">Weight (Lightest)</option><option value="fov">FOV (Widest)</option><option value="newest">Newest First</option></select>';
         viewport.appendChild(sortFilter);
         const sortSelect = sortFilter.querySelector('#gallery-sort-select');
-        const productDataById = new Map((Array.isArray(window.ARG_PRODUCTS) ? window.ARG_PRODUCTS : []).map(product => [String(product.id), product]));
+        const productDataById = new Map();
+        function getProductDataById() {
+          // products-data.js is deferred in the document head, so populate this
+          // lookup lazily when the user first changes the sort after page load.
+          if (!productDataById.size && Array.isArray(window.ARG_PRODUCTS)) {
+            window.ARG_PRODUCTS.forEach(product => productDataById.set(String(product.id), product));
+          }
+          return productDataById;
+        }
 
         let count = filteredOriginals.length;
         if (!count) return;
@@ -2410,7 +2418,7 @@
           }
         }
         function sortMetric(card, key) {
-          const product = productDataById.get(card.dataset.productId) || {};
+          const product = getProductDataById().get(card.dataset.productId) || {};
           if (key === 'name') return String(product.name || card.dataset.productName || card.querySelector('.story-title')?.textContent || '').trim();
           if (key === 'price-low' || key === 'price-high') {
             const value = product.price;
